@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake · Alèfia</title>
+<style>
+:root{--purple:#6d3bbd;--purple-dark:#4c1d95;--purple-light:#f0e8fb;--ink:#2d2340;--muted:#746580;--line:#e4d9ef;--green:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(circle at 15% 0%,#ede4f8 0,transparent 32rem),radial-gradient(circle at 100% 20%,#e9def7 0,transparent 28rem),#f7f4fb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:auto}
+header{position:relative;text-align:center;margin:0 0 18px;padding:8px 0}
+.back-link{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--purple);text-decoration:none;font-size:.8rem;font-weight:750;box-shadow:0 3px 12px #4c1d950c}
+.back-link:hover{background:var(--purple-light)}
+.back-link:focus-visible{outline:3px solid #8b5cf66b;outline-offset:3px}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+h1{margin:5px 0;color:var(--purple-dark);font-size:clamp(30px,7vw,42px);letter-spacing:-1.5px}
+.intro{max-width:480px;margin:10px auto 0;font-weight:650;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 4px;text-align:center;box-shadow:0 4px 14px #4c1d950a}
+.stat small{display:block;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.8px}
+.stat strong{display:block;margin-top:2px;color:var(--purple-dark);font-size:26px}
+.board-wrap{position:relative}
+canvas{display:block;width:100%;height:auto;background:#f3eef9;border:2px solid #d8c7eb;border-radius:18px;box-shadow:0 8px 24px #4c1d9520;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#2e1065a6;border-radius:17px;padding:16px}
+.dialog{background:#fffdfE;color:var(--ink);border:1px solid #eadcf7;border-radius:19px;padding:23px;max-width:370px;width:100%;text-align:center;box-shadow:0 14px 38px #1e0b3b55}
+.dialog .emoji{font-size:50px;line-height:1.1}
+.dialog h2{margin:8px 0;color:var(--purple-dark);font-size:23px}
+.dialog p{font-size:14px;color:var(--muted);line-height:1.5}
+button{border:1px solid var(--line);border-radius:11px;padding:11px 16px;font-weight:750;font-size:14px;background:#fff;color:var(--purple-dark);cursor:pointer;transition:transform .15s ease,background .15s ease}
+button:hover{background:var(--purple-light)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
+.primary{background:linear-gradient(135deg,var(--purple-dark),var(--purple));color:#fff;border-color:var(--purple);width:100%;box-shadow:0 5px 14px #6d3bbd35}
+.primary:hover{background:linear-gradient(135deg,#3b0764,#7c3aed)}
+.actions{display:flex;justify-content:center;gap:9px;margin:12px 0}
+.status{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:10px 2px;color:var(--muted)}
+.status strong{color:var(--purple-dark)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12px;box-shadow:0 3px 12px #4c1d9508}
+.legend span{white-space:nowrap}
+.plant-note{text-align:center;color:#15803d;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:11px;font-size:13px;font-weight:800;margin:12px 0;padding:9px}
+.controls{display:grid;grid-template-columns:repeat(3,49px);gap:5px;justify-content:center;margin:8px auto}
+.controls button{height:44px;padding:2px;font-size:20px}
+.hint{text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+@media(min-width:650px){body{padding-top:32px}}
+@media(max-width:520px){.back-link{width:38px;height:38px;padding:0;justify-content:center;font-size:0}.back-link::before{content:"←";font-size:18px}.stats{gap:6px}.stat strong{font-size:23px}.legend{gap:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="back-link" href="./index.html" aria-label="Retour au site principal">← Site principal</a>
+<div class="eyebrow">Alèfia · visite professorale</div>
+<h1>🐍 Snake</h1>
+<div class="intro">Récupérez les externes pour la visite professorale et ne manquez pas les plantes vertes !</div>
+</header>
+<section class="stats" aria-label="Score du jeu">
+<div class="stat"><small>EXTERNES</small><strong id="students">0</strong></div>
+<div class="stat"><small>PLANTES VERTES</small><strong id="plants">0</strong></div>
+<div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+</section>
+<div class="board-wrap">
+<canvas id="game" width="640" height="480" aria-label="Plateau de jeu Snake"></canvas>
+<div class="overlay" id="overlay">
+<div class="dialog">
+<div class="emoji">🩺</div>
+<h2 id="overlayTitle">La visite commence bientôt !</h2>
+<p id="overlayText">Le Pr Alèfia vous attend. Récupérez les externes et les plantes vertes pour remplir le carnet de visite.</p>
+<button class="primary" id="start">▶ Commencer la visite</button>
+</div>
+</div>
+</div>
+<div class="actions">
+<button id="pause" type="button">Ⅱ Pause</button>
+<button id="restart" type="button">↻ Recommencer</button>
+</div>
+<div class="status"><span id="status" aria-live="polite">En attente de la visite</span><strong>Record : <span id="best">0</span></strong></div>
+<div class="legend">
+<span>🩺 <b>Pr Alèfia</b></span>
+<span>🧑🏻‍🎓 <b>Externes variés</b></span>
+<span>🪴 <b>Plante verte</b></span>
+</div>
+<div class="plant-note" id="plantNote">🌿 Tous les 10 externes, une plante verte apparaît sur le plateau !</div>
+<div class="hint">COMMANDES</div>
+<div class="controls">
+<span></span><button type="button" data-dir="up" aria-label="Haut">⬆️</button><span></span>
+<button type="button" data-dir="left" aria-label="Gauche">⬅️</button>
+<button type="button" data-dir="down" aria-label="Bas">⬇️</button>
+<button type="button" data-dir="right" aria-label="Droite">➡️</button>
+</div>
+<div class="hint">Flèches directionnelles ou ZQSD · Espace pour mettre en pause<br>Sur mobile : utilisez les flèches ou balayez le plateau.</div>
+</main>
+<script>
+(() => {
+ 'use strict';
+ const canvas=document.getElementById('game');
+ const ctx=canvas.getContext('2d');
+ const W=20,H=15,S=32;
+ const el=id=>document.getElementById(id);
+ const TAU=Math.PI*2;
+ const SKINS=['#f2c29b','#d99a6c','#b97850','#8d5524','#f5d0aa','#c68642'];
+ const HAIRS=['#2f2530','#4a342a','#6b4226','#1f2937','#7c4a03','#3b2d4d'];
+ const SHIRTS=['#a78bfa','#60a5fa','#34d399','#f472b6','#fb923c','#818cf8','#facc15','#2dd4bf'];
+ const STYLES=['long','short','calot','curly','glasses','calotBeard'];
+ let snake=[],dir,nextDir,food=null,foodType='student',foodPerson=null;
+ let students=0,plants=0,score=0,best=0,running=false,over=false,timer=null,externalIndex=0;
+ try{best=Number(localStorage.getItem('alefia-snake-best'))||0}catch(e){}
+ function rounded(x,y,w,h,r,color){
+  ctx.fillStyle=color;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);
+  else{
+   ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+   ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+   ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+   ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+  }
+  ctx.fill();
+ }
+ function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
+ function makeExternal(index){
+  const style=STYLES[index%STYLES.length];
+  const cycle=STYLES.length;
+  return{
+   style,
+   skin:SKINS[Math.floor(index/cycle)%SKINS.length],
+   hair:HAIRS[Math.floor(index/(cycle*SKINS.length))%HAIRS.length],
+   shirt:SHIRTS[index%SHIRTS.length]
+  };
+ }
+ function drawProfessor(x,y){
+  ctx.save();ctx.translate(x*S+16,y*S+16);
+  ctx.fillStyle='#2e106520';ctx.beginPath();ctx.ellipse(0,13,13,4,0,0,TAU);ctx.fill();
+  rounded(-12,-1,24,17,7,'#fff');
+  ctx.fillStyle='#8b5cf6';ctx.fillRect(-2,0,4,14);
+  ctx.strokeStyle='#6d3bbd';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-6,2);ctx.lineTo(-6,10);ctx.quadraticCurveTo(0,16,6,10);ctx.stroke();
+  circle(0,-11,10,'#f0bd92');
+  ctx.fillStyle='#4b342a';ctx.beginPath();ctx.arc(0,-15,9,Math.PI,TAU);ctx.lineTo(9,-9);ctx.quadraticCurveTo(3,-13,0,-11);ctx.lineTo(-9,-9);ctx.fill();
+  ctx.strokeStyle='#4c1d95';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(-4,-11,3.2,0,TAU);ctx.arc(4,-11,3.2,0,TAU);ctx.moveTo(-1,-11);ctx.lineTo(1,-11);ctx.stroke();
+  circle(-4,-11,1,'#3b302b');circle(4,-11,1,'#3b302b');
+  ctx.strokeStyle='#9a5147';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,-7,2,.2,2.9);ctx.stroke();
+  rounded(5,3,5,5,1,'#ede9fe');
+  ctx.restore();
+ }
+ function drawExternal(x,y,p){
+  ctx.save();ctx.translate(x*S+16,y*S+16);
+  ctx.fillStyle='#2e106520';ctx.beginPath();ctx.ellipse(0,12,10,4,0,0,TAU);ctx.fill();
+  /* Les cheveux longs et bouclés sont dessinés derrière le visage. */
+  if(p.style==='long'){
+   rounded(-10,-14,4,20,2,p.hair);rounded(6,-14,4,20,2,p.hair);
+  }
+  if(p.style==='curly'){
+   circle(-8,-10,4,p.hair);circle(8,-10,4,p.hair);circle(-7,-15,4,p.hair);circle(7,-15,4,p.hair);circle(0,-17,5,p.hair);
+  }
+  rounded(-9,-1,18,14,5,p.shirt);
+  ctx.fillStyle='#ffffffa8';ctx.fillRect(-3,0,6,3);
+  circle(0,-8,7.5,p.skin);
+  if(p.style==='short'||p.style==='calot'||p.style==='glasses'||p.style==='calotBeard'){
+   ctx.fillStyle=p.hair;ctx.beginPath();ctx.arc(0,-10,8,Math.PI,TAU);ctx.lineTo(8,-7);ctx.quadraticCurveTo(3,-12,0,-10);ctx.lineTo(-8,-7);ctx.fill();
+  }
+  if(p.style==='long'){
+   ctx.fillStyle=p.hair;ctx.beginPath();ctx.arc(0,-11,8,Math.PI,TAU);ctx.lineTo(8,-7);ctx.quadraticCurveTo(3,-12,0,-10);ctx.lineTo(-8,-7);ctx.fill();
+  }
+  if(p.style==='calot'||p.style==='calotBeard'){
+   rounded(-6,-18,12,5,2,'#f7d154');
+   ctx.fillStyle='#fff7ae';ctx.fillRect(-5,-17,10,1.5);
+  }
+  circle(-3,-8,1.1,'#3b302b');circle(3,-8,1.1,'#3b302b');
+  ctx.strokeStyle='#9a5147';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,-5,2,.2,2.9);ctx.stroke();
+  if(p.style==='glasses'){
+   ctx.strokeStyle='#4c1d95';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(-3,-8,2.8,0,TAU);ctx.arc(3,-8,2.8,0,TAU);ctx.moveTo(-.2,-8);ctx.lineTo(.2,-8);ctx.stroke();
+  }
+  if(p.style==='calotBeard'){
+   ctx.fillStyle=p.hair;ctx.beginPath();ctx.arc(0,-4,5,0,Math.PI);ctx.lineTo(-5,-4);ctx.fill();
+  }
+  ctx.restore();
+ }
+ function drawPlant(x,y){
+  ctx.save();ctx.translate(x*S+16,y*S+16);
+  /* Halo vert et feuille contrastées : la plante reste visible sur le fond violet. */
+  circle(0,0,15,'#4ade8030');
+  ctx.strokeStyle='#16a34a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,14,0,TAU);ctx.stroke();
+  ctx.fillStyle='#264b3125';ctx.beginPath();ctx.ellipse(0,13,11,3,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#c7774f';ctx.beginPath();ctx.moveTo(-8,3);ctx.lineTo(8,3);ctx.lineTo(6,13);ctx.quadraticCurveTo(0,16,-6,13);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#e5a078';ctx.fillRect(-9,1,18,4);
+  ctx.strokeStyle='#15803d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(0,-13);ctx.moveTo(0,-3);ctx.lineTo(-8,-11);ctx.moveTo(0,-7);ctx.lineTo(8,-15);ctx.stroke();
+  ctx.fillStyle='#22c55e';ctx.strokeStyle='#15803d';ctx.lineWidth=.8;
+  [[-8,-11,6,3.5,-.5],[8,-15,6,3.5,.5],[0,-17,4.5,6,0],[-5,-3,5,3,-.4],[6,-7,5,3,.4]].forEach(a=>{
+   ctx.beginPath();ctx.ellipse(a[0],a[1],a[2],a[3],a[4],0,TAU);ctx.fill();ctx.stroke();
+  });
+  circle(10,-17,1.5,'#facc15');
+  ctx.restore();
+ }
+ function drawSnake(){
+  for(let i=snake.length-1;i>=0;i--){
+   const p=snake[i];
+   if(i===0){drawProfessor(p.x,p.y);continue}
+   rounded(p.x*S+5,p.y*S+5,S-10,S-10,9,i%2?'#8b5cf6':'#7c3aed');
+   circle(p.x*S+12,p.y*S+12,2,'#ddd6fe');
+  }
+ }
+ function draw(){
+  ctx.fillStyle='#f3eef9';ctx.fillRect(0,0,640,480);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if((x+y)%2===0){ctx.fillStyle='#eee5f7';ctx.fillRect(x*S,y*S,S,S)}
+  ctx.strokeStyle='#e2d5ef';ctx.lineWidth=.6;
+  for(let x=0;x<=W;x++){ctx.beginPath();ctx.moveTo(x*S,0);ctx.lineTo(x*S,480);ctx.stroke()}
+  for(let y=0;y<=H;y++){ctx.beginPath();ctx.moveTo(0,y*S);ctx.lineTo(640,y*S);ctx.stroke()}
+  if(food){
+   if(foodType==='plant')drawPlant(food.x,food.y);
+   else if(foodPerson)drawExternal(food.x,food.y,foodPerson);
+  }
+  drawSnake();
+ }
+ function spawn(type){
+  foodType=type;
+  if(type==='student')foodPerson=makeExternal(externalIndex++);
+  let p,n=0;
+  do{
+   p={x:Math.floor(Math.random()*W),y:Math.floor(Math.random()*H)};n++;
+  }while((snake.some(s=>s.x===p.x&&s.y===p.y)||(food&&food.x===p.x&&food.y===p.y))&&n<1000);
+  food=p;
+ }
+ function update(){
+  el('students').textContent=students;el('plants').textContent=plants;
+  el('score').textContent=score;el('best').textContent=best;
+ }
+ function reset(){
+  clearInterval(timer);snake=[{x:8,y:7},{x:7,y:7},{x:6,y:7},{x:5,y:7}];
+  dir={x:1,y:0};nextDir={x:1,y:0};students=0;plants=0;score=0;running=false;over=false;externalIndex=0;food=null;
+  spawn('student');update();draw();
+  el('overlayTitle').textContent='La visite commence bientôt !';
+  el('overlayText').textContent='Le Pr Alèfia vous attend. Récupérez les externes et les plantes vertes pour remplir le carnet de visite.';
+  el('start').textContent='▶ Commencer la visite';el('overlay').style.display='flex';
+  el('status').textContent='En attente de la visite';el('pause').textContent='Ⅱ Pause';
+ }
+ function delay(){return Math.max(145,235-Math.floor(students/10)*8)}
+ function schedule(){clearInterval(timer);timer=setInterval(tick,delay())}
+ function saveBest(){try{localStorage.setItem('alefia-snake-best',String(best))}catch(e){}}
+ function start(){
+  if(running)return;if(over)reset();
+  running=true;el('overlay').style.display='none';el('pause').textContent='Ⅱ Pause';el('status').textContent='Visite en cours';schedule();
+ }
+ function end(){
+  running=false;over=true;clearInterval(timer);best=Math.max(best,score);saveBest();update();
+  el('overlayTitle').textContent='Fin de la visite !';
+  el('overlayText').textContent=`Le Pr Alèfia a récupéré ${students} externe(s) et ${plants} plante(s) verte(s). Score final : ${score} points.`;
+  el('start').textContent='↻ Rejouer';el('overlay').style.display='flex';el('status').textContent='Visite terminée';
+ }
+ function tick(){
+  dir=nextDir;const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(head.x<0||head.x>=W||head.y<0||head.y>=H){end();return}
+  const eating=food&&head.x===food.x&&head.y===food.y;
+  const body=eating?snake:snake.slice(0,-1);
+  if(body.some(s=>s.x===head.x&&s.y===head.y)){end();return}
+  snake.unshift(head);
+  if(eating){
+   if(foodType==='student'){
+    students++;score+=10;
+    if(students%10===0){
+     spawn('plant');el('status').textContent='🌿 PLANTE VERTE à récupérer ! +50 points';
+    }else{
+     spawn('student');el('status').textContent='Externe récupéré ! +10 points';
+    }
+   }else{
+    plants++;score+=50;spawn('student');el('status').textContent='🌿 Plante verte récupérée ! +50 points';
+   }
+   best=Math.max(best,score);saveBest();update();schedule();
+  }else snake.pop();
+  draw();
+ }
+ function change(d){
+  if(over)return;
+  if(!running)start();
+  if(d==='up'&&dir.y!==1)nextDir={x:0,y:-1};
+  if(d==='down'&&dir.y!==-1)nextDir={x:0,y:1};
+  if(d==='left'&&dir.x!==1)nextDir={x:-1,y:0};
+  if(d==='right'&&dir.x!==-1)nextDir={x:1,y:0};
+ }
+ function togglePause(){
+  if(over)return;
+  if(running){running=false;clearInterval(timer);el('pause').textContent='▶ Reprendre';el('status').textContent='Visite en pause'}
+  else start();
+ }
+ const keys={ArrowUp:'up',z:'up',Z:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',q:'left',Q:'left',ArrowRight:'right',d:'right',D:'right'};
+ document.addEventListener('keydown',e=>{
+  if(keys[e.key]){e.preventDefault();change(keys[e.key])}
+  if(e.code==='Space'){e.preventDefault();togglePause()}
+ });
+ document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.dir)));
+ el('start').addEventListener('click',start);
+ el('pause').addEventListener('click',togglePause);
+ el('restart').addEventListener('click',reset);
+ let touch=null;
+ canvas.addEventListener('touchstart',e=>{touch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+ canvas.addEventListener('touchend',e=>{
+  if(!touch)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>20)change(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+  touch=null;
+ },{passive:true});
+ reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Orientation psychiatrique lyonnaise – Alèfia-CLIP</title>
+<meta name="claude:search" content="Outil d’aide à l’orientation en psychiatrie dans l’agglomération lyonnaise. On indique l’âge, la sectorisation (Vinatier, Saint-Jean-de-Dieu, Saint-Cyr, ou commune du patient), la modalité de soins, l’objectif (crise, suivi, orientation) et des caractéristiques cliniques (TS/IS, TCA, TOC, PEP…) pour trouver les dispositifs adaptés. Recherche par nom. Maquette Alèfia-CLIP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2733;--mu:#5b6776;--bd:#dde2e8;--ac:#1f6f8b;--ac2:#e3f1f6;--wn:#fff4e0;--wnb:#e8b04a;--rd:#b3261e;--ok:#e6f4ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--card:#1c2229;--tx:#e8ecf0;--mu:#9aa6b4;--bd:#2f3843;--ac:#6cc0dc;--ac2:#1b3440;--wn:#3a2f17;--wnb:#a07a2c;--rd:#ff8a80;--ok:#1b3326;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181d;--card:#1c2229;--tx:#e8ecf0;--mu:#9aa6b4;--bd:#2f3843;--ac:#6cc0dc;--ac2:#1b3440;--wn:#3a2f17;--wnb:#a07a2c;--rd:#ff8a80;--ok:#1b3326;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ac);color:#fff;padding:22px 16px}
+header .w,main{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.92}
+.brand{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+main{padding:16px}
+.disc{background:var(--wn);border:1px solid var(--wnb);border-radius:10px;padding:12px 14px;font-size:.92rem;margin-bottom:12px}
+.disc b{color:var(--rd)}
+.rap{background:var(--ac2);border:1px solid var(--ac);border-radius:10px;padding:12px 14px;font-size:.92rem;margin-bottom:16px}
+.panel,.card,.aside{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.panel{display:grid;gap:16px}
+.lab{font-weight:600;margin-bottom:6px;display:block}
+.hint{color:var(--mu);font-size:.85rem;font-weight:400}
+input[type=search],input[type=text]{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips input{width:auto;flex:1 1 240px}
+.ch{position:relative;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--tx);font:inherit;font-size:.92rem;cursor:pointer}
+.ch[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.ch:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);background:var(--tx);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:.8rem;font-weight:400;line-height:1.3;width:max-content;max-width:250px;z-index:9;text-align:left}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sect{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--ac2);border:1px solid var(--ac);font-size:.93rem}
+.srch{margin:20px 0 6px}
+.sum{margin:8px 0 10px;color:var(--mu)}
+.res{display:grid;gap:12px}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.b{position:relative;font-size:.75rem;padding:2px 8px;border-radius:6px;background:var(--ac2);color:var(--ac);font-weight:600}
+.b.sp{background:var(--ok);color:inherit}.b.vf{background:var(--wn);color:inherit}
+.card p{margin:4px 0;font-size:.93rem}
+.act{margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem}
+a{color:var(--ac)}
+.empty{padding:20px;text-align:center;color:var(--mu);border:1px dashed var(--bd);border-radius:12px}
+.aside{margin-top:24px;border-style:dashed}
+.aside h2{margin:0 0 6px;font-size:1.05rem}
+.aside .it{margin-top:8px;font-size:.93rem}
+button.rs{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+footer{max-width:980px;margin:0 auto;padding:16px;color:var(--mu);font-size:.8rem}
+/* Identité visuelle Alèfia — violet */
+:root{--bg:#f7f4fb;--card:#ffffff;--tx:#2d2340;--mu:#746580;--bd:#e4d9ef;--ac:#6d3bbd;--ac2:#f0e8fb;--wn:#fff7e8;--wnb:#e8b04a;--rd:#b3261e;--ok:#e9f6ee;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121f;--card:#211a2d;--tx:#f1eafb;--mu:#b7a8c9;--bd:#3b2d4d;--ac:#b79af4;--ac2:#302241;--wn:#3a2f17;--wnb:#a07a2c;--rd:#ff8a80;--ok:#1b3326;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17121f;--card:#211a2d;--tx:#f1eafb;--mu:#b7a8c9;--bd:#3b2d4d;--ac:#b79af4;--ac2:#302241;--wn:#3a2f17;--wnb:#a07a2c;--rd:#ff8a80;--ok:#1b3326;color-scheme:dark}
+body{background:radial-gradient(circle at 15% 0%,#ede4f8 0,transparent 32rem),radial-gradient(circle at 100% 20%,#e9def7 0,transparent 28rem),var(--bg)}
+header{background:linear-gradient(135deg,#4c1d95 0%,#6d3bbd 55%,#9061d9 100%);color:#fff;padding:28px 16px;box-shadow:0 8px 28px #4c1d9526}
+header .w{position:relative;padding-right:120px}
+header h1{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.02em;line-height:1.2}
+header p{max-width:760px;line-height:1.55}
+.brand{font-weight:700;letter-spacing:.1em;opacity:.9}
+.snake-link{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff18;color:#fff;text-decoration:none;font-weight:750;font-size:.85rem;box-shadow:0 4px 14px #2e145d26;transition:transform .18s ease,background .18s ease}
+.snake-link:hover{transform:translateY(-2px);background:#ffffff2b}
+.snake-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.snake-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;font-size:1.05rem;line-height:1}
+main{padding-top:22px}
+.disc,.rap{border-radius:14px;box-shadow:0 3px 12px #4c1d9508}
+.disc{border-color:#ead7a8}
+.rap{border-color:#d5bdf0}
+.panel,.card,.aside{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:0 5px 18px #4c1d950a}
+.panel{gap:18px}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 9px 24px #4c1d9512}
+.lab{font-weight:700;color:var(--tx)}
+.hint{color:var(--mu)}
+input[type=search],input[type=text]{border-radius:10px;background:var(--card);box-shadow:inset 0 1px 2px #4c1d9508}
+input[type=search]:focus,input[type=text]:focus{outline:3px solid #8b5cf62b;border-color:var(--ac)}
+.ch{background:var(--card);transition:background .15s ease,transform .15s ease}
+.ch:hover{transform:translateY(-1px);border-color:var(--ac)}
+.ch[aria-pressed="true"]{background:linear-gradient(135deg,#6d3bbd,#8b5cf6);border-color:#6d3bbd;box-shadow:0 3px 10px #6d3bbd30}
+.sect{border-color:#d5bdf0;border-radius:10px}
+.b{border-radius:999px}
+.b.sp{background:var(--ok);color:#276749}
+.b.vf{background:var(--wn);color:#8a5a00}
+button.rs{background:var(--card);border-color:#d5bdf0;border-radius:10px;color:var(--ac);font-weight:650}
+button.rs:hover{background:var(--ac2)}
+a{color:var(--ac);text-underline-offset:3px}
+.empty{border-radius:14px;background:var(--card)}
+.aside{background:linear-gradient(135deg,var(--card),var(--ac2))}
+footer{padding-bottom:28px}
+@media(max-width:600px){header{padding:22px 16px}header .w{padding-right:58px}.snake-link{width:42px;height:42px;padding:0;justify-content:center}.snake-link>span:last-child{display:none}.snake-icon{width:26px;height:26px}main{padding:14px}.panel,.card,.aside{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="snake-link" href="./snake.html" aria-label="Ouvrir le jeu Snake" title="Jouer au Snake">
+<span class="snake-icon" aria-hidden="true">🐍</span><span>Snake</span>
+</a>
+<div class="brand">Alèfia-CLIP · af.orientation.clip.fr</div>
+<h1>Orientation en psychiatrie lyonnaise</h1>
+<p>Aide à l’orientation vers les dispositifs du Vinatier, de Saint-Jean-de-Dieu, de Saint-Cyr et hors secteur.</p>
+</div></header>
+<main>
+<div class="disc"><b>Avertissement.</b> Cet outil est une aide à l’orientation, à titre indicatif. Il ne remplace ni l’évaluation clinique, ni l’avis d’un professionnel de santé, et ses concepteurs déclinent toute responsabilité quant à l’usage des informations affichées, qui peuvent être incomplètes ou obsolètes. Vérifiez les modalités d’accès auprès du service. <b>Urgence vitale : 15.</b></div>
+<div class="rap"><b>Rappel – sectorisation.</b> En psychiatrie de secteur, chaque patient dépend de l’établissement de son lieu de domicile. Lyon : <b>1er, 2e, 3e, 4e, 5e, 6e, 8e → Vinatier</b> ; <b>7e → Saint-Jean-de-Dieu</b> ; <b>9e → Saint-Cyr</b>. Pédopsychiatrie jusqu’à 16 ans, psychiatrie adulte à partir de 16 ans. <a href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener">Carte et liste des secteurs du Rhône (PDF, janvier 2021)</a></div>
+
+<div class="panel">
+<div><span class="lab">Sectorisation</span>
+<div class="chips" id="etab"><input type="text" id="com" list="coml" placeholder="ou choisir / saisir la commune (Lyon 2, Genas, Oullins…)" autocomplete="off" aria-label="Commune ou arrondissement du patient"><datalist id="coml"></datalist></div>
+<div class="sect" id="sect" hidden></div></div>
+<div><span class="lab">Âge du patient</span><div class="chips" id="age"></div></div>
+<div class="row">
+<div><span class="lab">Modalité de soins</span><div class="chips" id="mode"></div></div>
+<div><span class="lab">Objectif</span><div class="chips" id="obj"></div></div>
+</div>
+<div><span class="lab">Caractéristiques <span class="hint">(survolez un acronyme ; les dispositifs dédiés remontent en premier)</span></span><div class="chips" id="spe"></div></div>
+<div><button type="button" class="rs" id="rs">Réinitialiser</button></div>
+</div>
+
+<div class="srch"><label class="lab" for="q">Rechercher un dispositif <span class="hint">(la recherche ignore les filtres)</span></label><input type="search" id="q" placeholder="ex. RéCrEA, CAdEO, Mouv’Ado, PJA…" autocomplete="off"></div>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div class="res" id="res"></div>
+
+<section class="aside" aria-label="Écoute, veille et information">
+<h2>À part : écoute, veille et information</h2>
+<p class="hint" style="margin:0">Ces dispositifs ne sont pas des orientations de soins adressées par le soignant.</p>
+<div class="it"><b>3114</b> – numéro national de prévention du suicide, 24h/24 et 7j/7.</div>
+<div class="it"><b>Vigilans</b> – dispositif de recontact des personnes après une tentative de suicide. Coordonnées à compléter.</div>
+<div class="it"><b>LIVE (Vinatier)</b> – plateforme téléphonique d’information et d’orientation en santé mentale, tout âge, habitants du Rhône, proches et professionnels, 7j/7 8h-20h : ☎ 0 805 05 05 69. <a href="https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf" target="_blank" rel="noopener">Page du service</a></div>
+</section>
+</main>
+<footer>Maquette : données issues des livrets d’offre de soins des établissements et de la base Notion, à vérifier avant diffusion. « À vérifier » signale une tranche d’âge, un territoire ou des modalités non confirmés.</footer>
+
+<script>
+var V="https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf",A="https://www.ch-le-vinatier.fr/annuaires/poles-et-services-535.html",
+FL="https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/unite-flavigny-78.html",
+MO="https://www.ch-le-vinatier.fr/actualites-23/mouvados-une-premiere-equipe-mobile-pour-adolescent-au-vinatier-1391.html?no_cache=1&cHash=f2bc9c9262fee6a3bd7ad213a2eb6c7f",
+P="https://www.ch-le-vinatier.fr/documents/Documents/Plaquette_Institutionelle.pdf",CR="https://centre-ressource-rehabilitation.org/pole-centre-rive-gauche",
+CP="https://centre-ressource-rehabilitation.org/IMG/pdf/livret_pole_centre_rive_gauche_fevrier_2025.pdf",
+SJ="http://sjd.arhm.fr",SC="http://www.ch-st-cyr69.fr",
+MD="https://masante.universite-lyon.fr/mental-health/maisons-des-adolescents-support-service-313786.kjsp",
+SM="https://www.smc.asso.fr/",PJ="https://www.smc.asso.fr/PJA-pole-jeunes-adultes.php",SA="https://www.sante.fr/sante-mentale-et-communautes-smc-rhone-jeune-adulte",
+RE="https://www.santementale.fr/2023/07/recrea-dispositif-ambulatoire-innovant-pour-parcours-vie-patient-optimise/",IE="https://ieaja-lyon.fr/";
+var ZV="L1 L2 L3 L4 L5 L6 L8 VI BR DM VX RC",ZVE=ZV+" EL",ZC="L3 L6 L8",ZS="L9 MA NO",ZJ="L7 OU SE",ZEO="L1 L2 L4 L5 VI BR DM VX RC";
+var EN={V:["Vinatier","04 37 91 55 55"],S:["Saint-Cyr","04 72 42 19 19"],J:["Saint-Jean-de-Dieu","04 37 90 10 10"]};
+var ZE={L1:"V",L2:"V",L3:"V",L4:"V",L5:"V",L6:"V",L8:"V",VI:"V",BR:"V",DM:"V",VX:"V",RC:"V",EL:"V",L9:"S",MA:"S",NO:"S",L7:"J",OU:"J",SE:"J"};
+var ZL={};ZL[ZV]=ZL[ZVE]="Territoire du Vinatier";ZL[ZC]="Lyon 3e, 6e, 8e";ZL[ZS]="Territoire de Saint-Cyr";ZL[ZJ]="Territoire de Saint-Jean-de-Dieu";ZL[ZEO]="Pôles Est et Ouest du Vinatier";ZL.MA="Monts d’Or / L’Arbresle";
+var LY=["1er","2e","3e","4e","5e","6e","7e","8e","9e"],COM=[];
+LY.forEach(function(l,i){COM.push(["Lyon "+l,"L"+(i+1)])});
+[["Villeurbanne","VI"],["Bron","BR"],["Décines-Charpieu","DM"],["Meyzieu","DM"],["Vaulx-en-Velin","VX"],["Rillieux-la-Pape","RC"],["Caluire-et-Cuire","RC"],["Neuville-sur-Saône","RC"],["Chassieu","EL"],["Genas","EL"],
+["Saint-Cyr-au-Mont-d’Or","MA"],["L’Arbresle","MA"],["Villefranche-sur-Saône","NO"],["Tarare","NO"],["Belleville-en-Beaujolais","NO"],["Anse","NO"],["Beaujeu","NO"],["Thizy-les-Bourgs","NO"],["Amplepuis","NO"],["Gleizé","NO"],["Lamure-sur-Azergues","NO"],["Le Bois-d’Oingt","NO"],["Monsols","NO"],
+["Tassin-la-Demi-Lune","OU"],["Brindas","OU"],["Sainte-Foy-lès-Lyon","OU"],["Oullins","OU"],["Saint-Genis-Laval","OU"],["Irigny","OU"],["Mornant","OU"],["Yzeron","OU"],["Saint-Symphorien-sur-Coise","OU"],["Saint-Laurent-de-Chamousset","OU"],["Grigny","OU"],
+["Givors","SE"],["Condrieu","SE"],["Feyzin","SE"],["Saint-Priest","SE"],["Saint-Symphorien-d’Ozon","SE"],["Saint-Fons","SE"],["Vénissieux","SE"],["Écully","?"],["Limonest","?"]].forEach(function(c){COM.push(c)});
+var AGES=[["E","Enfant","0-11 ans"],["A","Ado","12-17 ans"],["J","Jeune adulte","18-25 ans"],["D","Adulte","26-64 ans"],["S","Personne âgée","65 ans et plus"]];
+var MODES=[["h","Hospitalisation","Hospitalisation temps plein"],["a","Ambulatoire","Ambulatoire, hôpital de jour, équipes mobiles"]];
+var OBJ=[["c","Crise"],["s","Suivi"],["o","Orientation"]];
+var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["c","TCA","Troubles des conduites alimentaires"],["o","TOC","Troubles obsessionnels compulsifs"],["p","PEP","Premier épisode psychotique"],["y","Psychotique"],["x","Thymique / anxieux"],["g","Agitation"],["f","Foyer / ASE","Jeune placé en foyer ou suivi par l’Aide sociale à l’enfance"]];
+/* [nom, établissement, âges, modalité(s), objectifs, caract., zones, détail, tél, lien, à vérifier] */
+var D=[
+["POP – Plateforme d’orientation Enfants/Ados","Vinatier","EA","a","o","",ZVE,"Premières demandes de soins 0-18 ans : évaluation rapide et orientation. Professionnels via SISRA.","0 800 71 51 50",V],
+["CMP enfants et ados (plateformes PEA)","Vinatier","EA","a","s","",ZVE,"Soins de proximité 0-18 ans, patients déjà connus ; premières demandes via POP.","",V],
+["Mouv’Ado – équipe mobile ados","Vinatier","A","a","cs","",ZVE,"13-18 ans : intervention à domicile pendant 8 semaines, jeunes en rupture scolaire, sociale ou familiale ; alternative ou relais de l’hospitalisation.","",MO],
+["ASAP – Accueil et soins pour adolescents","Vinatier","A","a","c","",ZVE,"Hôpital de jour ados du pôle PEA.","",A],
+["Flavigny – hospitalisation ados","Vinatier","A","h","c","","","12-18 ans du Rhône en décompensation aiguë ; temps plein ou partiel. Dispositif commun avec Ulysse (SJDD).","",FL],
+["UHBA – Unité d’hospitalisation brève pour adolescents","Vinatier","A","h","c","","","Pôle PEA, campus de Bron.","",A],
+["Ulysse – hospitalisation ados","Saint-Jean-de-Dieu","A","h","c","","","Dispositif commun d’hospitalisation des ados du Rhône avec Flavigny.","",SJ],
+["Unité mère-bébé (HC + HDJ)","Vinatier","E","ah","s","","","Hospitalisation complète et de jour mère-bébé, pôle PEA.","",P,1],
+["Hôpital de jour de crise ados","Saint-Cyr","A","a","c","tx",ZS,"6 places, 12-18 ans : idées suicidaires, TS, troubles anxio-dépressifs, dépendance, déscolarisation.","",SC,1],
+["Pôle enfants et ados (6 HDJ)","Saint-Cyr","EA","a","c","",ZS,"Secteur de pédopsychiatrie I14 de Saint-Cyr, 6 hôpitaux de jour à détailler.","",SC,1],
+["RESILUDE – équipe mobile","Saint-Cyr","EA","a","cs","f",ZS,"Pour jeunes en foyer (Dr Séverine Lejeune). Tranche d’âge exacte à confirmer.","",SC,1],
+["La Vague","Saint-Cyr","EA","a","s","","","Dispositif de pédopsychiatrie, à préciser.","",SC,1],
+["CEMADO – consultation ados","Saint-Jean-de-Dieu","A","a","so","",ZJ,"Dispositif ambulatoire ados.","",SJ],
+["CEMADO – équipes mobiles","Saint-Jean-de-Dieu","A","a","cs","",ZJ,"Équipes mobiles ados.","",SJ],
+["Secteurs de pédopsychiatrie SJDD (I11, I12)","Saint-Jean-de-Dieu","EA","a","s","",ZJ,"Une lettre ouverte (juin 2025) signale la fermeture annoncée de l’UAO ados Vénissieux / Saint-Priest / Mions : offre actuelle à vérifier.","",SJ,1],
+["Maison des adolescents du Rhône (Lyon 3e)","Hors secteur","A","a","o","","","Accueil, écoute et orientation. Tranche d’âge à confirmer.","",MD],
+["Maison des ados de L’Arbresle","Saint-Jean-de-Dieu","A","a","o","","MA","Accueil, écoute et orientation. Tranche d’âge à confirmer.","",MD],
+["Maison des ados Vienne + Monts d’Or","Hors secteur","A","a","o","","","Accueil, écoute et orientation. Tranche d’âge à confirmer.","",MD],
+["IEAJA (clinique pédiatrique)","Hors secteur","EA","h","s","","","Citée dans la base : modalités à préciser.","",IE,1],
+["UPC – Unité psychiatrique de crise","Vinatier","JDS","h","c","t","","Accueil des patients en crise psychiatrique du Rhône, campus de Bron. Prise en charge des ados à confirmer.","04 37 91 54 54",P,1],
+["UCO – Unité de crise et d’orientation","Vinatier","JDS","h","co","t","","Pôle Urgences psychiatriques, en lien avec l’UPC.","",P,1],
+["Unité de post-urgence","Vinatier","JDS","h","c","t",ZV,"Hospitalisation de post-urgence sectorisée.","",P,1],
+["CPS – Centre de prévention du suicide","Vinatier","JDS","a","c","t","","Crise suicidaire : rendez-vous rapide et suivi rapproché. Territoire à confirmer.","04 37 91 51 20",CP,1],
+["RéCrEA – Résolution de la crise en ambulatoire","Saint-Jean-de-Dieu","EAJDS","a","c","",ZJ,"AnTraiD (traitement à domicile) + AnClin (équipe mobile) + EGCA (hôpital de jour de crise). Territoire et âge à confirmer.","",RE,1],
+["CAdEO – accueil, évaluation et orientation","Vinatier","JD","a","o","",ZV,"1re demande de soins adulte 18-65 ans (ou arrêt des soins > 12 mois). 6 sites : Lyon 3/6/8, Perrache, Villeurbanne, Bron, Décines, Rillieux-Vaulx.","Lyon 3/6/8 : 04 26 73 86 30",V],
+["CMP adultes","Vinatier","JDS","a","s","",ZV,"Patients adultes déjà connus ; 7 CMP dans l’agglomération.","",V],
+["CATTP et CRP adultes","Vinatier","JD","a","s","",ZV,"Activités thérapeutiques et réhabilitation psychosociale, patients déjà connus.","",V],
+["Pôle Centre rive gauche – équipes mobiles","Vinatier","JD","a","cs","",ZC,"Soins intensifs à domicile (équipe nord 3e/6e, équipe sud 8e), patients déjà connus. SMAP à préciser.","04 26 73 86 35",CR,1],
+["Équipes mobiles adultes pôles Est et Ouest","Vinatier","JD","a","cs","",ZEO,"Soins intensifs à domicile pour patients déjà suivis.","Est : 04 37 91 50 78 · Ouest : 04 37 91 50 79",V],
+["ELIP’S – engagement dans les soins","Vinatier","JD","a","co","","","18-65 ans domiciliés dans le Rhône, non connus ou en rupture de soins > 1 an ; sollicitée par professionnels ou proches.","04 37 91 55 60",V],
+["HDJ intensifs adultes (Quadrille, Ouest, Est)","Vinatier","JD","a","c","",ZV,"Soins intensifs en hôpital de jour. Quadrille (Lyon 8e) : 04 26 73 86 03.","",V],
+["PEP’S – premiers épisodes psychotiques","Vinatier","JD","a","os","py",ZV,"18-35 ans ; adressés par urgences, médecins généralistes, santé universitaire, pôles adultes. 40 avenue Jean Mermoz, Lyon 8e.","04 26 73 86 02",V],
+["Hospitalisation complète – pôle Centre rive gauche","Vinatier","JD","h","c","g",ZC,"HC1 et HC3 (2 × 24 lits, Bron) pour crises aiguës graves avec risque hétéro ou auto-agressif. Pôles Est et Ouest à détailler.","",CR,1],
+["Pôles adultes de Saint-Cyr (G34, G35)","Saint-Cyr","JDS","ah","sc","",ZS,"Lyon 9e, Monts d’Or, L’Arbresle, Rhône Nord-Ouest : CMP, HDJ, hospitalisation à détailler.","04 72 42 19 19",SC,1],
+["Secteurs adultes de Saint-Jean-de-Dieu (G25, G26, G27)","Saint-Jean-de-Dieu","JDS","ah","sc","",ZJ,"CMP, HDJ, hospitalisation à détailler.","04 37 90 10 10",SJ,1],
+["Équipe mobile médico-sociale interpôlaire","Vinatier","JDS","a","co","","","Orientation et maintien en milieu médico-social ; pour professionnels du Vinatier et du médico-social.","04 37 91 50 74",V,1],
+["PASS psychiatrique","Vinatier","AJDS","a","o","","","Dès 16 ans, en situation de précarité sans couverture sociale ; sollicitée par les professionnels.","04 37 91 54 78",V],
+["PsyPA – CMP et CATTP personnes âgées","Vinatier","S","a","s","",ZV,"≥ 65 ans (hors patients déjà suivis en secteur adulte).","Hotline pro : 04 37 91 52 90",V],
+["PsyPA – équipes mobiles (SPID, EMPSYPA)","Vinatier","S","a","co","",ZV,"Soin psychiatrique à domicile et évaluation-orientation des personnes âgées.","EMPSYPA : 04 26 23 76 00",V],
+["SMC – ALP (accueil liaison psychothérapie)","Hors secteur","JD","a","cs","tx","","Soins ambulatoires intensifs de 2 mois : adultes en crise suicidaire, dépressive, anxieuse ou stress traumatique. Villeurbanne.","",SM],
+["SMC – MAP (maison d’accueil psychothérapique)","Hors secteur","JD","h","s","","","Soin résidentiel, 7 patients, séjours de 2 mois. Villeurbanne.","",SM],
+["SMC – Le Cerisier (communauté thérapeutique)","Hors secteur","JD","h","s","y","","7 patients présentant des troubles psychotiques ou de la personnalité graves. Villeurbanne.","",SM],
+["SMC – PJA (pôle jeunes adultes)","Hors secteur","AJ","a","so","","","16-25 ans en souffrance psychique et leur famille : entretien d’accueil puis suivi individuel ou en groupe. Villeurbanne.","04 72 65 75 00",PJ],
+["SMC – périnatalité et deuil périnatal","Hors secteur","JD","a","s","","","Consultations parent/bébé ou couple, entretiens familiaux, groupe thérapeutique. Nom du dispositif à préciser.","",SA,1],
+["Cliniques psychiatriques privées","Hors secteur","JDS","h","s","co","","Demande via Trajectoire. Pistes à confirmer : TCA (Saint-Vincent-de-Paul ?), TOC. Liste à compléter.","","https://trajectoire.sante-ara.fr",1]
+];
+var S={age:null,etab:null,zone:null,mode:[],obj:[],spe:[]};
+function nz(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g,"'").trim()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function chips(id,items,key,multi,after){var el=document.getElementById(id);items.forEach(function(it){var b=document.createElement("button");b.type="button";b.className="ch";b.textContent=it[1];if(it[2])b.setAttribute("data-tip",it[2]);b.setAttribute("aria-pressed","false");b.onclick=function(){
+var on=b.getAttribute("aria-pressed")==="true";
+if(multi){var i=S[key].indexOf(it[0]);if(i<0)S[key].push(it[0]);else S[key].splice(i,1);b.setAttribute("aria-pressed",String(i<0))}
+else{Array.prototype.forEach.call(el.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});S[key]=on?null:it[0];b.setAttribute("aria-pressed",String(!on))}
+if(after)after();render()};el.insertBefore(b,el.querySelector("input"))})}
+chips("etab",[["V","Vinatier"],["S","Saint-Cyr"],["J","Saint-Jean-de-Dieu"]],"etab",false,function(){S.zone=null;S.bad=null;document.getElementById("com").value=""});
+chips("age",AGES,"age",false);chips("mode",MODES,"mode",true);chips("obj",OBJ,"obj",true);chips("spe",SPE,"spe",true);
+document.getElementById("coml").innerHTML=COM.map(function(c){return'<option value="'+esc(c[0])+'">'}).join("");
+function lookup(t){var n=nz(t),m;if(!n)return null;
+if(m=n.match(/^690(0[1-9])$/))return{z:"L"+(+m[1]),l:"Lyon "+LY[+m[1]-1]};
+if(m=n.match(/^lyon\s*([1-9])/))return{z:"L"+m[1],l:"Lyon "+LY[+m[1]-1]};
+var f=COM.filter(function(c){return nz(c[0])===n})[0]||COM.filter(function(c){return nz(c[0]).indexOf(n)===0})[0];return f?{z:f[1],l:f[0]}:{z:null}}
+function setCom(){var v=document.getElementById("com").value,r=lookup(v);S.zone=null;
+Array.prototype.forEach.call(document.querySelectorAll("#etab .ch"),function(c){c.setAttribute("aria-pressed","false")});
+if(r&&r.z&&r.z!=="?"){S.zone=r.z;S.etab=ZE[r.z];S.cl=r.l;var i=["V","S","J"].indexOf(S.etab);document.querySelectorAll("#etab .ch")[i].setAttribute("aria-pressed","true")}
+else{S.etab=null;S.cl=null;S.bad=v.trim()?(r&&r.z==="?"?"q":"u"):null}
+if(S.zone)S.bad=null;render()}
+document.getElementById("com").addEventListener("input",function(){var r=lookup(this.value);if(!this.value||(r&&r.z)||nz(this.value).length>3)setCom()});
+function banner(){var e=document.getElementById("sect");
+if(S.etab){var k=EN[S.etab],h=S.zone?"<b>"+esc(S.cl)+"</b> → <b>Secteur "+k[0]+"</b>":"<b>Secteur "+k[0]+"</b>";h+=" · standard "+k[1];
+if(S.zone&&ZC.indexOf(S.zone)>=0)h+=" · adulte : pôle Centre rive gauche (secteur G36, 04 26 73 86 30)";
+if(S.zone==="EL")h+=" · rattachement à confirmer";
+h+='<br><span class="hint">Pédopsychiatrie jusqu’à 16 ans, psychiatrie adulte dès 16 ans (document sectorisation, janvier 2021). Rattachement par commune à confirmer auprès de l’établissement.</span>';e.innerHTML=h;e.hidden=false}
+else if(S.bad){e.innerHTML=S.bad==="q"?"Secteur à confirmer pour cette commune (Saint-Cyr ou Saint-Jean-de-Dieu selon la carte) : choisissez l’établissement ci-dessus.":"Commune non reconnue : choisissez l’établissement ci-dessus.";e.hidden=false}
+else e.hidden=true}
+function ageLab(a){return a.length>=5?"Tout âge":a.split("").map(function(c){return AGES.filter(function(x){return x[0]===c})[0][1]}).join(" · ")}
+function inZ(x,z){return(" "+x[6]+" ").indexOf(" "+z+" ")>=0}
+function render(){banner();
+var q=nz(document.getElementById("q").value),sp=S.spe,r;
+if(q){r=D.filter(function(x){return nz(x[0]+" "+x[1]+" "+x[7]).indexOf(q)>=0})}
+else{r=D.filter(function(x){
+if(S.age&&x[2].indexOf(S.age)<0)return false;
+if(S.zone&&x[6]&&!inZ(x,S.zone))return false;
+if(!S.zone&&S.etab&&x[6]&&ZE[x[6].split(" ")[0]]!==S.etab)return false;
+if(S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;
+if(S.obj.length&&!S.obj.some(function(o){return x[4].indexOf(o)>=0}))return false;
+return true})}
+var sm=function(x){return S.zone&&x[6]&&inZ(x,S.zone)?1:(!S.zone&&S.etab&&x[6]?1:0)};
+var sc=function(x){return sm(x)*10+sp.filter(function(s){return x[5].indexOf(s)>=0}).length};
+r=r.map(function(x,i){return[sc(x),i,x]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+var s=document.getElementById("sum"),o=document.getElementById("res");
+s.textContent=r.length+" dispositif"+(r.length>1?"s":"")+(q?" trouvé"+(r.length>1?"s":"")+" pour « "+document.getElementById("q").value.trim()+" »":"")+(!q&&S.etab?" · les dispositifs sans restriction géographique restent affichés":"");
+if(!q&&sp.length&&!r.some(function(t){return t[0]%10>0}))s.textContent+=" · aucun dispositif dédié à cette caractéristique n’est référencé";
+if(!r.length){o.innerHTML='<div class="empty">Aucun dispositif ne correspond. Élargissez les filtres ou appelez la plateforme LIVE (0 805 05 05 69).</div>';return}
+o.innerHTML=r.map(function(t){var x=t[2],b='<span class="b">'+esc(x[1])+'</span>';
+x[3].split("").forEach(function(k){b+='<span class="b">'+MODES.filter(function(m){return m[0]===k})[0][1]+'</span>'});
+b+='<span class="b">'+ageLab(x[2])+'</span>';
+x[4].split("").forEach(function(k){b+='<span class="b">'+OBJ.filter(function(o){return o[0]===k})[0][1]+'</span>'});
+x[5].split("").forEach(function(k){var d=SPE.filter(function(z){return z[0]===k})[0];b+='<span class="b sp"'+(d[2]?' data-tip="'+esc(d[2])+'" tabindex="0"':'')+'>'+d[1]+'</span>'});
+if(t[0]>=10)b+='<span class="b sp">Secteur du patient</span>';
+b+=x[6]?'<span class="b">'+esc(ZL[x[6]]||"Secteur restreint")+'</span>':'';
+if(x[10])b+='<span class="b vf">À vérifier</span>';
+return'<div class="card"><h3>'+esc(x[0])+'</h3><div class="meta">'+b+'</div><p>'+esc(x[7])+'</p><div class="act">'+(x[8]?'<span>☎ '+esc(x[8])+'</span>':'')+(x[9]?'<a href="'+x[9]+'" target="_blank" rel="noopener">Page du service</a>':'')+'</div></div>'}).join("")}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],obj:[],spe:[]};document.getElementById("q").value="";document.getElementById("com").value="";Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
+render();
+</script>
+</body>
+</html>
