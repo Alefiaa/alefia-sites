@@ -194,8 +194,8 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   for(let i=snake.length-1;i>=0;i--){
    const p=snake[i];
    if(i===0){drawProfessor(p.x,p.y);continue}
-   rounded(p.x*S+5,p.y*S+5,S-10,S-10,9,i%2?'#8b5cf6':'#7c3aed');
-   circle(p.x*S+12,p.y*S+12,2,'#ddd6fe');
+   /* Chaque segment du serpent redevient un petit externe varié. */
+   drawExternal(p.x,p.y,makeExternal(i));
   }
  }
  function draw(){
@@ -204,11 +204,12 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   ctx.strokeStyle='#e2d5ef';ctx.lineWidth=.6;
   for(let x=0;x<=W;x++){ctx.beginPath();ctx.moveTo(x*S,0);ctx.lineTo(x*S,480);ctx.stroke()}
   for(let y=0;y<=H;y++){ctx.beginPath();ctx.moveTo(0,y*S);ctx.lineTo(640,y*S);ctx.stroke()}
+  drawSnake();
+  /* Les éléments à récupérer restent visibles, même près du serpent. */
   if(food){
    if(foodType==='plant')drawPlant(food.x,food.y);
    else if(foodPerson)drawExternal(food.x,food.y,foodPerson);
   }
-  drawSnake();
  }
  function spawn(type){
   foodType=type;
