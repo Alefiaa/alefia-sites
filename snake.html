@@ -101,7 +101,7 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
  const SKINS=['#f2c29b','#d99a6c','#b97850','#8d5524','#f5d0aa','#c68642'];
  const HAIRS=['#2f2530','#4a342a','#6b4226','#1f2937','#7c4a03','#3b2d4d'];
  const STYLES=['long','short','calot','curly','glasses','calotBeard'];
- let snake=[],dir,nextDir,food=null,foodType='student',foodPerson=null;
+ let snake=[],bodyItems=[],dir,nextDir,food=null,foodType='student',foodPerson=null;
  let students=0,plants=0,score=0,best=0,running=false,over=false,timer=null,externalIndex=0;
  try{best=Number(localStorage.getItem('alefia-snake-best'))||0}catch(e){}
  function rounded(x,y,w,h,r,color){
@@ -189,14 +189,14 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   ctx.restore();
  }
  function drawSnake(){
-  for(let i=snake.length-1;i>=0;i--){
-   const p=snake[i];
-   if(i===0){drawProfessor(p.x,p.y);continue}
-   /* Après une plante mangée, la pointe de la queue devient verte. */
-   if(i===snake.length-1&&plants>0){drawPlant(p.x,p.y);continue}
-   /* Chaque autre segment du serpent est un petit externe varié. */
-   drawExternal(p.x,p.y,makeExternal(i));
+  /* Les éléments mangés sont dessinés dans leur ordre d'ingestion. */
+  for(let i=snake.length-1;i>=1;i--){
+   const p=snake[i],item=bodyItems[i-1];
+   if(!item)continue;
+   if(item.type==='plant')drawPlant(p.x,p.y);
+   else drawExternal(p.x,p.y,item.person);
   }
+  if(snake.length)drawProfessor(snake[0].x,snake[0].y);
  }
  function draw(){
   ctx.fillStyle='#f3eef9';ctx.fillRect(0,0,640,480);
@@ -225,7 +225,7 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   el('score').textContent=score;el('best').textContent=best;
  }
  function reset(){
-  clearInterval(timer);snake=[{x:8,y:7},{x:7,y:7},{x:6,y:7},{x:5,y:7}];
+  clearInterval(timer);snake=[{x:8,y:7}];bodyItems=[];
   dir={x:1,y:0};nextDir={x:1,y:0};students=0;plants=0;score=0;running=false;over=false;externalIndex=0;food=null;
   spawn('student');update();draw();
   el('overlayTitle').textContent='La visite commence bientôt !';
@@ -254,6 +254,8 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   if(body.some(s=>s.x===head.x&&s.y===head.y)){end();return}
   snake.unshift(head);
   if(eating){
+   const eatenItem=foodType==='plant'?{type:'plant'}:{type:'student',person:foodPerson};
+   bodyItems.push(eatenItem);
    if(foodType==='student'){
     students++;score+=10;
     if(students%10===0){
