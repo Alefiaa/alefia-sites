@@ -95,6 +95,14 @@ footer{padding-bottom:28px}
 .cat-mobile{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 .cat-hdj{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 .cat-orientation{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+
+.category-group{margin-bottom:18px}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.quick-label{font-size:.8rem;color:var(--mu);font-weight:700}
+.quick a,.quick>span:not(.quick-label){display:inline-block;padding:4px 8px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--ac);font-size:.78rem;text-decoration:none}
+.cat-hospit{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+.cat-suivi{background:#ecfeff;color:#0e7490;border-color:#a5f3fc}
+.cat-autre{background:var(--ac2);color:var(--ac)}
 </style>
 </head>
 <body>
@@ -108,12 +116,12 @@ footer{padding-bottom:28px}
 </div></header>
 <main>
 <div class="disc"><b>Avertissement.</b> Cet outil est une aide à l’orientation, à titre indicatif. Il ne remplace ni l’évaluation clinique, ni l’avis d’un professionnel de santé, et ses concepteurs déclinent toute responsabilité quant à l’usage des informations affichées, qui peuvent être incomplètes ou obsolètes. Vérifiez les modalités d’accès auprès du service. <b>Urgence vitale : 15.</b></div>
-<div class="rap"><b>Rappel, sectorisation :</b> <a href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener">Carte et liste des secteurs du Rhône (PDF)</a></div>
+<div class="rap"><b>Sectorisation :</b> <a href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener">Carte et liste des secteurs du Rhône (PDF)</a></div>
 
 <div class="panel">
 <div><span class="lab">Sectorisation</span>
 <div class="chips" id="etab"><input type="text" id="com" list="coml" placeholder="ou choisir / saisir la commune (Lyon 2, Genas, Oullins…)" autocomplete="off" aria-label="Commune ou arrondissement du patient"><datalist id="coml"></datalist></div>
-<div class="sect" id="sect" hidden></div></div>
+</div>
 <div><span class="lab">Âge du patient</span><div class="chips" id="age"></div></div>
 <div><span class="lab">Modalité de soins</span><div class="chips" id="mode"></div></div>
 <div><span class="lab">Caractéristiques <span class="hint">(plusieurs choix possibles ; les dispositifs correspondants remontent en premier)</span></span><div class="chips" id="spe"></div></div>
@@ -121,16 +129,11 @@ footer{padding-bottom:28px}
 </div>
 
 <div class="srch"><label class="lab" for="q">Rechercher un dispositif <span class="hint">(la recherche ignore les filtres)</span></label><input type="search" id="q" placeholder="ex. RéCrEA, CAdEO, Mouv’Ado, PJA…" autocomplete="off"></div>
+<div id="quick" class="quick" aria-label="Repères rapides"></div>
 <div class="sum" id="sum" aria-live="polite"></div>
 <div class="res" id="res"></div>
 
-<section class="aside" aria-label="Écoute, veille et information">
-<h2>À part : écoute, veille et information</h2>
-<p class="hint" style="margin:0">Ces dispositifs ne sont pas des orientations de soins adressées par le soignant.</p>
-<div class="it"><b>3114</b> – numéro national de prévention du suicide, 24h/24 et 7j/7.</div>
-<div class="it"><b>Vigilans</b> – dispositif de recontact des personnes après une tentative de suicide. Coordonnées à compléter.</div>
-<div class="it"><b>LIVE (Vinatier)</b> – plateforme téléphonique d’information et d’orientation en santé mentale, tout âge, habitants du Rhône, proches et professionnels, 7j/7 8h-20h : ☎ 0 805 05 05 69. <a href="https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf" target="_blank" rel="noopener">Page du service</a></div>
-</section>
+
 </main>
 <footer>Maquette : données issues des livrets d’offre de soins des établissements et de la base Notion, à vérifier avant diffusion. « À vérifier » signale une tranche d’âge, un territoire ou des modalités non confirmés.</footer>
 
