@@ -2,7 +2,8 @@
 
 Projet statique composé de deux pages :
 
-- `index.html` : orientation en psychiatrie lyonnaise, avec les filtres et la recherche d’origine.
+- `index.html` : orientation en psychiatrie lyonnaise, avec les filtres et la recherche.
+- `app.js` : logique du site et données importées de la base Notion « Offre de soins en psychiatrie - Lyon ».
 - `snake.html` : jeu Snake avec des externes variés et une plante verte tous les 10 externes.
 
 Le bouton **Snake** en haut à droite de `index.html` ouvre le jeu. Le jeu possède un lien retour vers le site principal.
@@ -28,6 +29,6 @@ Pour un nom de domaine personnel, ajouter le domaine dans les réglages GitHub P
 
 ## Notes
 
-- Les pages sont autonomes : aucun framework, aucune bibliothèque externe et aucune image à installer.
+- Aucun framework ou bibliothèque externe n’est nécessaire ; `app.js` est inclus dans le projet.
 - Le PDF fourni avec la maquette n’est pas inclus dans ce projet.
 - Les informations de santé restent à vérifier avant diffusion publique, comme l’indique l’avertissement du site.
