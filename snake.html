@@ -100,7 +100,6 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
  const TAU=Math.PI*2;
  const SKINS=['#f2c29b','#d99a6c','#b97850','#8d5524','#f5d0aa','#c68642'];
  const HAIRS=['#2f2530','#4a342a','#6b4226','#1f2937','#7c4a03','#3b2d4d'];
- const SHIRTS=['#a78bfa','#60a5fa','#34d399','#f472b6','#fb923c','#818cf8','#facc15','#2dd4bf'];
  const STYLES=['long','short','calot','curly','glasses','calotBeard'];
  let snake=[],dir,nextDir,food=null,foodType='student',foodPerson=null;
  let students=0,plants=0,score=0,best=0,running=false,over=false,timer=null,externalIndex=0;
@@ -123,8 +122,7 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   return{
    style,
    skin:SKINS[Math.floor(index/cycle)%SKINS.length],
-   hair:HAIRS[Math.floor(index/(cycle*SKINS.length))%HAIRS.length],
-   shirt:SHIRTS[index%SHIRTS.length]
+   hair:HAIRS[Math.floor(index/(cycle*SKINS.length))%HAIRS.length]
   };
  }
  function drawProfessor(x,y){
@@ -151,18 +149,18 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   if(p.style==='curly'){
    circle(-8,-10,4,p.hair);circle(8,-10,4,p.hair);circle(-7,-15,4,p.hair);circle(7,-15,4,p.hair);circle(0,-17,5,p.hair);
   }
-  rounded(-9,-1,18,14,5,p.shirt);
-  ctx.fillStyle='#ffffffa8';ctx.fillRect(-3,0,6,3);
+  /* Blouse blanche pour tous les externes, avec un col violet discret. */
+  rounded(-10,-2,20,16,6,'#d8c7eb');
+  rounded(-9,-1,18,14,5,'#fff');
+  ctx.fillStyle='#8b5cf6';ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(0,5);ctx.lineTo(3,0);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#c4b5fd';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-5,1);ctx.lineTo(-2,7);ctx.moveTo(5,1);ctx.lineTo(2,7);ctx.stroke();
   circle(0,-8,7.5,p.skin);
-  if(p.style==='short'||p.style==='calot'||p.style==='glasses'||p.style==='calotBeard'){
-   ctx.fillStyle=p.hair;ctx.beginPath();ctx.arc(0,-10,8,Math.PI,TAU);ctx.lineTo(8,-7);ctx.quadraticCurveTo(3,-12,0,-10);ctx.lineTo(-8,-7);ctx.fill();
-  }
-  if(p.style==='long'){
-   ctx.fillStyle=p.hair;ctx.beginPath();ctx.arc(0,-11,8,Math.PI,TAU);ctx.lineTo(8,-7);ctx.quadraticCurveTo(3,-12,0,-10);ctx.lineTo(-8,-7);ctx.fill();
-  }
   if(p.style==='calot'||p.style==='calotBeard'){
-   rounded(-6,-18,12,5,2,'#f7d154');
-   ctx.fillStyle='#fff7ae';ctx.fillRect(-5,-17,10,1.5);
+   /* Le calot couvre entièrement les cheveux. */
+   ctx.fillStyle='#f7d154';ctx.beginPath();ctx.arc(0,-8,8,Math.PI,TAU);ctx.lineTo(8,-9);ctx.lineTo(-8,-9);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#fff7ae';ctx.fillRect(-7,-12,14,1.5);
+  }else if(p.style==='short'||p.style==='glasses'||p.style==='long'){
+   ctx.fillStyle=p.hair;ctx.beginPath();ctx.arc(0,-10,8,Math.PI,TAU);ctx.lineTo(8,-7);ctx.quadraticCurveTo(3,-12,0,-10);ctx.lineTo(-8,-7);ctx.fill();
   }
   circle(-3,-8,1.1,'#3b302b');circle(3,-8,1.1,'#3b302b');
   ctx.strokeStyle='#9a5147';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,-5,2,.2,2.9);ctx.stroke();
@@ -194,7 +192,9 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   for(let i=snake.length-1;i>=0;i--){
    const p=snake[i];
    if(i===0){drawProfessor(p.x,p.y);continue}
-   /* Chaque segment du serpent redevient un petit externe varié. */
+   /* Après une plante mangée, la pointe de la queue devient verte. */
+   if(i===snake.length-1&&plants>0){drawPlant(p.x,p.y);continue}
+   /* Chaque autre segment du serpent est un petit externe varié. */
    drawExternal(p.x,p.y,makeExternal(i));
   }
  }
