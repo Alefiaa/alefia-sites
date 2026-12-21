@@ -119,6 +119,12 @@ footer{padding-bottom:28px}
 .ch.etab-filter-S[aria-pressed="true"]{background:#58b1be;border-color:#58b1be;color:#2d2340}
 .ch.etab-filter-J{border-color:#f39000;color:#b26a00}
 .ch.etab-filter-J[aria-pressed="true"]{background:#f39000;border-color:#f39000;color:#2d2340}
+.b.clinic{background:#6b7280;color:#fff}
+.filter-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.filter-pair>div{min-width:0}
+@media(max-width:700px){.filter-pair{grid-template-columns:1fr}}
+.ch.urgence-filter{border-color:var(--bd);color:var(--tx);background:var(--card)}
+.ch.urgence-filter[aria-pressed="true"]{background:#FF5A5A;border-color:#FF5A5A;color:#fff;box-shadow:0 3px 10px #FF5A5A33}
 </style>
 </head>
 <body>
@@ -138,7 +144,10 @@ footer{padding-bottom:28px}
 <div class="chips" id="etab"><input type="text" id="com" list="coml" placeholder="ou choisir / saisir la commune (Lyon 2, Genas, Oullins…)" autocomplete="off" aria-label="Commune ou arrondissement du patient"><datalist id="coml"></datalist></div>
 </div>
 <div><span class="lab">Âge du patient :</span><div class="chips" id="age"></div></div>
+<div class="filter-pair">
 <div><span class="lab">Modalité de soins :</span><div class="chips" id="mode"></div></div>
+<div><span class="lab">Prise en charge rapide :</span><div class="chips" id="rapid"></div></div>
+</div>
 <div><span class="lab">Caractéristiques : <span class="hint">(plusieurs choix possibles ; les dispositifs correspondants remontent en premier)</span></span><div class="chips" id="spe"></div></div>
 <div><button type="button" class="rs" id="rs">Réinitialiser</button></div>
 </div>
@@ -152,6 +161,6 @@ footer{padding-bottom:28px}
 </main>
 <footer><a href="./mentions-legales.html">Mentions légales</a></footer>
 
-<script src="./app.js?v=20261221-5"></script>
+<script src="./app.js?v=20261221-12"></script>
 </body>
 </html>
