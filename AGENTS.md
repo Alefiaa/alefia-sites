@@ -52,9 +52,9 @@ Ouvrir http://localhost:8000/. Il n’y a pas de framework ni de suite de tests 
 
 ## État actuel, limites et prochaines étapes
 
-- Dernière version publiée sur `main` : 45 dispositifs. Copie locale commitée : 55 dispositifs et 35 lignes « Prise en charge rapide » à oui ; modifications non poussées.
+- Version locale et GitHub : 55 dispositifs et 35 lignes « Prise en charge rapide » à oui. La précédente version publiée comptait 45 dispositifs.
 - Limites connues : absence de synchronisation Notion automatique, recherche qui ignore les filtres, absence de tests automatisés et flyer base64 qui alourdit `app.js`. Dix lignes Notion ont un âge vide, ADDICTO n’a pas établissement/âge/type/secteur, et KDO/368 est absent de la base relue.
-- Prochaines étapes : faire compléter ces champs dans Notion, vérifier KDO/368, puis pousser les modifications après accord.
+- Prochaines étapes : faire compléter ces champs dans Notion, vérifier KDO/368, puis valider les prochaines modifications avant publication.
 
 ## Règles de travail
 
