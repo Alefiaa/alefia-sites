@@ -52,9 +52,11 @@ header .wm svg{display:block;width:100%;height:auto}
 main{padding-block:22px 48px}
 
 /* Filtres */
-.panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-m);padding:clamp(12px,1.6vw,16px) clamp(12px,2vw,20px);display:grid;gap:10px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-m);padding:clamp(12px,1.6vw,16px) clamp(12px,2vw,20px);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.panel>*{min-width:0}
 .panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.panel-top h2{margin:0;font-size:1rem}
+.panel-top h2{margin:0;font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+.fsum,.unfold,.panel-go{display:none}
 button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac);font-weight:600;text-decoration:underline;cursor:pointer}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .lab{font-weight:700;font-size:.95rem}
@@ -94,9 +96,10 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .qbox.on{border-color:var(--ac)}
 .qbox input{flex:1;min-width:0;min-height:36px;border:0;outline:none;background:none;font-size:.95rem}
 .hint{margin:4px 0 0;font-size:.82rem;line-height:1.45;color:var(--mu)}
+.hint:empty{display:none}
 #spe{flex:999 1 520px;min-width:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .grp{min-width:0}.grp-r{flex:1 1 140px}.grp-c{flex:3 1 340px}.grp-x{flex:2 1 240px}
-.grp>p{margin:0 0 4px;font-size:.82rem;font-weight:600;color:var(--mu)}
+.grp>p{margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--tx)}
 .chips-row{display:flex;flex-wrap:wrap;gap:5px}
 .grp .none{padding:10px 0;font-size:.82rem;color:#756C88}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:1000;width:max-content;max-width:250px;padding:6px 9px;border-radius:8px;background:var(--tx);color:#fff;font-size:.8rem;font-weight:400;line-height:1.3;pointer-events:none}
@@ -109,6 +112,7 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .ts-inline>.work{grid-area:work}
 .search{display:flex;align-items:center;gap:10px;padding:0 18px;background:#fff;border:1px solid var(--bd);border-radius:999px}
 .search input{flex:1;min-width:0;min-height:50px;border:0;outline:none;background:none;font-size:1rem}
+.qhint{margin:6px 0 0 18px;font-size:.82rem;color:var(--mu)}
 .sum{margin:0;font-size:.93rem;color:var(--mu)}
 .sum:empty{display:none}
 /* Barre des types de dispositifs : surligneur lilas en demi-pilule + filet (choix V3 du 24/12/2026) */
@@ -124,12 +128,15 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .tab-ind{position:absolute;top:0;left:0;z-index:0;pointer-events:none;transition:transform .34s cubic-bezier(.3,1.3,.5,1),width .34s cubic-bezier(.3,1.3,.5,1)}
 .tab-ind::after{content:"";position:absolute;left:-4px;right:-4px;bottom:9px;height:13px;border-radius:999px;background:#E4D9FB}
 .quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
-.quick-label{font-size:.82rem;font-weight:600;color:var(--mu)}
-.quick a,.quick>span:not(.quick-label){display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);font-size:.8rem;text-decoration:none}
+.quick-label{font-size:.88rem;color:var(--mu)}
+.quick a,.quick>span:not(.quick-label):not(.sep){font-size:.88rem;font-weight:600}
+.quick .sep{color:var(--mu)}
+.tabtip{position:fixed;z-index:1000;width:max-content;max-width:250px;padding:6px 9px;border-radius:8px;background:var(--tx);color:#fff;font-size:.8rem;line-height:1.3;pointer-events:none}
 .list{background:#fff;border:1px solid var(--bd);border-radius:var(--r-m);overflow:hidden}
 .row{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr) 40px;align-items:center;gap:8px 16px}
 .list-head{padding:12px 18px;border-bottom:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--mu)}
-.cat-head{margin:0;padding:10px 18px;background:#FCFBFF;border-top:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--mu)}
+.cat-head{margin:0;padding:20px 18px 8px;border-top:1px solid var(--bd);font-size:1.15rem;font-weight:700;letter-spacing:-.01em;color:var(--tx)}
+.cat-head .n{font-size:.92rem;font-weight:600;color:var(--mu)}
 .list-head+.cat-head{border-top:0}
 .item{border-top:1px solid var(--line)}
 .cat-head+.item{border-top:0}
@@ -138,13 +145,10 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .nm strong{display:block;font-size:1rem;font-weight:700}
 .nm span{display:-webkit-box;margin-top:2px;overflow:hidden;color:var(--mu);line-height:1.4;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.b{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ac-d);font-size:.78rem;font-weight:600}
-.b.etab{color:#fff}
-.b.etab-v{background:#6d3bbd}.b.etab-s{background:#58b1be;color:#2d2340}.b.etab-j{background:#f39000;color:#2d2340}.b.etab-m{background:#007c83}.b.etab-r{background:#9e2a2b}.b.etab-h,.b.etab-f{background:#6b7280}.b.etab-a{background:#b91c1c}.b.etab-l{background:#15803d}.b.etab-t{background:#92400e}.b.etab-u{background:#be185d}
-.b.clinic{background:#6b7280;color:#fff}
-.b.cat-orientation{background:#EDE9FE}.b.cat-hdj{background:#DBEAFE;color:#1d4ed8}.b.cat-mobile{background:#D1FAE5;color:#047857}.b.cat-crise{background:#FFE4E6;color:#9f1239}.b.cat-hospit{background:#F3E8FF;color:#6d28d9}.b.cat-suivi{background:#CFFAFE;color:#0e7490}
+.et{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--tx)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%}.dot-V{background:#6d3bbd}.dot-S{background:#58b1be}.dot-J{background:#f39000}
 .meta .plain{font-size:.88rem;color:var(--mu)}
-.chev{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);transition:transform .15s}
+.chev{display:grid;place-items:center;width:32px;height:32px;color:#7C6AA6;transition:transform .15s}
 .item.open .chev{transform:rotate(180deg)}
 .det{display:flex;flex-wrap:wrap;gap:16px 32px;padding:4px 18px 20px;background:var(--hover)}
 .det p{flex:2 1 380px;margin:0;font-size:.95rem;line-height:1.55}
@@ -178,12 +182,20 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .row{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"nm ch" "meta meta"}
  .row .nm{grid-area:nm}.row .chev{grid-area:ch}.row .meta{grid-area:meta}
  .list-head{display:none}
+ /* Téléphone : panneau repliable (« Voir les dispositifs » / « Modifier ») */
+ .panel-go{display:block}
+ .panel-go button{width:100%;min-height:44px;border:0;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;cursor:pointer}
+ .panel.folded .line,.panel.folded .sit,.panel.folded .panel-go,.panel.folded #rs{display:none}
+ .panel.folded .fsum{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex-basis:100%;order:3}
+ .fsum span{padding:2px 10px;border-radius:999px;background:#EDE5FF;color:var(--ac-d);font-size:.88rem;font-weight:600}.fsum .none{background:none;padding:0;color:var(--mu);font-weight:400}
+ .panel.folded .unfold{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ac);border-radius:999px;background:#fff;color:var(--ac);font-weight:700;cursor:pointer}
+ .panel-top{flex-wrap:wrap}
  .list-head+.cat-head{border-top:0}
 }
 @media (max-width:560px){
  #tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
  #tabs.end{-webkit-mask-image:none;mask-image:none}
- .fld{width:100%}.seg{width:100%}.seg .ch{flex:1 1 30%;padding:0 6px}
+ .fld{width:100%}.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.seg::-webkit-scrollbar{display:none}.seg .ch{flex:none}
  #rapid,#rapid-oui{width:100%}
 }
 @media (pointer:coarse){.ch,#etab .ch{min-height:44px}.com-field input,.qbox input{min-height:44px}button.rs{min-height:44px}}
@@ -205,8 +217,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 
 <main class="w">
 
-<section class="panel" aria-labelledby="f-title">
-<div class="panel-top"><h2 id="f-title" class="ts-title">Votre patient</h2><button type="button" class="rs" id="rs">Réinitialiser</button></div>
+<section class="panel" id="panel" aria-labelledby="f-title">
+<div class="panel-top"><h2 id="f-title" class="ts-title">Votre patient</h2><button type="button" class="rs" id="rs">Réinitialiser</button><button type="button" class="unfold" id="unfold" aria-controls="panel" aria-expanded="true">Modifier</button><p class="fsum" id="fsum" aria-live="polite"></p></div>
 <div class="line"><span class="lab">Secteur :</span>
 <div id="etab"><label class="com-field"><span>ou commune</span><input type="text" id="com" list="coml" placeholder="Lyon 2, Genas, Oullins…" autocomplete="off" aria-label="Commune ou arrondissement du patient"></label><datalist id="coml"></datalist></div>
 </div>
@@ -218,8 +230,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 <div class="sit">
 <div class="sit-q">
 <label class="lab" for="speq">Situation</label>
-<div class="qbox" id="speqbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="speq" placeholder="Filtrer : tr, sco…" autocomplete="off"></div>
-<p class="hint" id="speq-hint">Tapez pour filtrer, cliquez pour choisir.</p>
+<div class="qbox" id="speqbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="speq" placeholder="Filtrer…" autocomplete="off"></div>
+<p class="hint" id="speq-hint"></p>
 </div>
 <div id="spe">
 <div class="grp grp-r" role="group" aria-label="Risque et crise"><p>Risque et crise</p><div class="chips-row" id="spe-r"></div></div>
@@ -227,11 +239,12 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 <div class="grp grp-x" role="group" aria-label="Contexte de vie"><p>Contexte de vie</p><div class="chips-row" id="spe-x"></div></div>
 </div>
 </div>
+<div class="panel-go"><button type="button" id="fold" aria-controls="panel" aria-expanded="true">Voir les dispositifs</button></div>
 </section>
 
 <section class="ts-inline" aria-labelledby="res-title">
 <h2 class="sr" id="res-title">Dispositifs</h2>
-<div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom (ignore les filtres)</span><input type="search" id="q" placeholder="Chercher un dispositif par nom : RéCrEA, CAdEO, Mouv’Ado… (ignore les filtres)" autocomplete="off"></label></div>
+<div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom</span><input type="search" id="q" placeholder="Chercher un dispositif par nom : RéCrEA, CAdEO, Mouv’Ado…" autocomplete="off" aria-describedby="qhint"></label><p class="qhint" id="qhint">La recherche porte sur tous les dispositifs, sans tenir compte des filtres.</p></div>
 <div class="scope">
 <p class="sum" id="sum" aria-live="polite"></p>
 <div id="tabs" role="tablist" aria-label="Catégories"></div>
@@ -243,6 +256,6 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261224-9"></script>
+<script src="./app.js?v=20261224-10"></script>
 </body>
 </html>
