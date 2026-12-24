@@ -187,7 +187,7 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Adressage non obligatoire. Dossier de 20 pages à remplir en ligne.",
       "telephone": "",
       "lien": "https://www.maison-halppy-care.fr/",
       "verifie": 0,
@@ -228,7 +228,7 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Adressage non obligatoire. Prise de rdv par le patient en ligne / téléphone.",
       "telephone": "",
       "lien": "https://masante.universite-lyon.fr/sante-mentale/le-102-centre-de-sante/le-102-centre-de-sante-universite-de-lyon-357821.kjsp",
       "verifie": 0,
@@ -269,7 +269,7 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Adressage non nécessaire si événement < 1an. Sinon adressage obligatoire : https://myhcl.sante-ra.fr/Espacepublic/crp_demanderdv.aspx",
       "telephone": "",
       "lien": "https://www.chu-lyon.fr/centre-regional-du-psychotraumatisme-auvergne-rhone-alpes-crp",
       "verifie": 0,
@@ -739,7 +739,7 @@
         ]
       },
       "territoire": "",
-      "details": "Soins ambulatoires intensifs de 2 mois, individuels et en groupe : adultes en crise suicidaire, dépressive, anxieuse ou en état de stress traumatique. 136 rue Louis Becker, Villeurbanne.",
+      "details": "Adressage : appel préalable obligatoire du psychiatre au 04 72 65 75 00.",
       "telephone": "",
       "lien": "https://www.smc.asso.fr/ALP-accueil-liaison-psychotherapie.php",
       "verifie": 0,
@@ -748,7 +748,7 @@
       ],
       "secteur": "Hors secteur",
       "liens": [],
-      "prise_en_charge_rapide": false
+      "prise_en_charge_rapide": true
     },
     {
       "dispositif": "SMC - PJA (Pôle Jeunes Adultes)",
@@ -777,7 +777,7 @@
         ]
       },
       "territoire": "",
-      "details": "Jeunes de 16 à 25 ans en souffrance psychique et leur famille : accueil téléphonique, entretien d'accueil, suivi thérapeutique individuel ou en groupe, pour amener progressivement vers le soin. 136 rue Louis Becker, Villeurbanne. 04 72 65 75 00.",
+      "details": "Jeunes de 16 à 25 ans en souffrance psychique et leur famille : accueil téléphonique, entretien d'accueil, suivi thérapeutique individuel ou en groupe, pour amener progressivement vers le soin. 136 rue Louis Becker, Villeurbanne. 04 72 65 75. Adressage non nécessaire.",
       "telephone": "",
       "lien": "https://www.smc.asso.fr/PJA-pole-jeunes-adultes.php",
       "verifie": 0,
@@ -946,7 +946,7 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Fiche vigilans à faire pour toute TS < 1 mois dont abandonnée (avorté) et interrompu. Faire une nouvelle fiche a chaque nouvelle TS. Si doute : faire la fiche.",
       "telephone": "",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/vigilans-288.html?cHash=a2438f987c522e9a835679598999727a",
       "verifie": 0,
@@ -1351,8 +1351,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "a",
@@ -1657,8 +1660,11 @@
         "libelle": "Saint-Jean-de-Dieu"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "h",
@@ -1723,7 +1729,7 @@
         ]
       },
       "territoire": "RHONE",
-      "details": "",
+      "details": "Adressage non nécessaire",
       "telephone": "",
       "lien": "https://mda69.fr/",
       "verifie": 0,
@@ -1750,8 +1756,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "a",
@@ -1833,8 +1842,11 @@
         "libelle": "Saint-Cyr"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "a",
@@ -2043,8 +2055,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "h",
@@ -2082,8 +2097,11 @@
         "libelle": "Saint-Jean-de-Dieu"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "a",
@@ -2165,8 +2183,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "h",
@@ -2204,8 +2225,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "a",

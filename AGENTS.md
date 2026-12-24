@@ -57,10 +57,10 @@ Ouvrir http://localhost:8000/. Il n’y a pas de framework ni de suite de tests 
 
 ## État actuel, limites et prochaines étapes
 
-- Version locale et GitHub : 55 dispositifs et 35 lignes « Prise en charge rapide » à oui. La précédente version publiée comptait 45 dispositifs.
-- Limites connues : absence de synchronisation Notion automatique, recherche qui ignore les filtres, absence de tests automatisés et flyer base64 qui alourdit `dispositifs.json` (≈ 100 Ko). Dix lignes Notion ont un âge vide, ADDICTO n’a pas établissement/âge/type/secteur, et KDO/368 est absent de la base relue.
+- Version des données : 55 dispositifs et 36 lignes « Prise en charge rapide » à oui ; la version GitHub avant cette mise à jour en comptait 35. La précédente version publiée comptait 45 dispositifs.
+- Limites connues : absence de synchronisation Notion automatique, recherche qui ignore les filtres, absence de tests automatisés et flyer base64 qui alourdit `dispositifs.json` (≈ 100 Ko). Deux lignes Notion ont un âge vide (ADDICTO et POP), ADDICTO n’a pas établissement/âge/type/secteur, le téléphone de SMC - PJA est incomplet dans Notion (`04 72 65 75`), et KDO/368 est absent de la base relue.
 - Refonte S4 (maquettes : canevas « Alèfia-CLIP — propositions de refonte UI »), passage des données dans `dispositifs.json` et nouvel en-tête « X » (canevas « Alèfia-CLIP — propositions de topbar ») commités le 24/12/2026 ; pas encore envoyés sur GitHub au moment du commit.
-- Prochaines étapes : envoyer le commit sur GitHub (mise en ligne) ; faire compléter ces champs dans Notion, vérifier KDO/368 ; faire valider les trois groupes de situations.
+- Prochaines étapes : faire compléter ces champs et corriger le téléphone PJA dans Notion, vérifier KDO/368 ; faire valider les trois groupes de situations.
 
 ## Règles de travail
 
