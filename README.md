@@ -7,7 +7,7 @@ Projet statique composé de deux pages :
 - `dispositifs.json` : données importées de la base Notion « Offre de soins en psychiatrie - Lyon ».
 - `snake.html` : jeu Snake avec des externes variés et une plante verte tous les 10 externes.
 
-Le bouton **Snake** en haut à droite de `index.html` ouvre le jeu. Le jeu possède un lien retour vers le site principal.
+La pastille au serpent, dans le coin bas droit de l’en-tête de `index.html`, ouvre le jeu Snake. Le jeu possède un lien retour vers le site principal.
 
 ## Lancer le site localement
 
