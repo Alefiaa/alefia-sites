@@ -79,7 +79,6 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .ch.etab-filter-S{border-color:#58b1be;color:#007c83}.ch.etab-filter-S[aria-pressed="true"]{background:#58b1be;color:#2d2340}
 .ch.etab-filter-J{border-color:#f39000;color:#a35f00}.ch.etab-filter-J[aria-pressed="true"]{background:#f39000;color:#2d2340}
 .com-field{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:0 16px}
-.com-field span{font-size:.88rem;font-weight:600;color:var(--mu);white-space:nowrap}
 .com-field input{flex:1;width:100%;min-width:0;min-height:38px;border:0;outline:none;background:none;font-size:1rem;font-weight:700}
 .com-field input::placeholder,.qbox input::placeholder,.search input::placeholder{color:#756C88;font-weight:400}
 .seg{display:flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--soft);border-radius:999px}
@@ -123,8 +122,9 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .sum{margin:0;font-size:.93rem;color:var(--mu)}
 .sum:empty{display:none}
 /* Barre des types de dispositifs : surligneur lilas en demi-pilule + filet (choix V3 du 24/12/2026) */
-#tabs{position:relative;isolation:isolate;display:flex;gap:22px;padding:0 0 2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+#tabs{position:relative;isolation:isolate;display:flex;gap:22px;padding:0 0 2px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}
 #tabs:empty{display:none}
+#tabs [data-tip]::after{content:none!important;display:none!important}
 #tabs::-webkit-scrollbar{display:none}
 #tabs button{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:transparent;color:var(--mu);font-size:.95rem;font-weight:600;white-space:nowrap;cursor:pointer;scroll-snap-align:start;transition:color .2s;-webkit-tap-highlight-color:transparent}
 #tabs button:hover{color:var(--tx)}
@@ -262,7 +262,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 <section class="panel" id="panel" aria-labelledby="f-title">
 <div class="panel-top"><h2 id="f-title" class="ts-title">Votre patient</h2><button type="button" class="rs" id="rs">Réinitialiser</button><button type="button" class="unfold" id="unfold" aria-controls="panel" aria-expanded="true">Modifier</button><p class="fsum" id="fsum" aria-live="polite"></p></div>
 <div class="line"><span class="lab">Secteur :</span>
-<div id="etab"><label class="com-field"><span>ou commune</span><input type="text" id="com" list="coml" placeholder="Lyon 2, Genas, Oullins…" autocomplete="off" aria-label="Commune ou arrondissement du patient"></label><datalist id="coml"></datalist></div>
+<div id="etab"><label class="com-field"><input type="text" id="com" list="coml" placeholder="Ou ville du patient (Lyon 3e, Bron…)" autocomplete="off" aria-label="Ville, arrondissement ou code postal du patient"></label><datalist id="coml"></datalist></div>
 </div>
 <div class="line">
 <div class="fld"><span class="lab" aria-hidden="true">Âge :</span><div class="seg" id="age" role="group" aria-label="Âge du patient"></div></div>
@@ -298,6 +298,6 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261224-12"></script>
+<script src="./app.js?v=20261224-13"></script>
 </body>
 </html>

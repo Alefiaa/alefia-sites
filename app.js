@@ -51,6 +51,7 @@ function chips(id,items,key,multi,after){
    }else S[key]=on?null:it[0];
    sync();
    if(after)after();
+   if(key==="spe"){var sq=document.getElementById("speq");if(sq.value){sq.value="";filterSpe()}}
    render();
   };
   if(key==="spe"){b.setAttribute("data-label",it[1]);document.getElementById("spe-"+(SPE_GROUP[it[0]]||"c")).appendChild(b)}
