@@ -206,8 +206,12 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  #rapid,#rapid-oui{width:100%}
 }
 .panel,.ts-inline{scroll-margin-top:80px}
+body.compact .card,body.compact #panel{display:none}
+body.compact header{padding-top:80px}
 .ctx{position:fixed;top:0;left:0;right:0;z-index:900;padding:8px 0 0;pointer-events:none;transform:translateY(-110%);transition:transform .25s ease}
 .ctx.on{transform:none}
+.ctx::before{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:var(--bg)}
+.ctx .w{position:relative}
 .ctx .bar{display:flex;align-items:center;gap:16px;min-height:56px;padding:6px 10px 6px 18px;border-radius:14px;background:var(--ac);color:#fff;box-shadow:0 6px 18px rgba(76,29,149,.25);pointer-events:auto}
 .ctx .mini{flex:none;width:120px;line-height:0}.ctx .mini svg{display:block;width:100%;height:auto}
 .ctx .vr{width:1px;height:28px;background:var(--ac-l)}
@@ -254,7 +258,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 <div class="ctx" id="ctx" hidden><div class="w"><div class="bar">
 <span class="mini" aria-hidden="true"></span><span class="vr" aria-hidden="true"></span>
 <p class="who" id="ctx-who" style="margin:0"></p>
-<div class="acts"><button type="button" class="mod" id="ctx-mod"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="long">Modifier les filtres</span><span class="short">Filtres</span></button><a class="mapi" href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener" aria-label="Carte des secteurs"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></a></div>
+<div class="acts"><button type="button" class="mod" id="ctx-mod" aria-controls="panel" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="long">Modifier les filtres</span><span class="short">Filtres</span></button><a class="mapi" href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener" aria-label="Carte des secteurs"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></a></div>
 </div></div></div>
 
 <main class="w">
@@ -298,6 +302,6 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261224-13"></script>
+<script src="./app.js?v=20261225-1"></script>
 </body>
 </html>
