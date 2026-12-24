@@ -79,7 +79,7 @@ function filterSpe(){
   if(none)none.hidden=!!shown;
   n+=shown;
  });
- document.getElementById("speq-hint").textContent=q?n+" situation"+(n>1?"s":"")+" correspond"+(n>1?"ent":"")+". Effacez le texte pour tout revoir.":"Tapez pour réduire la liste, puis cliquez une ou plusieurs situations. Les dispositifs correspondants remontent en premier.";
+ document.getElementById("speq-hint").textContent=q?n+" situation"+(n>1?"s":"")+" correspond"+(n>1?"ent":"")+".":"Tapez pour filtrer, cliquez pour choisir.";
 }
 document.getElementById("speq").addEventListener("input",filterSpe);
 document.getElementById("coml").innerHTML=COM.map(function(c){return'<option value="'+esc(c[0])+'">'}).join("");
@@ -140,7 +140,7 @@ function matchesGeography(x){
  if(!selected)return true;
  return x[6]===selected;
 }
-var CATS={orientation:{key:"orientation",label:"Orientation"},hdj:{key:"hdj",label:"HDJ / hôpital de jour"},mobile:{key:"mobile",label:"Équipe mobile"},crise:{key:"crise",label:"Hospitalisation de crise"},hospit:{key:"hospit",label:"Hospitalisation"},suivi:{key:"suivi",label:"Suivi / ambulatoire"},autre:{key:"autre",label:"Autres dispositifs"}};
+var CATS={orientation:{key:"orientation",label:"Orientation"},hdj:{key:"hdj",label:"HDJ / hôpital de jour",tab:"HDJ"},mobile:{key:"mobile",label:"Équipe mobile",tab:"Mobile"},crise:{key:"crise",label:"Hospitalisation de crise",tab:"Crise"},hospit:{key:"hospit",label:"Hospitalisation",tab:"Hospit."},suivi:{key:"suivi",label:"Suivi / ambulatoire",tab:"Suivi"},autre:{key:"autre",label:"Autres dispositifs",tab:"Autres"}};
 var CAT_ORDER=["orientation","hdj","mobile","crise","hospit","suivi","autre"];
 function typesOf(x){return Array.isArray(x[11])?x[11]:(x[11]?[x[11]]:[])}
 function isOrientationName(x){var n=nz(x[0]);return n.indexOf("pop")===0||n.indexOf("kdo")===0}
@@ -182,7 +182,7 @@ var s=document.getElementById("sum"),o=document.getElementById("res");var notes=
 if(TAB!=="all"&&!counts[TAB])TAB="all";
 document.getElementById("res-title").textContent=r.length+" dispositif"+(r.length>1?"s":"");
 var th='<button type="button" role="tab" data-tab="all" aria-selected="'+(TAB==="all")+'">Tout <span>'+r.length+'</span></button>';
-CAT_ORDER.forEach(function(c){if(counts[c])th+='<button type="button" role="tab" data-tab="'+c+'" aria-selected="'+(TAB===c)+'">'+esc(CATS[c].label)+' <span>'+counts[c]+'</span></button>'});
+CAT_ORDER.forEach(function(c){if(counts[c])th+='<button type="button" role="tab" data-tab="'+c+'" aria-selected="'+(TAB===c)+'" title="'+esc(CATS[c].label)+'">'+esc(CATS[c].tab||CATS[c].label)+' <span>'+counts[c]+'</span></button>'});
 document.getElementById("tabs").innerHTML=r.length?th:"";
 if(!r.length){o.innerHTML='<div class="empty">Aucun dispositif ne correspond. Élargissez les filtres ou appelez la plateforme LIVE (0 805 05 05 69).</div>';return}
 var html='<div class="row list-head" aria-hidden="true"><span>Dispositif</span><span>Établissement</span><span></span></div>',current=null;
