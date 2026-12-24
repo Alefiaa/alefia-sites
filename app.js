@@ -61,6 +61,9 @@ function chips(id,items,key,multi,after){
 }
 chips("etab",[["V","Vinatier"],["S","Saint-Cyr"],["J","Saint-Jean-de-Dieu"]],"etab",false,function(){S.zone=null;S.bad=null;document.getElementById("com").value=""});
 chips("age",AGES,"age",false);chips("mode",MODES,"mode","single");chips("spe",SPE,"spe",true);
+/* Âge et Soins : un fond violet glisse sous le bouton choisi. */
+function segs(){["age","mode"].forEach(function(id){var g=document.getElementById(id),ind=g.querySelector(".seg-ind");if(!ind){ind=document.createElement("span");ind.className="seg-ind";ind.setAttribute("aria-hidden","true");g.insertBefore(ind,g.firstChild)}var on=g.querySelector('.ch[aria-pressed="true"]');if(!on){ind.classList.remove("on");return}var first=!ind.classList.contains("on");if(first)ind.classList.add("no-move");ind.style.width=on.offsetWidth+"px";ind.style.height=on.offsetHeight+"px";ind.style.transform="translate("+on.offsetLeft+"px,"+on.offsetTop+"px)";if(first){ind.offsetWidth;ind.classList.remove("no-move")}ind.classList.add("on")})}
+segs();window.addEventListener("resize",segs);
 var rapidYes=document.createElement("button");
 rapidYes.type="button";
 rapidYes.id="rapid-oui";
@@ -163,7 +166,7 @@ function item(x){
  return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><strong>'+esc(x[0])+'</strong>'+(short?'<span>'+esc(short)+'</span>':'')+'</span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="3"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
 }
 function renderQuick(){var specs=[{label:"POP",test:function(x){return nz(x[0]).indexOf("pop")===0}},{label:"KDO",test:function(x){return nz(x[0]).indexOf("kdo")===0}},{label:"3114",test:function(x){return nz(x[0]).indexOf("3114")===0}},{label:"LIVE",test:function(x){return nz(x[0]).indexOf("live")===0}},{label:"Vigilans",test:function(x){return nz(x[0]).indexOf("vigilans")>=0}}];var html='<span class="quick-label">Repères :</span>';specs.forEach(function(spec){var x=D.filter(spec.test)[0];if(!x)return;if(x[9])html+='<a href="'+x[9]+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(spec.label)+'</a>';else html+='<span>'+esc(spec.label)+'</span>'});document.getElementById('quick').innerHTML=html}
-function render(){var q=nz(document.getElementById("q").value),sp=q?[]:S.spe,r;if(q){r=D.filter(function(x){return nz(x[0]+" "+ETAB_LABEL[x[1]]+" "+x[7]+" "+typesOf(x).join(" ")).indexOf(q)>=0})}else{r=D.filter(function(x){if(S.age&&x[2].indexOf(S.age)<0)return false;if(!matchesGeography(x))return false;if(S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;if(S.urg&&!x[14])return false;if(sp.length&&!sp.some(function(s){return x[5].indexOf(s)>=0}))return false;return true})}
+function render(){segs();var q=nz(document.getElementById("q").value),sp=q?[]:S.spe,r;if(q){r=D.filter(function(x){return nz(x[0]+" "+ETAB_LABEL[x[1]]+" "+x[7]+" "+typesOf(x).join(" ")).indexOf(q)>=0})}else{r=D.filter(function(x){if(S.age&&x[2].indexOf(S.age)<0)return false;if(!matchesGeography(x))return false;if(S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;if(S.urg&&!x[14])return false;if(sp.length&&!sp.some(function(s){return x[5].indexOf(s)>=0}))return false;return true})}
 var sm=function(x){
  if(q)return 0;
  if(S.zone){
