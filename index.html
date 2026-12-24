@@ -60,7 +60,10 @@ main{padding-block:22px 48px}
 .panel>*{min-width:0}
 .panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .panel-top h2{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ac-d)}
-.fsum,.unfold,.panel-go{display:none}
+.fsum,.unfold{display:none}
+.panel-go{display:flex;justify-content:flex-end;padding-top:4px}
+.panel-go button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background-color .18s}
+.panel-go button:hover{background:var(--ac-d)}
 button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac);font-weight:600;text-decoration:underline;cursor:pointer}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .lab{font-weight:700;font-size:.95rem}
@@ -188,7 +191,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .list-head{display:none}
  /* Téléphone : panneau repliable (« Voir les dispositifs » / « Modifier ») */
  .panel-go{display:block}
- .panel-go button{width:100%;min-height:44px;border:0;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;cursor:pointer}
+ .panel-go button{width:100%}
  .panel.folded .line,.panel.folded .sit,.panel.folded .panel-go,.panel.folded #rs{display:none}
  .panel.folded .fsum{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex-basis:100%;order:3}
  .fsum span{padding:2px 10px;border-radius:999px;background:#EDE5FF;color:var(--ac-d);font-size:.88rem;font-weight:600}.fsum .none{background:none;padding:0;color:var(--mu);font-weight:400}
@@ -278,11 +281,11 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 <div class="grp grp-x" role="group" aria-label="Contexte de vie"><p>Contexte de vie</p><div class="chips-row" id="spe-x"></div></div>
 </div>
 </div>
-<div class="panel-go"><button type="button" id="fold" aria-controls="panel" aria-expanded="true">Voir les dispositifs</button></div>
+<div class="panel-go"><button type="button" id="fold" aria-controls="panel" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rechercher</button></div>
 </section>
 
 <section class="ts-inline" aria-labelledby="res-title">
-<h2 class="sr" id="res-title">Dispositifs</h2>
+<h2 class="sr" id="res-title" tabindex="-1">Dispositifs</h2>
 <div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom</span><input type="search" id="q" placeholder="Chercher un dispositif par nom : RéCrEA, CAdEO, Mouv’Ado…" autocomplete="off" aria-describedby="qhint"></label><p class="qhint" id="qhint">La recherche porte sur tous les dispositifs, sans tenir compte des filtres.</p></div>
 <div class="scope">
 <p class="sum" id="sum" aria-live="polite"></p>
@@ -295,6 +298,6 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261224-11"></script>
+<script src="./app.js?v=20261224-12"></script>
 </body>
 </html>
