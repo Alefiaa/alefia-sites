@@ -157,7 +157,9 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .item.open .nm strong{color:var(--ac-d);font-size:1.125rem}
 .rep{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:.875rem;color:var(--mu)}
 .rep .c{font-weight:600;color:var(--tx)}
-.rep .pcr{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ac-d)}
+.rep .i{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.rep .d{margin-right:6px;color:var(--mu);font-weight:400}
+.rep .pcr{font-weight:700;color:var(--ac-d)}
 .item.open .rep{display:none}
 .meta{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
 .et{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--tx)}
@@ -172,7 +174,8 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .det dl{align-self:start;margin:0;padding:14px 16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem}
 .det dt{color:var(--mu)}.det dd{margin:0}
 .det dd.pcr{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ac-d)}
-.det .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* Liens en bas de la fiche, sur toute la largeur, après la lecture du détail et des repères. */
+.det .act{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
 .det .act a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ac);border-radius:999px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
 .det .act a:hover{background:var(--ac-d);border-color:var(--ac-d)}
 .det .act a~a{background:#fff;color:var(--ac)}
@@ -203,6 +206,9 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .row .nm{grid-area:nm}.row .chev{grid-area:ch}.row .meta{grid-area:meta}
  .item>button{padding:14px 16px}
  .det{grid-template-columns:minmax(0,1fr);padding:0 16px 18px}
+ .det .act a{flex:1 1 auto;justify-content:center}
+ /* Téléphone : catégorie, puis âges · secteur, puis « Prise en charge rapide », chacun sur sa ligne */
+ .rep .c,.rep .pcr{flex-basis:100%}.rep .c+.i .d,.rep .pcr .d{display:none}
  /* Téléphone : panneau repliable (« Voir les dispositifs » / « Modifier ») */
  .panel-go{display:block}
  .panel-go button{width:100%}
@@ -315,6 +321,6 @@ body.compact header{padding-top:80px}
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261225-3"></script>
+<script src="./app.js?v=20261225-5"></script>
 </body>
 </html>
