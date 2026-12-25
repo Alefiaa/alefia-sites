@@ -220,7 +220,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
 @media (max-width:560px){
  #tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
  #tabs.end{-webkit-mask-image:none;mask-image:none}
- .fld{width:100%}.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.seg::-webkit-scrollbar{display:none}.seg .ch{flex:none}
+ /* Âge et Soins : plus de défilement sur le côté ; les boutons passent à la ligne dans un cadre arrondi. */
+ .fld{width:100%}.seg{flex-wrap:wrap;max-width:100%;border-radius:20px}.seg .ch{flex:1 1 auto}
  #rapid,#rapid-oui{width:100%}
 }
 .panel,.ts-inline{scroll-margin-top:80px}
@@ -320,6 +321,6 @@ body.compact header{padding-top:80px}
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261225-8"></script>
+<script src="./app.js?v=20261225-9"></script>
 </body>
 </html>
