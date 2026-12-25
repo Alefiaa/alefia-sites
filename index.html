@@ -61,7 +61,15 @@ main{padding-block:22px 48px}
 .panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .panel-top h2{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ac-d)}
 .fsum,.unfold{display:none}
-.panel-go{display:flex;justify-content:flex-end;padding-top:4px}
+/* Pied du panneau (choix « V4 » du 25/12/2026, page « Votre patient : bouton » du canevas) : les 4 critères qui déclenchent le mode réduit, cochés au fur et à mesure, puis « Voir les N dispositifs ».
+   Téléphone (choix « V5 ») : barre collée en bas de l’écran tant que le panneau est visible, avec le nombre et « Voir ». */
+.panel-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px;border-top:1px solid var(--line)}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;padding:0;list-style:none}
+.steps li{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:var(--mu)}
+.steps li::before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--chip);border-radius:50%;background:#fff center/14px no-repeat}
+.steps li.ok{color:var(--tx)}
+.steps li.ok::before{border-color:var(--ac);background-color:var(--ac);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.go-n{display:none;margin:0;font-size:.9rem;color:var(--mu)}.go-n b{color:var(--tx)}
 .panel-go button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background-color .18s}
 .panel-go button:hover{background:var(--ac-d)}
 button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac);font-weight:600;text-decoration:underline;cursor:pointer}
@@ -209,8 +217,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  /* Téléphone : catégorie, puis âges · secteur, puis « Prise en charge rapide », chacun sur sa ligne */
  .rep .c,.rep .pcr{flex-basis:100%}.rep .c+.i .d,.rep .pcr .d{display:none}
  /* Téléphone : panneau repliable (« Voir les dispositifs » / « Modifier ») */
- .panel-go{display:block}
- .panel-go button{width:100%}
+ .panel-go{position:sticky;bottom:0;z-index:5;flex-wrap:nowrap;margin:4px calc(-1*clamp(12px,2vw,20px)) calc(-1*clamp(12px,1.6vw,16px));padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--bd);border-radius:0 0 var(--r-m) var(--r-m);box-shadow:0 -6px 20px rgba(76,29,149,.08)}
+ .steps{display:none}.go-n{display:block}
+ #go-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .panel-go button::after{content:"Voir"}
  .panel.folded .line,.panel.folded .sit,.panel.folded .panel-go,.panel.folded #rs{display:none}
  .panel.folded .fsum{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex-basis:100%;order:3}
  .fsum span{padding:2px 10px;border-radius:999px;background:#EDE5FF;color:var(--ac-d);font-size:.88rem;font-weight:600}.fsum .none{background:none;padding:0;color:var(--mu);font-weight:400}
@@ -304,7 +314,7 @@ body.compact header{padding-top:80px}
 <div class="grp grp-x" role="group" aria-label="Contexte de vie"><p>Contexte de vie</p><div class="chips-row" id="spe-x"></div></div>
 </div>
 </div>
-<div class="panel-go"><button type="button" id="fold" aria-controls="panel" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rechercher</button></div>
+<div class="panel-go"><ul class="steps" id="steps" aria-label="Critères du patient"><li data-k="sect">Secteur<span class="sr"> : à choisir</span></li><li data-k="age">Âge<span class="sr"> : à choisir</span></li><li data-k="mode">Soins<span class="sr"> : à choisir</span></li><li data-k="spe">Situation<span class="sr"> : à choisir</span></li></ul><p class="go-n" aria-hidden="true"><b id="go-n">0</b> <span id="go-w">dispositif</span></p><button type="button" id="fold" aria-controls="panel" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span id="go-l">Voir les dispositifs</span></button></div>
 </section>
 
 <section class="ts-inline" aria-labelledby="res-title">
@@ -321,6 +331,6 @@ body.compact header{padding-top:80px}
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261225-9"></script>
+<script src="./app.js?v=20261225-10"></script>
 </body>
 </html>
