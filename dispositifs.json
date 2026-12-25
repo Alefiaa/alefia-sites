@@ -1,6 +1,6 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
-  "genere_le": "2026-12-24",
+  "genere_le": "2026-12-25",
   "nombre": 55,
   "dispositifs": [
     {
@@ -40,7 +40,7 @@
       ],
       "secteur": "Hors secteur",
       "liens": [],
-      "prise_en_charge_rapide": false
+      "prise_en_charge_rapide": true
     },
     {
       "dispositif": "Fil Santé Jeunes",
@@ -79,7 +79,7 @@
       ],
       "secteur": "Hors secteur",
       "liens": [],
-      "prise_en_charge_rapide": false
+      "prise_en_charge_rapide": true
     },
     {
       "dispositif": "Nightline Lyon",
@@ -116,7 +116,7 @@
       ],
       "secteur": "Hors secteur",
       "liens": [],
-      "prise_en_charge_rapide": false
+      "prise_en_charge_rapide": true
     },
     {
       "dispositif": "EMDR france",
@@ -269,7 +269,7 @@
         ]
       },
       "territoire": "",
-      "details": "Adressage non nécessaire si événement < 1an. Sinon adressage obligatoire : https://myhcl.sante-ra.fr/Espacepublic/crp_demanderdv.aspx",
+      "details": "Adressage non nécessaire si événement < 1an. Sinon adressage obligatoire.",
       "telephone": "",
       "lien": "https://www.chu-lyon.fr/centre-regional-du-psychotraumatisme-auvergne-rhone-alpes-crp",
       "verifie": 0,
@@ -283,7 +283,15 @@
           "url": "https://www.chu-lyon.fr/centre-regional-du-psychotraumatisme-auvergne-rhone-alpes-crp"
         },
         {
+          "libelle": "Adressage",
+          "url": "https://myhcl.sante-ra.fr/Espacepublic/crp_demanderdv.aspx"
+        },
+        {
           "libelle": "Flyer",
+          "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-crp.pdf"
+        },
+        {
+          "libelle": "Guide après un évènement traumatique",
           "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-crp.pdf"
         }
       ],
@@ -399,15 +407,15 @@
       "secteur": "",
       "liens": [
         {
-          "libelle": "Page du service",
+          "libelle": "Service universitaire d'addictologie de Lyon SUAL | Hôpital Edouard Herriot * HCL",
           "url": "https://www.chu-lyon.fr/service-universitaire-daddictologie-de-lyon-sual"
         },
         {
-          "libelle": "Flyer",
+          "libelle": "FLYER",
           "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-accompagnement-elsa-croix-rousse.pdf"
         }
       ],
-      "prise_en_charge_rapide": false
+      "prise_en_charge_rapide": true
     },
     {
       "dispositif": "CMP enfants et adolescents",
@@ -777,7 +785,7 @@
         ]
       },
       "territoire": "",
-      "details": "Jeunes de 16 à 25 ans en souffrance psychique et leur famille : accueil téléphonique, entretien d'accueil, suivi thérapeutique individuel ou en groupe, pour amener progressivement vers le soin. 136 rue Louis Becker, Villeurbanne. 04 72 65 75. Adressage non nécessaire.",
+      "details": "Jeunes de 16 à 25 ans en souffrance psychique et leur famille : accueil téléphonique, entretien d'accueil, suivi thérapeutique individuel ou en groupe, pour amener progressivement vers le soin. 136 rue Louis Becker, Villeurbanne. 04 72 65 75 00. Adressage non nécessaire.",
       "telephone": "",
       "lien": "https://www.smc.asso.fr/PJA-pole-jeunes-adultes.php",
       "verifie": 0,
@@ -1218,8 +1226,8 @@
     {
       "dispositif": "3114 - numéro national de prévention du suicide",
       "etablissement": {
-        "code": "H",
-        "libelle": "Hors secteur"
+        "code": "V",
+        "libelle": "Vinatier"
       },
       "ages": {
         "codes": "JDS",
@@ -1800,8 +1808,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ]
       },
       "modalite": {
         "codes": "a",
@@ -2001,7 +2012,12 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
+      "liens": [
+        {
+          "libelle": "ViaTrajectoire",
+          "url": "https://trajectoire.sante-ra.fr/Trajectoire/Pages/AccesLibre/Login.aspx?ReturnUrl=%2fTrajectoire%2fDefault.aspx&loginfailure=1"
+        }
+      ],
       "prise_en_charge_rapide": false
     },
     {
