@@ -14,7 +14,7 @@ var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","P
 /* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 prise en charge rapide. */
 var D=[];
 function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url]}):null,d.prise_en_charge_rapide?1:0]}
-var S={age:null,etab:null,zone:null,mode:[],spe:[],urg:false};
+var S={age:null,etab:null,zone:null,mode:[],spe:[]};
 /* Regroupement d’affichage des caractéristiques (interface seulement, pas une donnée Notion). */
 var SPE_GROUP={t:"r",g:"r",p:"c",y:"c",x:"c",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x"};
 var OPEN=null,TAB="all";
@@ -65,14 +65,6 @@ chips("age",AGES,"age",false);chips("mode",MODES,"mode","single");chips("spe",SP
 /* Âge et Soins : un fond violet glisse sous le bouton choisi. */
 function segs(){["age","mode"].forEach(function(id){var g=document.getElementById(id),ind=g.querySelector(".seg-ind");if(!ind){ind=document.createElement("span");ind.className="seg-ind";ind.setAttribute("aria-hidden","true");g.insertBefore(ind,g.firstChild)}var on=g.querySelector('.ch[aria-pressed="true"]'),last=g._last;g._last=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}:null;if(!on||!last||CALM)return;var n=g._last;if(last.x===n.x&&last.y===n.y&&last.w===n.w)return;var put=function(p){ind.style.width=p.w+"px";ind.style.height=p.h+"px";ind.style.transform="translate("+p.x+"px,"+p.y+"px)"};ind.style.transition="none";put(last);ind.offsetWidth;ind.style.transition="";put(n);g.classList.add("moving");clearTimeout(g._tm);g._tm=setTimeout(function(){g.classList.remove("moving")},360)})}
 segs();window.addEventListener("resize",function(){["age","mode"].forEach(function(id){var g=document.getElementById(id),on=g.querySelector('.ch[aria-pressed="true"]');g._last=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}:null})});
-var rapidYes=document.createElement("button");
-rapidYes.type="button";
-rapidYes.id="rapid-oui";
-rapidYes.className="ch";
-rapidYes.innerHTML='<span class="tg" aria-hidden="true"></span>Prise en charge rapide';
-rapidYes.setAttribute("aria-pressed","false");
-rapidYes.onclick=function(){S.urg=!S.urg;this.setAttribute("aria-pressed",String(S.urg));render()};
-document.getElementById("rapid").appendChild(rapidYes);
 function filterSpe(){
  var inp=document.getElementById("speq"),q=nz(inp.value),n=0;
  document.getElementById("speqbox").classList.toggle("on",!!q);
@@ -166,13 +158,13 @@ function item(x){
  /* Ligne de repères (fermée) et encadré (ouverte) : catégorie en premier ; le type Notion n’est plus affiché. */
  /* Chaque repère après la catégorie porte son « · » : il ne reste jamais seul en fin de ligne. */
  var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"",ri=function(t,c){return'<span class="i'+(c?' '+c:'')+'"><span class="d" aria-hidden="true">·</span>'+t+'</span>'};
- var rep='<span class="rep"><span class="c">'+esc(CATS[cat].label)+'</span>'+(ages?ri(esc(ages)):'')+(x[12]?ri(esc(x[12])):'')+(x[14]?ri(BOLT+'Prise en charge rapide','pcr'):'')+'</span>';
+ var rep='<span class="rep"><span class="c">'+esc(CATS[cat].label)+'</span>'+(ages?ri(esc(ages)):'')+(x[12]?ri(esc(x[12])):'')+'</span>';
  var actions=x[8]?'<span class="tel">☎ '+esc(x[8])+'</span>':'';
  deviceLinks(x).forEach(function(l){actions+='<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'});
- var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'><div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd><dt>Secteur</dt><dd>'+esc(x[12]||"non renseigné")+'</dd><dt>Prise en charge rapide</dt>'+(x[14]?'<dd class="pcr">'+BOLT+'Oui</dd>':'<dd>Non</dd>')+'</dl>'+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
+ var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'><div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd><dt>Secteur</dt><dd>'+esc(x[12]||"non renseigné")+'</dd></dl>'+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
  return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><strong>'+esc(x[0])+'</strong>'+rep+'</span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
 }
-var BOLT='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg>';
+
 /* Repères en deux groupes (piste 3 du 25/12/2026) : prévention du suicide, puis outils d’orientation. */
 function renderQuick(){var groups=[{label:"Prévention du suicide",specs:[{label:"3114",test:is3114},{label:"VigilanS",test:isVigilans}]},{label:"Orientation",specs:[{label:"POP",test:function(x){return nz(x[0]).indexOf("pop")===0}},{label:"LIVE",test:function(x){return nz(x[0]).indexOf("live")===0}}]}];var html='';groups.forEach(function(g){var h='',k=0;g.specs.forEach(function(spec){var x=D.filter(spec.test)[0];if(!x)return;if(k++)h+='<span class="sep" aria-hidden="true">·</span>';h+=x[9]?'<a href="'+esc(x[9])+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(spec.label)+'</a>':'<span>'+esc(spec.label)+'</span>'});if(k)html+='<span class="quick-g"><span class="quick-label">'+esc(g.label)+' :</span>'+h+'</span>'});document.getElementById('quick').innerHTML=html}
 /* Encadré « Conduite à tenir » (piste 1 du 25/12/2026) : dès que TS/IS est choisi, ou si la recherche trouve 3114 ou VigilanS.
@@ -192,7 +184,7 @@ function tabPlace(prev){var t=document.getElementById("tabs"),on=t.querySelector
 function animateRows(){var o=document.getElementById("res"),now={},k=0;Array.prototype.forEach.call(o.querySelectorAll(".item,.cat-head"),function(el){var key=el.classList.contains("item")?"i"+el.querySelector("button.row").getAttribute("data-id"):"h"+el.getAttribute("data-cat");now[key]=1;if(!CALM&&SEEN&&!SEEN[key]){el.classList.add("in");el.style.setProperty("--i",Math.min(k++,12))}});SEEN=now}
 window.addEventListener("resize",function(){tabPlace(null)});
 document.getElementById("tabs").addEventListener("scroll",function(){this.classList.toggle("end",this.scrollLeft+this.clientWidth>=this.scrollWidth-4)});
-function render(){document.querySelector(".work").style.minHeight="";segs();fsum();var q=nz(document.getElementById("q").value),sp=q?[]:S.spe,r;if(q){r=D.filter(function(x){return !isReflex(x)&&nz(x[0]+" "+ETAB_LABEL[x[1]]+" "+x[7]+" "+typesOf(x).join(" ")).indexOf(q)>=0})}else{r=D.filter(function(x){if(isReflex(x))return false;if(S.age&&x[2].indexOf(S.age)<0)return false;if(!matchesGeography(x))return false;if(S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;if(S.urg&&!x[14])return false;if(sp.length&&!sp.some(function(s){return x[5].indexOf(s)>=0}))return false;return true})}
+function render(){document.querySelector(".work").style.minHeight="";segs();fsum();var q=nz(document.getElementById("q").value),sp=q?[]:S.spe,r;if(q){r=D.filter(function(x){return !isReflex(x)&&nz(x[0]+" "+ETAB_LABEL[x[1]]+" "+x[7]+" "+typesOf(x).join(" ")).indexOf(q)>=0})}else{r=D.filter(function(x){if(isReflex(x))return false;if(S.age&&x[2].indexOf(S.age)<0)return false;if(!matchesGeography(x))return false;if(S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;if(sp.length&&!sp.some(function(s){return x[5].indexOf(s)>=0}))return false;return true})}
 var sm=function(x){
  if(q)return 0;
  if(S.zone){
@@ -232,7 +224,7 @@ function ready(){return!!((S.etab||S.cl)&&S.age&&S.mode.length&&S.spe.length)}
 /* Pied du panneau : critères cochés et nombre de dispositifs sur le bouton. */
 function goFill(n){var ok={sect:!!(S.etab||S.cl),age:!!S.age,mode:S.mode.length>0,spe:S.spe.length>0};Array.prototype.forEach.call(document.querySelectorAll("#steps li"),function(li){var k=li.getAttribute("data-k"),on=ok[k];li.classList.toggle("ok",on);li.querySelector(".sr").textContent=on?" : choisi":" : à choisir"});
  document.getElementById("go-n").textContent=n;document.getElementById("go-w").textContent=n>1?"dispositifs":"dispositif";document.getElementById("go-l").textContent=n===0?"Aucun dispositif":n===1?"Voir le dispositif":"Voir les "+n+" dispositifs"}
-function flabels(){var p=[];if(S.cl)p.push(S.cl);else if(S.etab&&EN[S.etab])p.push(EN[S.etab][0]);if(S.age)p.push(AGES.filter(function(a){return a[0]===S.age})[0][1]);S.mode.forEach(function(m){p.push(MODES.filter(function(x){return x[0]===m})[0][1])});if(S.urg)p.push("Prise en charge rapide");S.spe.forEach(function(k){var x=SPE.filter(function(y){return y[0]===k})[0];if(x)p.push(x[1])});return p}
+function flabels(){var p=[];if(S.cl)p.push(S.cl);else if(S.etab&&EN[S.etab])p.push(EN[S.etab][0]);if(S.age)p.push(AGES.filter(function(a){return a[0]===S.age})[0][1]);S.mode.forEach(function(m){p.push(MODES.filter(function(x){return x[0]===m})[0][1])});S.spe.forEach(function(k){var x=SPE.filter(function(y){return y[0]===k})[0];if(x)p.push(x[1])});return p}
 function fsum(){var p=flabels(),e=document.getElementById("fsum");e.innerHTML=p.length?p.map(function(t){return'<span>'+esc(t)+'</span>'}).join(""):'<span class="none">Aucun filtre</span>'}
 /* Garde assez de hauteur sous la liste pour que la page puisse rester (ou aller) à la position y. */
 function room(y){var w=document.querySelector(".work"),need=y+window.innerHeight-document.documentElement.scrollHeight;if(need>0)w.style.minHeight=(w.offsetHeight+need)+"px"}
@@ -240,7 +232,7 @@ function toResults(){var t=document.querySelector(".ts-inline");room(t.getBoundi
 function fold(on){var pn=document.getElementById("panel");pn.classList.toggle("folded",on);document.getElementById("fold").setAttribute("aria-expanded",String(!on));document.getElementById("unfold").setAttribute("aria-expanded",String(!on));if(on){toResults();document.getElementById("unfold").focus({preventScroll:true})}else{pn.scrollIntoView({behavior:CALM?"auto":"smooth",block:"start"});document.getElementById("fold").focus({preventScroll:true})}}
 document.getElementById("fold").onclick=function(){if(!ready()){toResults();document.getElementById("res-title").focus({preventScroll:true});return}compact(true,"go")};document.getElementById("unfold").onclick=function(){compact(false)};
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
-document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[],urg:false};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
+document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
 fetch("./dispositifs.json?v=20261224-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
