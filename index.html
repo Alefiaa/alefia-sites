@@ -206,6 +206,7 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .com-field:focus-within{box-shadow:0 0 0 2px var(--ac-l)}
 
 footer{background:#fff;border-top:1px solid #ECE7F5}
+footer .report{padding:0;border:0;background:none;font:inherit;color:var(--ac);text-decoration:underline;cursor:pointer}footer .report:hover{color:var(--ac-d)}@media (max-width:760px){footer .report{padding:12px 4px;margin:-12px -4px}}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;padding-block:16px 22px;font-size:.88rem;color:var(--mu)}
 
 @media (max-width:760px){
@@ -327,8 +328,8 @@ body.compact header{padding-top:80px}
 </section>
 </main>
 
-<footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
+<footer><div class="w"><span>Un outil de la <a href="https://www.asso-clip.fr/" target="_blank" rel="noopener">CLIP</a>, Corporation Lyonnaise des Internes en Psychiatrie · <button type="button" class="report" id="report">Signaler une erreur</button><span id="report-m" aria-live="polite"></span></span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261225-12"></script>
+<script src="./app.js?v=20261225-14"></script>
 </body>
 </html>
