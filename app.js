@@ -241,7 +241,5 @@ function compact(on,how){var bar=document.getElementById("ctx"),ts=document.quer
   if(how==="go")document.getElementById("res-title").focus({preventScroll:true})}
  else{CMP=false;document.body.classList.remove("compact");bar.classList.remove("on");ctxT=setTimeout(function(){if(!CMP)bar.hidden=true},CALM?0:260);document.querySelector(".work").style.minHeight="";window.scrollTo(0,0);var f=document.querySelector("#etab .ch");if(f)f.focus({preventScroll:true})}}
 (function(){var bar=document.getElementById("ctx"),hd=document.querySelector("header");if(!bar||!hd)return;var svg=hd.querySelector(".wm svg");if(svg){var c=svg.cloneNode(true);c.removeAttribute("role");c.removeAttribute("aria-label");bar.querySelector(".mini").appendChild(c)}
- /* Défilement : sur ordinateur, mode réduit quand la carte violette sort par le haut ; sur téléphone (≤ 760 px), seulement quand tout le panneau « Votre patient » est sorti (la carte sortait trop tôt et cachait les situations). */
- var card=hd.querySelector(".card"),pn=document.getElementById("panel"),phone=window.matchMedia?window.matchMedia("(max-width: 760px)"):{matches:false};
- if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target!==(phone.matches?pn:card))return;if(!e.isIntersecting&&!CMP&&e.boundingClientRect.bottom<=0&&ready())compact(true)})});io.observe(card);io.observe(pn)}
+ /* Le mode réduit ne se déclenche plus au défilement : seulement par le bouton « Voir les N dispositifs » (choix du 25/12/2026). */
  document.getElementById("ctx-mod").onclick=function(){compact(false)};})();
