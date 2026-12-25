@@ -2600,16 +2600,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [
-        {
-          "libelle": "Délégation Rhône",
-          "url": "https://www.lyon.fr/association/soutien-familial/le-refuge-rhone"
-        },
-        {
-          "libelle": "Fiche Université de Lyon",
-          "url": "https://masante.universite-lyon.fr/le-refuge-313899.kjsp"
-        }
-      ],
+      "liens": [],
       "prise_en_charge_rapide": false
     },
     {
@@ -2632,10 +2623,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "dx",
+        "codes": "d",
         "libelles": [
-          "Etudiant",
-          "Thymique/Anxieux"
+          "Etudiant"
         ]
       },
       "territoire": "",
@@ -2647,12 +2637,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [
-        {
-          "libelle": "Fiche Université de Lyon",
-          "url": "https://masante.universite-lyon.fr/apsytude-313947.kjsp"
-        }
-      ],
+      "liens": [],
       "prise_en_charge_rapide": false
     },
     {
