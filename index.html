@@ -139,32 +139,44 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .quick a,.quick>span:not(.quick-label):not(.sep){font-size:.88rem;font-weight:600}
 .quick .sep{color:var(--mu)}
 .tabtip{position:fixed;z-index:1000;width:max-content;max-width:250px;padding:6px 9px;border-radius:8px;background:var(--tx);color:#fff;font-size:.8rem;line-height:1.3;pointer-events:none}
-.list{background:#fff;border:1px solid var(--bd);border-radius:var(--r-m);overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr) 40px;align-items:center;gap:8px 16px}
-.list-head{padding:12px 18px;border-bottom:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--mu)}
-.cat-head{display:flex;align-items:center;gap:10px;margin:0;padding:14px 18px;background:#F3EEFD;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ac-d)}
-.cat-head .n{padding:2px 10px;border-radius:999px;background:#fff;color:var(--ac-d);font-size:.85rem;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
-.list-head+.cat-head{border-top:0}
-.item{border-top:1px solid var(--line)}
-.cat-head+.item{border-top:0}
-.item>button{width:100%;padding:14px 18px;border:0;background:#fff;text-align:left;font-size:.95rem;cursor:pointer}
-.item>button:hover,.item.open>button{background:var(--hover)}
-.nm strong{display:block;font-size:1rem;font-weight:700}
-.item.open .nm .sd{display:block;-webkit-line-clamp:unset;color:var(--tx)}.item.open .nm .st{display:none}
-.nm span{display:-webkit-box;margin-top:2px;overflow:hidden;color:var(--mu);line-height:1.4;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.meta{display:flex;flex-wrap:wrap;gap:6px}
+/* Liste : un dispositif = une carte (choix « F5b » du 25/12/2026, page « Fiche dispositif » du canevas « Alèfia-CLIP — propositions de topbar »).
+   Fermée : nom, établissement et une ligne de repères (catégorie, âges, secteur, prise en charge rapide), sans détail.
+   Ouverte : contour violet et ombre ; détail et liens à gauche, repères dans un encadré lavande à droite. */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 200px 32px;align-items:start;gap:6px 20px}
+.cat-head{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ac-d)}
+.cat-head:first-child{margin-top:4px}
+.cat-head .n{padding:2px 10px;border-radius:999px;background:#F3EEFD;color:var(--ac-d);font-size:.85rem;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.item{background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.item.open{border-color:var(--ac-l);box-shadow:0 10px 28px rgba(76,29,149,.10)}
+.item>button{width:100%;padding:14px 20px;border:0;background:transparent;text-align:left;font-size:.95rem;cursor:pointer}
+.item>button:hover{background:var(--hover)}
+.item.open>button:hover{background:transparent}
+.nm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.nm strong{font-size:1rem;font-weight:700;line-height:1.35}
+.item.open .nm strong{color:var(--ac-d);font-size:1.125rem}
+.rep{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:.875rem;color:var(--mu)}
+.rep .c{font-weight:600;color:var(--tx)}
+.rep .pcr{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ac-d)}
+.item.open .rep{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
 .et{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--tx)}
 .dot{flex:none;width:10px;height:10px;border-radius:50%}.dot-V{background:#6d3bbd}.dot-S{background:#58b1be}.dot-J{background:#f39000}
 .meta .plain{font-size:.88rem;color:var(--mu)}
-.chev{display:grid;place-items:center;width:32px;height:32px;color:#7C6AA6;transition:transform .15s}
+.chev{display:grid;place-items:center;width:32px;height:32px;margin-top:-4px;color:#7C6AA6;transition:transform .15s}
 .item.open .chev{transform:rotate(180deg)}
-.det{display:flex;flex-wrap:wrap;gap:16px 32px;padding:4px 18px 20px;background:var(--hover)}
-.det p{flex:2 1 380px;margin:0;font-size:.95rem;line-height:1.55}
-.det dl{flex:1 1 240px;margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.88rem}
+.det{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 28px;padding:0 20px 20px}
+.det .dtx{display:flex;flex-direction:column;gap:16px;min-width:0}
+.det p{margin:0;font-size:1rem;line-height:1.6}
+.det p.none{color:var(--mu);font-size:.95rem}
+.det dl{align-self:start;margin:0;padding:14px 16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem}
 .det dt{color:var(--mu)}.det dd{margin:0}
-.det .act{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.det .act a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
-.det .act a:hover{background:var(--ac-d)}
+.det dd.pcr{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ac-d)}
+.det .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.det .act a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ac);border-radius:999px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
+.det .act a:hover{background:var(--ac-d);border-color:var(--ac-d)}
+.det .act a~a{background:#fff;color:var(--ac)}
+.det .act a~a:hover{background:var(--hover);color:var(--ac-d)}
 .det .tel{font-weight:700}
 .empty{padding:28px 18px;text-align:center;color:var(--mu);animation:fadeUp .3s ease both}
 /* Animations des changements */
@@ -187,9 +199,10 @@ footer{background:#fff;border-top:1px solid #ECE7F5}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;padding-block:16px 22px;font-size:.88rem;color:var(--mu)}
 
 @media (max-width:760px){
- .row{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"nm ch" "meta meta"}
+ .row{grid-template-columns:minmax(0,1fr) 32px;grid-template-areas:"nm ch" "meta meta"}
  .row .nm{grid-area:nm}.row .chev{grid-area:ch}.row .meta{grid-area:meta}
- .list-head{display:none}
+ .item>button{padding:14px 16px}
+ .det{grid-template-columns:minmax(0,1fr);padding:0 16px 18px}
  /* Téléphone : panneau repliable (« Voir les dispositifs » / « Modifier ») */
  .panel-go{display:block}
  .panel-go button{width:100%}
@@ -198,7 +211,6 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .fsum span{padding:2px 10px;border-radius:999px;background:#EDE5FF;color:var(--ac-d);font-size:.88rem;font-weight:600}.fsum .none{background:none;padding:0;color:var(--mu);font-weight:400}
  .panel.folded .unfold{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ac);border-radius:999px;background:#fff;color:var(--ac);font-weight:700;cursor:pointer}
  .panel-top{flex-wrap:wrap}
- .list-head+.cat-head{border-top:0}
 }
 @media (max-width:560px){
  #tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
@@ -250,7 +262,7 @@ body.compact header{padding-top:80px}
 <nav aria-label="Liens utiles">
 <a class="map" href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Carte des secteurs</a>
 </nav>
-<div class="last-update">Dernière mise à jour : <time datetime="2026-12-24">24/12/2026</time></div>
+<div class="last-update">Dernière mise à jour : <time datetime="2026-12-25">25/12/2026</time></div>
 </div>
 <a class="snake" href="./snake.html" aria-label="Snake (jeu)" title="Snake"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c2.5 0 3.5-2 6-2s3.5 2 6 2 4-1.5 4-4-2-3.5-5-3.5-5-1-5-3.5S11 5 14 5"/><ellipse cx="17" cy="5" rx="3" ry="2.3"/><path d="M20 5h2.2M22.2 5l.8-.9M22.2 5l.8.9" stroke-width="1.5"/><circle cx="17.6" cy="4.4" r=".4" fill="currentColor" stroke="none"/></svg></span></a>
 </div>
@@ -303,6 +315,6 @@ body.compact header{padding-top:80px}
 
 <footer><div class="w"><span>Données : base Notion « Offre de soins en psychiatrie - Lyon »</span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261225-2"></script>
+<script src="./app.js?v=20261225-3"></script>
 </body>
 </html>
