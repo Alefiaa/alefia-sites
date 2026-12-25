@@ -13,7 +13,8 @@ Aide à l’orientation en psychiatrie lyonnaise : Vinatier, Saint-Jean-de-Dieu,
 - `snake.html` : jeu Snake indépendant.
 - Pied de page de `index.html` : « Un outil de la CLIP, Corporation Lyonnaise des Internes en Psychiatrie » (lien vers https://www.asso-clip.fr/), puis « Signaler une erreur » : un clic remplace ce bouton par l’adresse de signalement (lien e-mail avec objet prérempli), assemblée en JS pour ne pas être en clair dans la page ; puis « Mentions légales ». Ne pas y citer la base Notion : elle est privée (choix du 25/12/2026).
 - `mentions-legales.html` : mentions légales et avertissement santé (section 3 : public visé, les professionnels qui orientent un patient, notamment depuis les urgences).
-- `favicon.svg`, `.nojekyll`, `README.md` : icône, configuration GitHub Pages et documentation générale.
+- `favicon.svg` : favicon « G2 » (choix du 25/12/2026, page « Favicon » du canevas « Alèfia-CLIP — propositions de topbar ») : carré violet `#6D28D9` arrondi, carte pliée en trois volets pleins aux couleurs Vinatier, Saint-Cyr, Saint-Jean-de-Dieu, cernés de blanc ; vrai SVG d’environ 1 Ko (remplace une image PNG de 88 Ko). Lié en `sizes="any"` dans `index.html`, `mentions-legales.html` et `snake.html`.
+- `.nojekyll`, `README.md` : configuration GitHub Pages et documentation générale.
 - Le flyer MDA est intégré dans `dispositifs.json` (liens de « Maison des Ados du Rhône ») sous forme de PDF en base64 ; il n’y a pas de PDF séparé dans le dépôt.
 
 ## Source Notion et transfert des données
