@@ -1,7 +1,7 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
   "genere_le": "2026-12-25",
-  "nombre": 55,
+  "nombre": 62,
   "dispositifs": [
     {
       "dispositif": "3018 e-enfance",
@@ -378,18 +378,24 @@
       "prise_en_charge_rapide": true
     },
     {
-      "dispositif": "ADDICTO",
+      "dispositif": "Consultations d'addictologie (SUAL - HCL)",
       "etablissement": {
-        "code": null,
-        "libelle": null
+        "code": "R",
+        "libelle": "Hôpital Édouard Herriot"
       },
       "ages": {
-        "codes": "",
-        "libelles": []
+        "codes": "JDS",
+        "libelles": [
+          "Jeune adulte",
+          "Adulte",
+          "Personne âgée"
+        ]
       },
       "modalite": {
-        "codes": "",
-        "libelles": []
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
       },
       "objectif": "",
       "caracteristiques": {
@@ -399,12 +405,14 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Consultations sans courrier médical, gratuites. 04 72 11 78 52. Autres lieux de consultation dans le flyer.",
       "telephone": "",
       "lien": "https://www.chu-lyon.fr/service-universitaire-daddictologie-de-lyon-sual",
       "verifie": 0,
-      "types": [],
-      "secteur": "",
+      "types": [
+        "Extra-hospitalier ambulatoire"
+      ],
+      "secteur": "Hors secteur",
       "liens": [
         {
           "libelle": "Service universitaire d'addictologie de Lyon SUAL | Hôpital Edouard Herriot * HCL",
@@ -413,6 +421,10 @@
         {
           "libelle": "FLYER",
           "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-accompagnement-elsa-croix-rousse.pdf"
+        },
+        {
+          "libelle": "Annuaire des CSAPA du Rhône",
+          "url": "https://www.sante.fr/categories/centre-de-soins-daccompagnement-et-de-prevention-en-addictologie-csapa/69-rhone"
         }
       ],
       "prise_en_charge_rapide": true
@@ -1404,10 +1416,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "JD",
+        "codes": "JDS",
         "libelles": [
           "Jeune adulte",
-          "Adulte"
+          "Adulte",
+          "Personne âgée"
         ]
       },
       "modalite": {
@@ -2363,6 +2376,331 @@
       "secteur": "Secteur",
       "liens": [],
       "prise_en_charge_rapide": true
+    },
+    {
+      "dispositif": "Mon soutien psy",
+      "etablissement": {
+        "code": "Q",
+        "libelle": "Assurance Maladie"
+      },
+      "ages": {
+        "codes": "EAJDS",
+        "libelles": [
+          "Enfant",
+          "Ado",
+          "Jeune adulte",
+          "Adulte",
+          "Personne âgée"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "xcrd",
+        "libelles": [
+          "Thymique/Anxieux",
+          "TCA",
+          "Précarité",
+          "Etudiant"
+        ]
+      },
+      "territoire": "",
+      "details": "Programme national de prise en charge psychologique. Remboursement de 12 séances chez un.e psychologue partenaire.",
+      "telephone": "",
+      "lien": "https://www.info.gouv.fr/actualite/mon-soutien-psy-12-seances-remboursees-par-an",
+      "verifie": 0,
+      "types": [
+        "Extra-hospitalier ambulatoire"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Annuaire",
+          "url": "https://monsoutienpsy.ameli.fr/recherche-psychologue"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "Annuaire santé",
+      "etablissement": {
+        "code": "Q",
+        "libelle": "Assurance Maladie"
+      },
+      "ages": {
+        "codes": "EAJDS",
+        "libelles": [
+          "Enfant",
+          "Ado",
+          "Jeune adulte",
+          "Adulte",
+          "Personne âgée"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "txocsnuy",
+        "libelles": [
+          "TS/IS",
+          "Thymique/Anxieux",
+          "TOC",
+          "TCA",
+          "Refus scolaire anxieux",
+          "TND",
+          "Trauma",
+          "Psychotique"
+        ]
+      },
+      "territoire": "",
+      "details": "",
+      "telephone": "",
+      "lien": "https://annuairesante.ameli.fr/",
+      "verifie": 0,
+      "types": [
+        "Extra-hospitalier ambulatoire"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "CAPC - Centre d’Accueil Psychothérapique de Crise",
+      "etablissement": {
+        "code": "J",
+        "libelle": "Saint-Jean-de-Dieu"
+      },
+      "ages": {
+        "codes": "JDS",
+        "libelles": [
+          "Jeune adulte",
+          "Adulte",
+          "Personne âgée"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "txur",
+        "libelles": [
+          "TS/IS",
+          "Thymique/Anxieux",
+          "Trauma",
+          "Précarité"
+        ]
+      },
+      "territoire": "J",
+      "details": "Le Centre d’accueil psychothérapique de crise (CAPC) est un lieu d’accueil, de soin et d’orientation.\nC’est un dispositif de soins qui accueille les personnes à partir de 16 ans en état de crise psychique.\nLa prise en charge proposée est personnalisée, soutenue et limitée dans le temps. Elle favorise l’articulation entre le soin individuel, en groupe et avec les proches.\nLe CAPC reçoit sur rendez-vous les personnes résidant sur les communes rattachées au pôle sectoriel G27 : Vénissieux, Saint Fons, Saint Priest, Chaponnay, Communay, Corbas, Feyzin, Marennes, Mions, Ternay, Saint Pierre de Chandieu, Saint Symphorien d’Ozon, Sérézin du Rhône, Solaize, Simandres et Toussieu.",
+      "telephone": "",
+      "lien": "https://sjd.fondationarhm.fr/structures/centre-daccueil-psychotherapique-de-crise-g27/",
+      "verifie": 0,
+      "types": [
+        "Ambulatoire de crise"
+      ],
+      "secteur": "SJDD G27",
+      "liens": [
+        {
+          "libelle": "Flyer",
+          "url": "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/11/Plaquette-CAPC-octobre-2020.pdf"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "Centre PEP Vénissieux – G27",
+      "etablissement": {
+        "code": "J",
+        "libelle": "Saint-Jean-de-Dieu"
+      },
+      "ages": {
+        "codes": "AJD",
+        "libelles": [
+          "Ado",
+          "Jeune adulte",
+          "Adulte"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "p",
+        "libelles": [
+          "PEP"
+        ]
+      },
+      "territoire": "J",
+      "details": "Dispositif d’intervention précoce pour les personnes de 16 à 35 ans résidant sur le pôle sectoriel G27, ayant vécu ou vivant un premier épisode psychotique. Accompagnement intensif et personnalisé sur 3 ans. Ouvert du lundi au vendredi de 9h à 17h. 21 rue Jules Ferry, 69200 Vénissieux. Tél. : 04 87 34 38 30. Contact téléphonique, puis rencontre avec une infirmière-case manager après acceptation de la demande. Secteur: Vénissieux - Saint Fons - Saint Priest - Chaponnay - Communay - Corbas - Feyzin - Marennes - Mions - Ternay Saint Pierre de Chandieu - Saint Symphorien d’Ozon - Sérezin du Rhône - Solaize - Simandres - Toussieu",
+      "telephone": "",
+      "lien": "https://sjd.fondationarhm.fr/structures/centre-pep/",
+      "verifie": 0,
+      "types": [
+        "Extra-hospitalier ambulatoire"
+      ],
+      "secteur": "SJDD G27",
+      "liens": [
+        {
+          "libelle": "Flyer",
+          "url": "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2026/11/Depliant-3-volets-Centre-PEP-Venissieux_11_2026.pdf"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "Le refuge",
+      "etablissement": {
+        "code": "A",
+        "libelle": "Association d'utilité publique"
+      },
+      "ages": {
+        "codes": "J",
+        "libelles": [
+          "Jeune adulte"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "lv",
+        "libelles": [
+          "LGBT+",
+          "VIF"
+        ]
+      },
+      "territoire": "",
+      "details": "Hébergement, écoute 7j/7 de 08h à minuit au 09 39 03 63 03 et accompagnement pour les jeunes LGBTI+ chassés de chez eux. Jeunes LGBT+ de 18 à 25 ans rejetés par leur famille : hébergement temporaire, accompagnement social et psychologique. Délégation Rhône : 29 rue de la Claire, Lyon 9e (métro Valmy). Ligne d'urgence 24h/24, 7j/7 (appel ou SMS) : 06 31 59 69 50. lyon@le-refuge.org.",
+      "telephone": "",
+      "lien": "https://le-refuge.org/",
+      "verifie": 0,
+      "types": [
+        "Plateforme / ligne d'écoute"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Délégation Rhône",
+          "url": "https://www.lyon.fr/association/soutien-familial/le-refuge-rhone"
+        },
+        {
+          "libelle": "Fiche Université de Lyon",
+          "url": "https://masante.universite-lyon.fr/le-refuge-313899.kjsp"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "Apsytude",
+      "etablissement": {
+        "code": "L",
+        "libelle": "Association loi 1901"
+      },
+      "ages": {
+        "codes": "J",
+        "libelles": [
+          "Jeune adulte"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "dx",
+        "libelles": [
+          "Etudiant",
+          "Thymique/Anxieux"
+        ]
+      },
+      "territoire": "",
+      "details": "Happsy Hours : Consultations individuelles gratuites avec un psychologue pour les étudiants, sur place dans les établissements et résidences partenaires (Crous de Lyon). Happsy Line : consultations en ligne. Rendez-vous : rdv.apsytude@gmail.com, 06 27 86 91 83.",
+      "telephone": "",
+      "lien": "https://www.apsytude.com/",
+      "verifie": 0,
+      "types": [
+        "Extra-hospitalier ambulatoire"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Fiche Université de Lyon",
+          "url": "https://masante.universite-lyon.fr/apsytude-313947.kjsp"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "SSE (ex-SSU) - Service de Santé Étudiante Lyon 1",
+      "etablissement": {
+        "code": "H",
+        "libelle": "Hors secteur"
+      },
+      "ages": {
+        "codes": "J",
+        "libelles": [
+          "Jeune adulte"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "dx",
+        "libelles": [
+          "Etudiant",
+          "Thymique/Anxieux"
+        ]
+      },
+      "territoire": "",
+      "details": "Étudiants de Lyon 1 : consultations de médecine et de psychologie, gratuites. Rendez-vous au 04 27 46 57 57 (lundi-vendredi, 8h30-12h). Sites : La Doua (Villeurbanne), Rockefeller (Lyon 8e), Lyon Sud (Oullins). Étudiants de Lyon 2 : SSE Lyon 2 (Porte des Alpes et Berges du Rhône), sur rendez-vous.",
+      "telephone": "",
+      "lien": "https://www.univ-lyon1.fr/universite/organisation/ssu-service-de-sante-universitaire",
+      "verifie": 0,
+      "types": [
+        "Extra-hospitalier ambulatoire"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Brochure SSE Lyon 1",
+          "url": "https://sse.univ-lyon1.fr/files/2025/03/BROCHURE_SSE_LYON1_2025_WEB.pdf"
+        },
+        {
+          "libelle": "SSE Lyon 2",
+          "url": "https://welcome.univ-lyon2.fr/campus-life/health/student-health-service-sse"
+        }
+      ],
+      "prise_en_charge_rapide": false
     }
   ]
 }

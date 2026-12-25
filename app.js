@@ -1,6 +1,6 @@
 var ZV="L1 L2 L3 L4 L5 L6 L8 VI BR DM VX RC",ZVE=ZV+" EL",ZC="L3 L6 L8",ZS="L9 MA NO",ZJ="L7 OU SE",ZEO="L1 L2 L4 L5 VI BR DM VX RC";
 var EN={V:["Vinatier","04 37 91 55 55"],S:["Saint-Cyr","04 72 42 19 19"],J:["Saint-Jean-de-Dieu","04 37 90 10 10"]};
-var ETAB_LABEL={V:"Vinatier",S:"Saint-Cyr",J:"Saint-Jean-de-Dieu",H:"Hors secteur",M:"Santé Mentale et Communauté",R:"Hôpital Édouard Herriot",A:"Association d'utilité publique",L:"Association loi 1901",T:"40 avenue Victor Hugo 69160 Tassin La Demi-Lune",U:"102 Rue de Marseille 69007 Lyon",F:"Hôpital Femme Mère Enfant"};
+var ETAB_LABEL={V:"Vinatier",S:"Saint-Cyr",J:"Saint-Jean-de-Dieu",H:"Hors secteur",M:"Santé Mentale et Communauté",R:"Hôpital Édouard Herriot",A:"Association d'utilité publique",L:"Association loi 1901",T:"40 avenue Victor Hugo 69160 Tassin La Demi-Lune",U:"102 Rue de Marseille 69007 Lyon",F:"Hôpital Femme Mère Enfant",Q:"Assurance Maladie"};
 var ZE={L1:"V",L2:"V",L3:"V",L4:"V",L5:"V",L6:"V",L8:"V",VI:"V",BR:"V",DM:"V",VX:"V",RC:"V",EL:"V",L9:"S",MA:"S",NO:"S",VF:"S",ARBRESLE:"S",CALUIRE:"S",ECULLY:"S",LIMONEST:"S",L7:"J",OU:"J",SE:"J",VIENNE:"J"};
 var ZL={};ZL[ZV]=ZL[ZVE]="Territoire du Vinatier";ZL[ZC]="Lyon 3e, 6e, 8e";ZL[ZS]="Territoire de Saint-Cyr";ZL[ZJ]="Territoire de Saint-Jean-de-Dieu";ZL[ZEO]="Pôles Est et Ouest du Vinatier";ZL.MA="Monts d’Or / L’Arbresle";
 var ZONE_NAMES={L1:"Lyon 1er",L2:"Lyon 2e",L3:"Lyon 3e",L4:"Lyon 4e",L5:"Lyon 5e",L6:"Lyon 6e",L7:"Lyon 7e",L8:"Lyon 8e",L9:"Lyon 9e",VI:"Villeurbanne",BR:"Bron",DM:"Décines / Meyzieu",VX:"Vaulx-en-Velin",RC:"Rillieux / Caluire / Neuville",EL:"Est lyonnais",MA:"Monts d’Or / L’Arbresle",NO:"Rhône Nord-Ouest",OU:"Ouest lyonnais",SE:"Sud-Est lyonnais",RHONE:"Territoire du Rhône",VF:"Villefranche",VIENNE:"Vienne",ROANNE:"Roanne",ARBRESLE:"L’Arbresle",CALUIRE:"Caluire-et-Cuire",ECULLY:"Écully",LIMONEST:"Limonest",V:"Territoire du Vinatier",S:"Territoire de Saint-Cyr",J:"Territoire de Saint-Jean-de-Dieu"};
@@ -9,14 +9,14 @@ LY.forEach(function(l,i){COM.push(["Lyon "+l,"L"+(i+1)])});
 [["Villeurbanne","VI"],["Bron","BR"],["Décines-Charpieu","DM"],["Meyzieu","DM"],[" Vaulx-en-Velin","VX"],["Rillieux-la-Pape","RC"],["Caluire-et-Cuire","CALUIRE"],["Neuville-sur-Saône","RC"],["Chassieu","EL"],["Genas","EL"],["Saint-Cyr-au-Mont-d’Or","MA"],["L’Arbresle","MA"],["Villefranche-sur-Saône","NO"],["Tarare","NO"],["Belleville-en-Beaujolais","NO"],["Anse","NO"],["Beaujeu","NO"],["Thizy-les-Bourgs","NO"],["Amplepuis","NO"],["Gleizé","NO"],["Lamure-sur-Azergues","NO"],["Le Bois-d’Oingt","NO"],["Monsols","NO"],["Tassin-la-Demi-Lune","OU"],["Brindas","OU"],["Sainte-Foy-lès-Lyon","OU"],["Oullins","OU"],["Saint-Genis-Laval","OU"],["Irigny","OU"],["Mornant","OU"],["Yzeron","OU"],["Saint-Symphorien-sur-Coise","OU"],["Saint-Laurent-de-Chamousset","OU"],["Grigny","OU"],["Givors","SE"],["Condrieu","SE"],["Feyzin","SE"],["Saint-Priest","SE"],["Saint-Symphorien-d’Ozon","SE"],["Saint-Fons","SE"],["Vénissieux","SE"],["Écully","ECULLY"],["Limonest","LIMONEST"],["Roanne","ROANNE"],["Vienne","VIENNE"]].forEach(function(c){COM.push(c)});
 var AGES=[["E","Enfant","0-11 ans"],["A","Ado","12-17 ans"],["J","Jeune adulte","18-25 ans"],["D","Adulte","26-64 ans"],["S","Personne âgée","65 ans et plus"]];
 var MODES=[["a","Ambulatoire","Ambulatoire, hôpital de jour, équipes mobiles"],["h","Hospitalisation","Hospitalisation temps plein"]];
-var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["g","Agitation",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Etudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true]];
+var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["g","Agitation",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Etudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true],["l","LGBT+",null,true],["v","VIF","Violences intrafamiliales",true]];
 /* Données Notion : [nom, établissement, âges, modalité, objectif inutilisé, caractéristiques, territoire PDF ou proximité MDA, détail, téléphone, lien, vérifié ignoré, type, secteur Notion, liens multiples facultatifs, urgence]. */
 /* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 prise en charge rapide. */
 var D=[];
 function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url]}):null,d.prise_en_charge_rapide?1:0]}
 var S={age:null,etab:null,zone:null,mode:[],spe:[]};
 /* Regroupement d’affichage des caractéristiques (interface seulement, pas une donnée Notion). */
-var SPE_GROUP={t:"r",g:"r",p:"c",y:"c",x:"c",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x"};
+var SPE_GROUP={t:"r",g:"r",p:"c",y:"c",x:"c",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x",l:"x",v:"x"};
 var OPEN=null,TAB="all";
 function nz(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g,"'").trim()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -114,6 +114,8 @@ function zonesOverlap(x,allowed){
 }
 function isHouse(x){return typesOf(x).indexOf("Maison des adolescents")>=0}
 function isHorsSector(x){return x[12]==="Hors secteur"}
+var G27=["Vénissieux","Saint-Fons","Saint-Priest","Chaponnay","Communay","Corbas","Feyzin","Marennes","Mions","Ternay","Saint-Pierre-de-Chandieu","Saint-Symphorien-d’Ozon","Sérézin-du-Rhône","Solaize","Simandres","Toussieu"].map(function(c){return nz(c).replace(/-/g," ")});
+function isG27(x){return x[12]==="SJDD G27"}
 function selectedTerritory(){
  if(S.zone){
   if(S.zone==="V"||S.zone==="S"||S.zone==="J")return S.zone;
@@ -130,13 +132,15 @@ function matchesGeography(x){
   if(x[1]===S.etab)return true;
   return zonesOverlap(x,(EST_ZONES[S.etab]||"").split(" "));
  }
+ // Secteur Notion « SJDD G27 » : communes du pôle G27 de Saint-Jean-de-Dieu (liste de la fiche Notion).
+ if(isG27(x)&&S.cl&&G27.indexOf(nz(S.cl).replace(/-/g," "))<0)return false;
  // Hors secteur, ou territoire non identifiable dans le PDF : affichage pour tous.
  if(isHorsSector(x)||!x[6])return true;
  var selected=selectedTerritory();
  if(!selected)return true;
  return x[6]===selected;
 }
-var CATS={orientation:{key:"orientation",label:"Orientation"},hdj:{key:"hdj",label:"Hôpital De Jour",tab:"HDJ"},mobile:{key:"mobile",label:"Équipe mobile",tab:"EM"},crise:{key:"crise",label:"Hospitalisation de crise",tab:"Crise"},hospit:{key:"hospit",label:"Hospitalisation",tab:"Hospit."},suivi:{key:"suivi",label:"Suivi / ambulatoire",tab:"Suivi"},autre:{key:"autre",label:"Autres dispositifs",tab:"Autres"}};
+var CATS={orientation:{key:"orientation",label:"Orientation"},hdj:{key:"hdj",label:"Hôpital De Jour",tab:"HDJ"},mobile:{key:"mobile",label:"Équipe mobile",tab:"EM"},crise:{key:"crise",label:"Crise"},hospit:{key:"hospit",label:"Hospitalisation",tab:"Hospit."},suivi:{key:"suivi",label:"Suivi / ambulatoire",tab:"Suivi"},autre:{key:"autre",label:"Autres dispositifs",tab:"Autres"}};
 var CAT_ORDER=["orientation","hdj","mobile","crise","hospit","suivi","autre"];
 function typesOf(x){return Array.isArray(x[11])?x[11]:(x[11]?[x[11]]:[])}
 function isOrientationName(x){return nz(x[0]).indexOf("pop")===0}
@@ -144,7 +148,7 @@ function isOrientationName(x){return nz(x[0]).indexOf("pop")===0}
 function is3114(x){return nz(x[0]).indexOf("3114")===0}
 function isVigilans(x){return nz(x[0]).indexOf("vigilans")>=0}
 function isReflex(x){return is3114(x)||isVigilans(x)}
-function primaryCategory(x){if(isOrientationName(x))return"orientation";var t=typesOf(x);if(t.indexOf("Intra-hospitalier de Crise / urgence")>=0)return"crise";if(t.indexOf("Hôpital de jour")>=0)return"hdj";if(t.indexOf("Extra-hospitalier équipe mobile")>=0)return"mobile";if(t.indexOf("Plateforme / ligne d'écoute")>=0||t.indexOf("Évaluation / orientation")>=0)return"orientation";if(t.indexOf("Intra-hospitalier")>=0)return"hospit";if(t.indexOf("Extra-hospitalier ambulatoire")>=0)return"suivi";return"autre"}
+function primaryCategory(x){if(isOrientationName(x))return"orientation";var t=typesOf(x);if(t.indexOf("Intra-hospitalier de Crise / urgence")>=0||t.indexOf("Ambulatoire de crise")>=0)return"crise";if(t.indexOf("Hôpital de jour")>=0)return"hdj";if(t.indexOf("Extra-hospitalier équipe mobile")>=0)return"mobile";if(t.indexOf("Plateforme / ligne d'écoute")>=0||t.indexOf("Évaluation / orientation")>=0)return"orientation";if(t.indexOf("Intra-hospitalier")>=0)return"hospit";if(t.indexOf("Extra-hospitalier ambulatoire")>=0)return"suivi";return"autre"}
 function linkLabel(url){return /^data:application\/pdf/i.test(url)||/\.pdf(?:$|[?#])/i.test(url)?"Flyer":"Page du service"}
 function deviceLinks(x){
  var links=Array.isArray(x[13])?x[13].map(function(l){return{label:l[0],url:l[1]}}):[];
@@ -158,7 +162,7 @@ function item(x){
  /* Ligne de repères (fermée) et encadré (ouverte) : catégorie en premier ; le type Notion n’est plus affiché.
     Secteur Notion : « Secteur Vinatier / Saint-Cyr / Saint-Jean-de-Dieu » (d’après l’établissement) si « Secteur », « Sectorisé » si l’établissement n’est pas l’un des trois, rien si « Hors secteur » (évite la confusion avec l’établissement « Hors secteur »). */
  /* Chaque repère après la catégorie porte son « · » : il ne reste jamais seul en fin de ligne. */
- var sec=x[12]==="Secteur"?(x[1]==="V"||x[1]==="S"||x[1]==="J"?"Secteur "+ETAB_LABEL[x[1]]:"Sectorisé"):"";
+ var sec=isG27(x)?"Secteur Saint-Jean-de-Dieu (G27)":x[12]==="Secteur"?(x[1]==="V"||x[1]==="S"||x[1]==="J"?"Secteur "+ETAB_LABEL[x[1]]:"Sectorisé"):"";
  var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"",ri=function(t,c){return'<span class="i'+(c?' '+c:'')+'"><span class="d" aria-hidden="true">·</span>'+t+'</span>'};
  var rep='<span class="rep"><span class="c">'+esc(CATS[cat].label)+'</span>'+(ages?ri(esc(ages)):'')+(sec?ri(esc(sec)):'')+'</span>';
  var actions=x[8]?'<span class="tel">☎ '+esc(x[8])+'</span>':'';
@@ -236,7 +240,7 @@ document.getElementById("fold").onclick=function(){if(!ready()){toResults();docu
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
 document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
-fetch("./dispositifs.json?v=20261224-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261225-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */
