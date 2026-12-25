@@ -230,7 +230,8 @@ document.getElementById("res").innerHTML='<div class="empty">Chargement des disp
 fetch("./dispositifs.json?v=20261224-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
-function ctxFill(q,n){var w=document.getElementById("ctx-who");if(!w)return;var p=flabels(),cnt='<b>'+n+' dispositif'+(n>1?"s":"")+'</b>';if(q)w.innerHTML='<span>Recherche :</span><span class="cs"><span class="c">« '+esc(q)+' »</span></span>'+cnt;else w.innerHTML='<span>Votre patient :</span><span class="cs">'+(p.length?p.map(function(t){return'<span class="c">'+esc(t)+'</span>'}).join(""):'<span class="none">aucun filtre</span>')+'</span>'+cnt}
+/* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */
+function ctxFill(q,n){var w=document.getElementById("ctx-who");if(!w)return;var p=flabels();if(q)w.innerHTML='<span>Recherche :</span><span class="cs"><span class="c">« '+esc(q)+' »</span></span>';else w.innerHTML='<span>Votre patient :</span><span class="cs">'+(p.length?p.map(function(t){return'<span class="c">'+esc(t)+'</span>'}).join(""):'<span class="none">aucun filtre</span>')+'</span>'}
 /* Mode réduit : « Rechercher », ou un défilement qui fait sortir l’en-tête de l’écran, cache la carte violette et le panneau « Votre patient » ;
    seule la barre de contexte reste (l’avertissement aussi). Seul « Modifier les filtres » rouvre le panneau. */
 var CMP=false,ctxT;
