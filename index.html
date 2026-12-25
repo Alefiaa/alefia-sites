@@ -145,6 +145,31 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .quick-label{font-size:.88rem;color:var(--mu)}
 .quick a,.quick>span:not(.quick-label):not(.sep){font-size:.88rem;font-weight:600}
 .quick .sep{color:var(--mu)}
+.quick{gap:6px 22px}
+.quick-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* Encadré « Conduite à tenir » (choix « R3a » du 25/12/2026) : 3114 et VigilanS dès que TS/IS est choisi.
+   Fond blanc, situation à gauche, action (lien souligné) et précisions en gris à droite ; délai d’attente en brun avec une horloge. */
+.reflex{background:#fff;border:1px solid var(--bd);border-radius:16px;animation:fadeUp .3s ease both}
+.reflex[hidden]{display:none}
+.reflex ul{margin:0;padding:0;list-style:none}
+.reflex li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2px 16px;align-items:baseline;padding:12px 20px}
+.reflex li+li{border-top:1px solid var(--line)}
+.reflex p{margin:0}
+.rx-k{display:flex;flex-direction:column}
+.rx-k b{font-size:1.06rem;font-weight:800;line-height:1.3;color:var(--ac-d)}
+.rx-k span{font-size:.82rem;line-height:1.35;color:var(--mu)}
+.rx-a{display:flex;flex-direction:column;gap:2px;font-size:1rem;line-height:1.45}
+.rx-go{white-space:nowrap}
+.rx-ar{color:var(--ac);font-weight:700}
+.reflex a{font-weight:700;color:var(--ac);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.reflex a:hover{color:var(--ac-d)}
+.rx-d{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:.875rem;color:var(--mu)}
+.rx-d .i{display:inline-flex;align-items:center;gap:8px}
+.rx-d .d{color:#A69CBB}
+.rx-att{gap:5px!important;color:#9A3412;font-weight:600}
+.rx-att svg{flex:none}
+@media (max-width:560px){.reflex li{grid-template-columns:minmax(0,1fr)}.rx-att{flex-basis:100%}.rx-att .d{display:none}}
+@media (prefers-reduced-motion:reduce){.reflex{animation:none}}
 .tabtip{position:fixed;z-index:1000;width:max-content;max-width:250px;padding:6px 9px;border-radius:8px;background:var(--tx);color:#fff;font-size:.8rem;line-height:1.3;pointer-events:none}
 /* Liste : un dispositif = une carte (choix « F5b » du 25/12/2026, page « Fiche dispositif » du canevas « Alèfia-CLIP — propositions de topbar »).
    Fermée : nom, établissement et une ligne de repères (catégorie, âges, secteur, prise en charge rapide), sans détail.
@@ -321,6 +346,7 @@ body.compact header{padding-top:80px}
 <div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom (ignore les filtres)</span><input type="search" id="q" placeholder="Chercher un dispositif par nom (ignore les filtres) : RéCrEA, CAdEO, Mouv’Ado…" data-short="Chercher par nom (ignore les filtres)" autocomplete="off"></label></div>
 <div class="scope">
 <p class="sum" id="sum" aria-live="polite"></p>
+<section id="reflex" class="reflex" aria-label="Conduite à tenir" hidden></section>
 <div id="tabs" role="tablist" aria-label="Catégories"></div>
 <div id="quick" class="quick" aria-label="Repères rapides"></div>
 </div>
@@ -330,6 +356,6 @@ body.compact header{padding-top:80px}
 
 <footer><div class="w"><span>Un outil de la <a href="https://www.asso-clip.fr/" target="_blank" rel="noopener">CLIP</a>, Corporation Lyonnaise des Internes en Psychiatrie · <button type="button" class="report" id="report">Signaler une erreur</button><span id="report-m" aria-live="polite"></span></span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
-<script src="./app.js?v=20261225-14"></script>
+<script src="./app.js?v=20261225-16"></script>
 </body>
 </html>
