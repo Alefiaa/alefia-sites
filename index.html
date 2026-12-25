@@ -5,6 +5,14 @@
 <link rel="icon" type="image/svg+xml" sizes="1024x1024" href="./favicon.svg">
 <title>Orienter en psychiatrie lyonnaise – Alèfia-CLIP</title>
 <meta name="claude:search" content="Outil d’aide à l’orientation en psychiatrie dans l’agglomération lyonnaise. On indique l’âge, la sectorisation (Vinatier, Saint-Jean-de-Dieu, Saint-Cyr, ou commune du patient), la modalité de soins, l’objectif (crise, suivi, orientation) et des caractéristiques cliniques (TS/IS, TCA, TOC, PEP…) pour trouver les dispositifs adaptés. Recherche par nom. Maquette Alèfia-CLIP.">
+<meta name="description" content="Outil pour les professionnels qui orientent un patient en psychiatrie à Lyon : dispositifs du Vinatier, de Saint-Cyr, de Saint-Jean-de-Dieu et hors secteur, triés selon la commune, l’âge, les soins et la situation.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Alèfia-CLIP">
+<meta property="og:title" content="Orienter en psychiatrie lyonnaise">
+<meta property="og:description" content="Outil pour les professionnels qui orientent un patient en psychiatrie à Lyon : dispositifs du Vinatier, de Saint-Cyr, de Saint-Jean-de-Dieu et hors secteur, triés selon la commune, l’âge, les soins et la situation.">
+<meta property="og:url" content="https://alefiaa.github.io/alefia-sites/index.html">
+<meta name="twitter:card" content="summary">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="./fonts/public-sans.css">
 <style>
@@ -21,7 +29,9 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Public Sans",s
 a{color:var(--ac);text-underline-offset:3px}a:hover{color:var(--ac-d)}
 button,input{font:inherit;color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--ac-l);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* Sur fond violet (carte d’en-tête, barre réduite) : anneau blanc + violet foncé, visible aussi quand le bouton déborde sur le fond clair (Snake). */
+.card :focus-visible,.ctx :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--ac-d)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .w{max-width:1200px;margin:0 auto;padding-inline:var(--gut)}
 .ts-title{font-weight:630;letter-spacing:-.02em}
@@ -268,6 +278,8 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .quick .sep{color:var(--mu)}
 .quick{gap:6px 22px}
 .quick-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* Zone de toucher agrandie (≥ 44 px de haut) sans changer l’aspect des liens des repères. */
+.quick a{display:inline-block;padding:12px 4px;margin:-12px -4px}
 /* Encadré « Conduite à tenir » (choix « R3a » du 25/12/2026) : 3114 et VigilanS dès que TS/IS est choisi.
    Fond blanc, situation à gauche, action (lien souligné) et précisions en gris à droite ; délai d’attente en brun avec une horloge. */
 .reflex{background:#fff;border:1px solid var(--bd);border-radius:16px;animation:fadeUp .3s ease both}
@@ -347,10 +359,11 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .item.open .det{animation:open .26s cubic-bezier(.2,.8,.2,1) both}
 .sum.fresh{animation:fadeUp .3s ease both}
 .com-field,.qbox{transition:box-shadow .2s,background-color .2s}
-.com-field:focus-within{box-shadow:0 0 0 2px var(--ac-l)}
+.com-field:focus-within,.qbox:focus-within,.search:focus-within{box-shadow:0 0 0 2px var(--ac)}
+.search{transition:box-shadow .2s}
 
 footer{background:#fff;border-top:1px solid #ECE7F5}
-footer .report{padding:0;border:0;background:none;font:inherit;color:var(--ac);text-decoration:underline;cursor:pointer}footer .report:hover{color:var(--ac-d)}@media (max-width:760px){footer .report{padding:12px 4px;margin:-12px -4px}}
+footer .report{padding:0;border:0;background:none;font:inherit;color:var(--ac);text-decoration:underline;cursor:pointer}footer .report:hover{color:var(--ac-d)}@media (max-width:760px){footer .report{padding:12px 4px;margin:-12px -4px}footer .w>a{display:inline-block;padding:12px 0}}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;padding-block:16px 22px;font-size:.88rem;color:var(--mu)}
 
 @media (max-width:760px){
