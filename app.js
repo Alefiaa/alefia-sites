@@ -157,7 +157,9 @@ function linkLabel(url){return /^data:application\/pdf/i.test(url)||/\.pdf(?:$|[
 function deviceLinks(x){
  var links=Array.isArray(x[13])?x[13].map(function(l){return{label:l[0],url:l[1]}}):[];
  if(x[9]&&!links.some(function(l){return l.url===x[9]}))links.push({label:linkLabel(x[9]),url:x[9]});
- return links;
+ /* Règle d’affichage : « Page du service » toujours en premier, donc avant tout flyer (ex. CAPC) ; ordre des autres liens inchangé. */
+ var pg=function(l){return /^page du service$/i.test(l.label)?0:1};
+ return links.map(function(l,i){return[l,i]}).sort(function(a,b){return pg(a[0])-pg(b[0])||a[1]-b[1]}).map(function(p){return p[0]});
 }
 var SV=' aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 var ICO_OUT='<svg width="14" height="14" viewBox="0 0 24 24"'+SV+'><path d="M7 17L17 7M7 7h10v10"/></svg>';
