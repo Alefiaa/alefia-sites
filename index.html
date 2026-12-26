@@ -30,13 +30,13 @@ a{color:var(--ac);text-underline-offset:3px}a:hover{color:var(--ac-d)}
 button,input{font:inherit;color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-/* Sur fond violet (carte d’en-tête, barre réduite) : anneau blanc + violet foncé, visible aussi quand le bouton déborde sur le fond clair (Snake). */
+/* Sur fond violet (carte d’en-tête, barre réduite) : anneau blanc + violet foncé, visible aussi quand le bouton déborde sur le fond clair (Jeux). */
 .card :focus-visible,.ctx :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--ac-d)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .w{max-width:1200px;margin:0 auto;padding-inline:var(--gut)}
 .ts-title{font-weight:630;letter-spacing:-.02em}
 
-/* En-tête : carte violette compacte (choix « X » du 24/12/2026) ; avertissement intégré, Snake en pastille dans le coin bas droit */
+/* En-tête : carte violette compacte (choix « X » du 24/12/2026) ; avertissement intégré, pastille « Jeux » dans le coin bas droit */
 header{padding-top:16px}
 .card{position:relative;display:flex;align-items:stretch;gap:12px 32px;padding:14px 24px;border-radius:16px;background:var(--ac);color:#fff}
 header h1{margin:0;line-height:0}
@@ -51,16 +51,44 @@ header .wm svg{display:block;width:100%;height:auto}
 .map{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:#fff;color:var(--ac);font-size:.94rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .18s}
 .map:hover{background:#EDE5FF;color:var(--ac-d)}
 .last-update{margin:0;font-size:.8rem;color:#EDE5FF;white-space:nowrap}
-.snake{position:absolute;right:-16px;bottom:-16px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ac)}
-.snake span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid var(--ac);border-radius:50%;background:#fff;transition:background-color .18s,color .18s}
-.snake:hover{color:#fff}.snake:hover span{background:var(--ac)}
+/* Jeux (choix du 26/12/2026, page « Icône jeux (joystick) » du canevas) : joystick 3D « K2 » dans une pastille de 38 px (zone de clic 44 px) ; sur ordinateur, deux boutons sortent en éventail à gauche (« JP3d ») ; sur téléphone, feuille qui monte du bas (« JP3e »), aperçu + nom, sans description. */
+.games{position:absolute;right:-22px;bottom:-22px;z-index:30}
+.joy{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.joy>span{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:2px solid var(--ac);border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(46,26,79,.18);transition:background-color .18s,box-shadow .18s}
+.joy svg{display:block;transition:transform .2s}
+.joy:hover>span,.joy[aria-expanded="true"]>span{background:#EDE5FF;box-shadow:0 4px 12px rgba(46,26,79,.3)}
+.joy:hover svg{transform:rotate(-8deg)}
+.gm{position:absolute;right:calc(100% + 6px);top:2px}
+.gm-head,.gm-th{display:none}
+.gm-list{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.gm-it{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 8px;border:1px solid var(--bd);border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(76,29,149,.18);color:var(--ac-d);font-weight:800;text-decoration:none;white-space:nowrap;animation:gmIn .2s ease-out both}
+.gm-it+.gm-it{animation-delay:.05s}
+.gm-it:hover{background:#F3EEFD;color:var(--ac-d)}
+.gm-ic{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#F3EEFD;color:var(--ac)}
+@keyframes gmIn{from{opacity:0;transform:translateX(14px)}}
+.gm-bg{display:none}
 @media (max-width:760px){
  .card{flex-direction:column;gap:10px;padding:14px 16px 12px}
  header .wm{align-self:flex-start;width:min(280px,100%)}
  .hside{flex-direction:row;flex-wrap:wrap;align-items:center;margin-left:0}
  .disc{align-items:flex-start;flex-wrap:nowrap;margin-top:14px}
  .disc svg{margin-top:2px}
- .snake{right:-6px;bottom:-14px}
+ .games{right:-8px;bottom:-20px}
+ .disc{padding-right:40px}
+ .gm-bg{display:block;position:fixed;inset:0;z-index:1000;background:rgba(29,21,48,.4);animation:gmFade .2s both}
+ .gm{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:1001;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -10px 30px rgba(46,26,79,.2);animation:gmUp .25s ease-out both}
+ .gm::before{content:"";display:block;width:40px;height:4px;margin:0 auto 12px;border-radius:2px;background:#D9CCEE}
+ .gm-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+ .gm-head p{flex:1;margin:0;font-size:1.25rem;font-weight:800;color:var(--ac-d)}
+ .gm-x{min-height:44px;padding:0 6px;border:0;background:none;color:var(--ac);font-weight:700;cursor:pointer}
+ .gm-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ .gm-it{flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;box-shadow:none;background:none;animation:none;white-space:normal;font-size:1.06rem}
+ .gm-it:hover{background:none}
+ .gm-ic{display:none}
+ .gm-th{display:block;border-radius:12px;overflow:hidden;aspect-ratio:300/170}
+ .gm-th svg{display:block;width:100%;height:100%}
+ @keyframes gmUp{from{transform:translateY(100%)}}
+ @keyframes gmFade{from{opacity:0}}
 }
 
 main{padding-block:22px 48px}
@@ -439,7 +467,27 @@ body.compact header{padding-top:80px}
 </nav>
 <div class="last-update">Dernière mise à jour : <time datetime="2026-12-26">26/12/2026</time></div>
 </div>
-<a class="snake" href="./snake.html" aria-label="Snake (jeu)" title="Snake"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c2.5 0 3.5-2 6-2s3.5 2 6 2 4-1.5 4-4-2-3.5-5-3.5-5-1-5-3.5S11 5 14 5"/><ellipse cx="17" cy="5" rx="3" ry="2.3"/><path d="M20 5h2.2M22.2 5l.8-.9M22.2 5l.8.9" stroke-width="1.5"/><circle cx="17.6" cy="4.4" r=".4" fill="currentColor" stroke="none"/></svg></span></a>
+<div class="games" id="games">
+<button type="button" class="joy" id="joy" aria-expanded="false" aria-controls="gmenu" aria-label="Jeux" title="Jeux"><span><svg aria-hidden="true" width="25" height="25" viewBox="3 2 58 60"><defs>
+<radialGradient id="jkb" cx="0.36" cy="0.3" r="0.75"><stop offset="0" stop-color="#C9B0FF"/><stop offset="0.45" stop-color="#7C3AED"/><stop offset="1" stop-color="#3B0F84"/></radialGradient>
+<linearGradient id="jks" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4A4060"/><stop offset="0.45" stop-color="#CFC6E0"/><stop offset="1" stop-color="#4A4060"/></linearGradient>
+<linearGradient id="jkt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCCCFB"/></linearGradient>
+<linearGradient id="jkw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5B21B6"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+</defs><ellipse cx="32" cy="56" rx="25" ry="5" fill="#2E1A4F" opacity="0.12"/><path d="M8 45 v6 a24 7.5 0 0 0 48 0 v-6 Z" fill="url(#jkw)"/><ellipse cx="32" cy="45" rx="24" ry="7.5" fill="url(#jkt)"/><ellipse cx="32" cy="45" rx="24" ry="7.5" fill="none" stroke="#A78BFA" stroke-width="0.8"/><ellipse cx="47" cy="47.5" rx="3.6" ry="1.6" fill="#4C1D95"/><ellipse cx="47" cy="46.6" rx="3.6" ry="1.6" fill="#8B5CF6"/><g transform="rotate(18 32 45)"><ellipse cx="32" cy="45" rx="5" ry="2" fill="#3B0F84" opacity="0.35"/><rect x="29.6" y="20" width="4.8" height="25" rx="2.4" fill="url(#jks)"/><circle cx="32" cy="17" r="11" fill="url(#jkb)"/><ellipse cx="28.2" cy="12.4" rx="3.8" ry="2.3" fill="#FFFFFF" opacity="0.8"/></g></svg></span></button>
+<div class="gm-bg" id="gm-bg" hidden></div>
+<div class="gm" id="gmenu" role="group" aria-label="Jeux" hidden>
+<div class="gm-head"><svg aria-hidden="true" width="36" height="36" viewBox="3 2 58 60"><defs>
+<radialGradient id="jhb" cx="0.36" cy="0.3" r="0.75"><stop offset="0" stop-color="#C9B0FF"/><stop offset="0.45" stop-color="#7C3AED"/><stop offset="1" stop-color="#3B0F84"/></radialGradient>
+<linearGradient id="jhs" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4A4060"/><stop offset="0.45" stop-color="#CFC6E0"/><stop offset="1" stop-color="#4A4060"/></linearGradient>
+<linearGradient id="jht" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCCCFB"/></linearGradient>
+<linearGradient id="jhw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5B21B6"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+</defs><ellipse cx="32" cy="56" rx="25" ry="5" fill="#2E1A4F" opacity="0.12"/><path d="M8 45 v6 a24 7.5 0 0 0 48 0 v-6 Z" fill="url(#jhw)"/><ellipse cx="32" cy="45" rx="24" ry="7.5" fill="url(#jht)"/><ellipse cx="32" cy="45" rx="24" ry="7.5" fill="none" stroke="#A78BFA" stroke-width="0.8"/><ellipse cx="47" cy="47.5" rx="3.6" ry="1.6" fill="#4C1D95"/><ellipse cx="47" cy="46.6" rx="3.6" ry="1.6" fill="#8B5CF6"/><g transform="rotate(18 32 45)"><ellipse cx="32" cy="45" rx="5" ry="2" fill="#3B0F84" opacity="0.35"/><rect x="29.6" y="20" width="4.8" height="25" rx="2.4" fill="url(#jhs)"/><circle cx="32" cy="17" r="11" fill="url(#jhb)"/><ellipse cx="28.2" cy="12.4" rx="3.8" ry="2.3" fill="#FFFFFF" opacity="0.8"/></g></svg><p>Jeux</p><button type="button" class="gm-x" id="gm-x">Fermer</button></div>
+<div class="gm-list">
+<a class="gm-it" href="./snake.html"><span class="gm-ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c2.5 0 3.5-2 6-2s3.5 2 6 2 4-1.5 4-4-2-3.5-5-3.5-5-1-5-3.5S11 5 14 5"/><ellipse cx="17" cy="5" rx="3" ry="2.3"/><path d="M20 5h2.2M22.2 5l.8-.9M22.2 5l.8.9" stroke-width="1.5"/><circle cx="17.6" cy="4.4" r="0.4" fill="currentColor" stroke="none"/></svg></span><span class="gm-th"><svg aria-hidden="true" viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#F3EEFD"/><defs><pattern id="gmdots" width="20" height="20" patternUnits="userSpaceOnUse" x="5" y="5"><circle cx="10" cy="10" r="1.6" fill="#DCD0F5"/></pattern></defs><rect width="300" height="170" fill="url(#gmdots)"/><path d="M35 135 H115 V75 H195 V115" fill="none" stroke="#6D28D9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="195" cy="118" r="11" fill="#4C1D95"/><circle cx="191" cy="121" r="2" fill="#FFFFFF"/><circle cx="199" cy="121" r="2" fill="#FFFFFF"/><circle cx="255" cy="55" r="8" fill="none" stroke="#4C1D95" stroke-width="3"/><path d="M70 50c0-12 10-18 18-18 0 10-6 18-18 18zM70 50c0-9-7-14-13-14 0 8 5 14 13 14z" fill="#3F8F5A"/><path d="M70 50v10" stroke="#3F8F5A" stroke-width="3" stroke-linecap="round"/></svg></span><span class="gm-nm">Snake</span></a>
+<a class="gm-it" href="./onlydown.html"><span class="gm-ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7M13 11h7M4 17h7"/><path d="M16 3v4m-2-2 2 2 2-2" stroke-width="1.6"/><circle cx="8" cy="13.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><span class="gm-th"><svg aria-hidden="true" viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#F3EEFD"/><g fill="#C7A6F5"><rect x="30" y="38" width="90" height="12" rx="6"/><rect x="170" y="82" width="100" height="12" rx="6"/><rect x="60" y="128" width="110" height="12" rx="6"/></g><path d="M78 30 C 120 10, 170 40, 200 78 M222 76 C 230 100, 170 112, 130 124" fill="none" stroke="#6D28D9" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><g><circle cx="70" cy="14" r="7" fill="#4C1D95"/><rect x="63" y="21" width="14" height="17" rx="5" fill="#FFFFFF" stroke="#4C1D95" stroke-width="2.5"/></g></svg></span><span class="gm-nm">Only Down</span></a>
+</div>
+</div>
+</div>
 </div>
 <p class="disc"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Outil pour les professionnels</b>, notamment aux urgences. Aide indicative : ne remplace pas le jugement clinique. <b class="u15">Urgence vitale : 15</b></span></p>
 </div></header>
@@ -484,6 +532,22 @@ body.compact header{padding-top:80px}
 
 <footer><div class="w"><span>Un outil de la <a href="https://www.asso-clip.fr/" target="_blank" rel="noopener">CLIP</a>, Corporation Lyonnaise des Internes en Psychiatrie · <button type="button" class="report" id="report">Signaler une erreur</button><span id="report-m" aria-live="polite"></span></span><a href="./mentions-legales.html">Mentions légales</a></div></footer>
 
+<script>
+/* Jeux : ouvre l’éventail (ordinateur) ou la feuille du bas (téléphone) ; Échap, clic dehors ou « Fermer » referment. */
+{
+const joy=document.getElementById('joy'),gm=document.getElementById('gmenu'),bg=document.getElementById('gm-bg'),box=document.getElementById('games');
+const phone=matchMedia('(max-width:760px)');
+function open(){gm.hidden=false;bg.hidden=false;joy.setAttribute('aria-expanded','true');if(phone.matches)gm.querySelector('.gm-it').focus()}
+function close(back){if(gm.hidden)return;gm.hidden=true;bg.hidden=true;joy.setAttribute('aria-expanded','false');if(back)joy.focus()}
+joy.addEventListener('click',()=>gm.hidden?open():close(false));
+document.getElementById('gm-x').addEventListener('click',()=>close(true));
+bg.addEventListener('click',()=>close(true));
+document.addEventListener('click',e=>{if(!box.contains(e.target))close(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gm.hidden){e.preventDefault();close(true)}});
+box.addEventListener('focusout',e=>{if(!phone.matches&&e.relatedTarget&&!box.contains(e.relatedTarget))close(false)});
+phone.addEventListener('change',()=>close(false));
+}
+</script>
 <script src="./app.js?v=20261225-22"></script>
 </body>
 </html>
