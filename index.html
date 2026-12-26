@@ -348,32 +348,32 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .item>button:hover{background:var(--hover)}
 .item.open>button:hover{background:transparent}
 .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
-.nm strong{font-size:1rem;font-weight:700;line-height:1.35}
+.nm .nt{line-height:1.35}
+.nm strong{font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.nm .full{font-size:.875rem;font-weight:400;color:var(--mu)}
 .item.open .nm strong{color:var(--ac-d);font-size:1.125rem}
-.rep{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:.875rem;color:var(--mu)}
-.rep .c{font-weight:600;color:var(--tx)}
-.rep .i{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.rep .d{margin-right:6px;color:var(--mu);font-weight:400}
-.item.open .rep{display:none}
 .meta{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
 .et{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--tx)}
 .dot{flex:none;width:10px;height:10px;border-radius:50%}.dot-V{background:#6d3bbd}.dot-S{background:#58b1be}.dot-J{background:#f39000}
 .meta .plain{font-size:.88rem;color:var(--mu)}
 .chev{display:grid;place-items:center;width:32px;height:32px;margin-top:-4px;color:#7C6AA6;transition:transform .15s}
 .item.open .chev{transform:rotate(180deg)}
-.det{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 28px;padding:0 20px 20px}
+/* Fiche ouverte « K8e » (26/12/2026) : filet sous l’en-tête, adressage en tête, pied blanc avec liens à gauche et téléphone à droite */
+.det{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px 28px;padding:18px 20px 20px;border-top:1px solid var(--line)}
+.det .adr{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin:0;font-size:1.09rem;line-height:1.4}
+.det .adr svg{flex:none;margin-top:2px;color:var(--ac)}
+.det .adr .l{font-weight:600;color:var(--mu)}.det .adr .v{font-weight:700;color:var(--tx)}.det .adr .v.unk{font-weight:400;font-style:italic;color:var(--mu)}
 .det .dtx{display:flex;flex-direction:column;gap:16px;min-width:0}
 .det p{margin:0;font-size:1rem;line-height:1.6}
 .det p.none{color:var(--mu);font-size:.95rem}
 .det dl{align-self:start;margin:0;padding:14px 16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem}
 .det dt{color:var(--mu)}.det dd{margin:0}
 /* Liens en bas de la fiche, sur toute la largeur, après la lecture du détail et des repères. */
-.det .act{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
-.det .act a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ac);border-radius:999px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
-.det .act a:hover{background:var(--ac-d);border-color:var(--ac-d)}
-.det .act a~a{background:#fff;color:var(--ac)}
-.det .act a~a:hover{background:var(--hover);color:var(--ac-d)}
-.det .tel{font-weight:700}
+.det .act{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 -20px -20px;padding:14px 20px;border-top:1px solid var(--line)}
+.det .lk{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border:1.5px solid var(--ac);border-radius:10px;background:#fff;color:var(--ac);font-size:.94rem;line-height:1.3;text-align:center;font-weight:700;text-decoration:none}
+.det .lk:hover{background:var(--hover);color:var(--ac-d)}
+.det .tel{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;padding:0 2px;color:var(--ac-d);font-size:1.06rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-underline-offset:3px}
+.det .tel:hover{color:var(--ac)}
 .empty{padding:28px 18px;text-align:center;color:var(--mu);animation:fadeUp .3s ease both}
 /* Animations des changements */
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -400,10 +400,9 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .row{grid-template-columns:minmax(0,1fr) 32px;grid-template-areas:"nm ch" "meta meta"}
  .row .nm{grid-area:nm}.row .chev{grid-area:ch}.row .meta{grid-area:meta}
  .item>button{padding:14px 16px}
- .det{grid-template-columns:minmax(0,1fr);padding:0 16px 18px}
- .det .act a{flex:1 1 auto;justify-content:center}
- /* Téléphone : catégorie, puis âges · secteur, chacun sur sa ligne */
- .rep .c{flex-basis:100%}.rep .c+.i .d{display:none}
+ .det{grid-template-columns:minmax(0,1fr);padding:16px 16px 18px}
+ .det .act{margin:0 -16px -18px;padding:14px 16px 16px}
+ .det .lk{flex:1 1 auto}.det .tel{font-size:1rem}
  /* Téléphone : panneau repliable (« Voir les dispositifs » / « Modifier ») */
  .panel-go{position:sticky;bottom:0;z-index:5;flex-wrap:nowrap;justify-content:space-between;margin:4px calc(-1*clamp(12px,2vw,20px)) calc(-1*clamp(12px,1.6vw,16px));padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--bd);border-radius:0 0 var(--r-m) var(--r-m);box-shadow:0 -6px 20px rgba(76,29,149,.08)}
  .go-n{display:block}
@@ -548,6 +547,6 @@ box.addEventListener('focusout',e=>{if(!phone.matches&&e.relatedTarget&&!box.con
 phone.addEventListener('change',()=>close(false));
 }
 </script>
-<script src="./app.js?v=20261225-22"></script>
+<script src="./app.js?v=20261226-8"></script>
 </body>
 </html>

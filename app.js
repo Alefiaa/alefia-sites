@@ -15,9 +15,9 @@ var AGES=[["E","Enfant","0-11 ans"],["A","Ado","12-17 ans"],["J","Jeune adulte",
 var MODES=[["a","Ambulatoire","Ambulatoire, hôpital de jour, équipes mobiles"],["h","Hospitalisation","Hospitalisation temps plein"]];
 var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["g","Agitation",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Etudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true],["l","LGBT+",null,true],["v","VIF","Violences intrafamiliales",true]];
 /* Données Notion : [nom, établissement, âges, modalité, objectif inutilisé, caractéristiques, territoire PDF ou proximité MDA, détail, téléphone, lien, vérifié ignoré, type, secteur Notion, liens multiples facultatifs, urgence]. */
-/* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 prise en charge rapide. */
+/* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 prise en charge rapide, 15 adressage. */
 var D=[];
-function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url]}):null,d.prise_en_charge_rapide?1:0]}
+function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url]}):null,d.prise_en_charge_rapide?1:0,d.adressage||""]}
 var S={age:null,etab:null,zone:null,mode:[],spe:[]};
 /* Regroupement d’affichage des caractéristiques (interface seulement, pas une donnée Notion). */
 var SPE_GROUP={t:"r",g:"r",p:"c",y:"c",x:"c",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x",l:"x",v:"x"};
@@ -159,20 +159,27 @@ function deviceLinks(x){
  if(x[9]&&!links.some(function(l){return l.url===x[9]}))links.push({label:linkLabel(x[9]),url:x[9]});
  return links;
 }
+var SV=' aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+var ICO_OUT='<svg width="14" height="14" viewBox="0 0 24 24"'+SV+'><path d="M7 17L17 7M7 7h10v10"/></svg>';
+var ICO_TEL='<svg width="16" height="16" viewBox="0 0 24 24"'+SV+'><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+var ICO_ADR='<svg width="20" height="20" viewBox="0 0 24 24"'+SV+'><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>';
+/* Nom en deux temps (maquette K8e) : sigle ou nom court en gras, puis le nom développé en gris, coupés au premier « - » ou « – » suivi d’une espace, seulement si la première partie est un sigle ou un nom court (chaque mot commence par une majuscule, un chiffre ou une parenthèse) et ne coupe pas une parenthèse ; sinon tout le nom en gras. */
+function nameHtml(n){var m=/^(.+?)\s*[-–]\s+(.+)$/.exec(n),a=m&&m[1];if(!m||(a.split("(").length!==a.split(")").length)||!a.split(/\s+/).every(function(w){return/^[(\dA-ZÀ-ÖØ-Þ]/.test(w)}))return'<strong>'+esc(n)+'</strong>';return'<strong>'+esc(a)+'</strong> <span class="full">'+esc(m[2])+'</span>'}
 function item(x){
  var id=D.indexOf(x),cat=primaryCategory(x),open=OPEN===id;
  /* Colonne : établissement seul. Couleur (point) réservée aux trois secteurs ; les autres en texte gris. */
  var b=x[1]==="V"||x[1]==="S"||x[1]==="J"?'<span class="et"><i class="dot dot-'+x[1]+'" aria-hidden="true"></i>'+esc(ETAB_LABEL[x[1]])+'</span>':'<span class="plain">'+esc(x[1]?(ETAB_LABEL[x[1]]||x[1]):"—")+'</span>';
- /* Ligne de repères (fermée) et encadré (ouverte) : catégorie en premier ; le type Notion n’est plus affiché.
+ /* Fiche fermée : nom et établissement seuls (K8e, 26/12/2026). Encadré (fiche ouverte) : catégorie, âges, secteur ; le type Notion n’est plus affiché.
     Secteur Notion : « Secteur Vinatier / Saint-Cyr / Saint-Jean-de-Dieu » (d’après l’établissement) si « Secteur », « Sectorisé » si l’établissement n’est pas l’un des trois, rien si « Hors secteur » (évite la confusion avec l’établissement « Hors secteur »). */
- /* Chaque repère après la catégorie porte son « · » : il ne reste jamais seul en fin de ligne. */
  var sec=isG27(x)?"Secteur Saint-Jean-de-Dieu (G27)":x[12]==="Secteur"?(x[1]==="V"||x[1]==="S"||x[1]==="J"?"Secteur "+ETAB_LABEL[x[1]]:"Sectorisé"):"";
- var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"",ri=function(t,c){return'<span class="i'+(c?' '+c:'')+'"><span class="d" aria-hidden="true">·</span>'+t+'</span>'};
- var rep='<span class="rep"><span class="c">'+esc(CATS[cat].label)+'</span>'+(ages?ri(esc(ages)):'')+(sec?ri(esc(sec)):'')+'</span>';
- var actions=x[8]?'<span class="tel">☎ '+esc(x[8])+'</span>':'';
- deviceLinks(x).forEach(function(l){actions+='<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'});
- var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'><div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>'+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
- return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><strong>'+esc(x[0])+'</strong>'+rep+'</span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
+ var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"";
+ var actions="";
+ deviceLinks(x).forEach(function(l){actions+='<a class="lk" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+ICO_OUT+'</a>'});
+ /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
+ if(x[8])actions+='<a class="tel" href="tel:'+esc(x[8].replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(x[8])+'</a>';
+ var adr=x[15]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[15]==="Non renseigné"?' unk':'')+'">'+esc(x[15])+'</span></span></p>':'';
+ var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>'+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
+ return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><span class="nt">'+nameHtml(x[0])+'</span></span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
 }
 
 /* Repères en deux groupes (piste 3 du 25/12/2026) : prévention du suicide, puis outils d’orientation. */
@@ -247,7 +254,7 @@ document.getElementById("fold").onclick=function(){if(!ready()){toResults();docu
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
 document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
-fetch("./dispositifs.json?v=20261225-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261226-5").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */
