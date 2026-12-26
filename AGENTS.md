@@ -16,7 +16,8 @@ Aide à l’orientation en psychiatrie lyonnaise : Vinatier, Saint-Jean-de-Dieu,
 - `mentions-legales.html` : mentions légales et avertissement santé (section 3 : public visé, les professionnels qui orientent un patient, notamment depuis les urgences).
 - `favicon.svg` : favicon « G4 » (choix du 25/12/2026, page « Favicon » du canevas « Alèfia-CLIP — propositions de topbar » ; remplace G2 le même jour) : carré blanc arrondi à fin contour lavande `#E4DCF5`, carte pliée en trois volets pleins aux couleurs Vinatier, Saint-Cyr, Saint-Jean-de-Dieu ; vrai SVG d’environ 1 Ko. Lié en `sizes="any"` dans `index.html`, `mentions-legales.html` et `snake.html`.
 - `.nojekyll`, `README.md` : configuration GitHub Pages et documentation générale.
-- Le flyer MDA est intégré dans `dispositifs.json` (liens de « Maison des Ados du Rhône ») sous forme de PDF en base64 ; il n’y a pas de PDF séparé dans le dépôt.
+- `flyer-mda-rhone.pdf` (26/12/2026) : flyer de la « Maison des Ados du Rhône », généré par IA à partir du site mda69.fr (bouton « Flyer (généré par IA) ») ; auparavant intégré en base64 dans `dispositifs.json`. Titre du PDF : « Flyer Maison des Ados du Rhône (généré par IA) ».
+- `cadeo-numeros.pdf` (26/12/2026) : page 10 seule du livret « Offre de soins » du Vinatier (les 6 sites CAdEO, adresses, téléphones, e-mails), compressée (≈ 200 Ko), à la demande de la page Notion CAdEO (« Tous les numéros : créer un pdf avec seulement cette page ») ; lien « Tous les numéros » et lien principal de CAdEO dans `dispositifs.json` (le livret entier n’est plus proposé sur la carte). À refaire si le livret change.
 
 ## Source Notion et transfert des données
 
@@ -65,8 +66,9 @@ Ouvrir http://localhost:8000/. Il n’y a pas de framework ni de suite de tests 
 ## État actuel, limites et prochaines étapes
 
 - Version des données : 62 dispositifs (25/12/2026). Nouveaux : Mon soutien psy, Annuaire santé, CAPC, Centre PEP Vénissieux – G27, Le refuge, Apsytude, SSE Lyon 1 ; ADDICTO renommé « Consultations d'addictologie (SUAL - HCL) » et complété ; CMP adultes Vinatier ouvert aux personnes âgées. La colonne Notion « Urgence/ Prise en charge rapide » n’existe plus : les nouvelles fiches ont `prise_en_charge_rapide` à faux.
-- Limites connues : absence de synchronisation Notion automatique, recherche qui ignore les filtres, absence de tests automatisés et flyer base64 qui alourdit `dispositifs.json` (≈ 100 Ko). Plusieurs détails d’accès sont vides et des cases `Vérifié` ne sont pas cochées (dont 5 des 7 nouvelles fiches). Le champ ville suit la sectorisation adulte, pas celle de la pédopsychiatrie.
+- Limites connues : absence de synchronisation Notion automatique, recherche qui ignore les filtres et absence de tests automatisés. Plusieurs détails d’accès sont vides et des cases `Vérifié` ne sont pas cochées (dont 5 des 7 nouvelles fiches). Le champ ville suit la sectorisation adulte, pas celle de la pédopsychiatrie.
 - Refonte S4 (maquettes : canevas « Alèfia-CLIP — propositions de refonte UI »), passage des données dans `dispositifs.json` nouvel en-tête « X », DA révisée puis en-tête « A3 » avec barre de contexte (canevas « Alèfia-CLIP — propositions de topbar ») commités le 24/12/2026 ; pas encore envoyés sur GitHub au moment du commit.
+- Colonne Notion `Phone` remplie le 26/12/2026 pour 41 dispositifs (recherches sur les sites officiels) et numéros secondaires ajoutés dans « Détails » de 11 fiches ; pas encore repris dans `dispositifs.json` (sauf CAdEO, mis à jour depuis Notion le même jour : détails sans la liste des sites, liens « Tous les numéros » et « Flyer Lyon 3-6-8 »).
 - Écart à signaler dans Notion : LIVE est « tout âge, tout le Rhône » selon la personne responsable, mais Notion ne lui donne que Jeune adulte, Adulte, Personne âgée.
 - Prochaines étapes : faire vérifier les 7 nouvelles fiches dans Notion, faire confirmer le secteur de Brignais et de Vindry-sur-Turdine, vérifier les détails/vérifications manquants ; faire valider les trois groupes de situations.
 
