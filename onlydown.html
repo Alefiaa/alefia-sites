@@ -28,28 +28,27 @@ button:focus-visible{outline:3px solid #321b5c;outline-offset:3px}
 .legend svg{flex:none}
 .hint{font-size:11px!important;color:#9383ad!important;margin:14px 0 0!important;line-height:1.5!important}.hidden{display:none}
 .best{font-size:12px;font-weight:800;color:#8b6cc0;margin-top:12px;letter-spacing:.04em}
-.controls{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none}
-.pad{display:flex;gap:10px}.pad button,.pause{pointer-events:auto;width:58px;height:58px;padding:0;border-radius:18px;background:#fbf8ffdd;color:#4f2c8c;border:1px solid #d5c6ee;box-shadow:0 4px 0 #c3afe4;font-size:22px;backdrop-filter:blur(4px)}
-.pause{font-size:13px;width:58px;font-weight:900}
+.controls{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:flex-end;padding:0 16px;pointer-events:none}
+.pause{pointer-events:auto;width:48px;height:48px;padding:0;border-radius:18px;background:#fbf8ffdd;color:#4f2c8c;border:1px solid #d5c6ee;box-shadow:0 4px 0 #c3afe4;font-size:22px;backdrop-filter:blur(4px)}
+.pause{font-size:13px;font-weight:900}
 @media(min-width:600px){.shell{height:min(100dvh,900px);border-radius:26px}}
-@media(hover:hover) and (pointer:fine){.pad{display:none}}
 </style></head>
 <body><main class="shell"><canvas id="game"></canvas>
 <div class="hud"><div class="brand chip">ALÈFIA<b>ONLY DOWN ↓</b></div><div class="score chip">PROFONDEUR<strong id="score">0 m</strong><div class="tension" id="tension" role="img" aria-label="Tension 0 sur 3"><span>TENSION</span><i></i><i></i><i></i></div></div></div>
 <div class="overlay" id="start"><div class="panel"><h1>ONLY<br><em>DOWN</em></h1><p>Le <strong>Pr Alèfia</strong> prend en soin un patient très décompensé. Aide-le à pratiquer l’art de la <strong>désescalade</strong> pour éviter la contention&nbsp;!</p><button id="play">COMMENCER LA DESCENTE</button>
 <div class="legend"><span><svg width="22" height="18" viewBox="-14 -11 28 22"><path d="M-5 8l-4 7 9-7" fill="#fff" stroke="#6d3fc0" stroke-width="2" stroke-linejoin="round"/><rect x="-13" y="-10" width="26" height="18" rx="8" fill="#fff" stroke="#6d3fc0" stroke-width="2"/><circle cx="-6" cy="-1" r="2" fill="#6d3fc0"/><circle cy="-1" r="2" fill="#6d3fc0"/><circle cx="6" cy="-1" r="2" fill="#6d3fc0"/></svg>Bulle d’écoute : tension −1</span><span><svg width="34" height="10" viewBox="0 0 34 10"><rect x=".5" y=".5" width="9" height="8" rx="3" fill="#f59e0b" stroke="#b45309"/><rect x="12.5" y=".5" width="9" height="8" rx="3" fill="#f97316" stroke="#c2410c"/><rect x="24.5" y=".5" width="9" height="8" rx="3" fill="#dc2626" stroke="#991b1b"/></svg>3 heurts = contention</span></div>
-<p class="hint">← → ou Q / D pour bouger · Espace pour la pause<br>Sur mobile : utilise les flèches en bas de l’écran.</p><div class="best" id="bestStart"></div></div></div>
+<p class="hint">← → ou Q / D pour bouger · Espace pour la pause<br>Sur téléphone : garde le doigt à gauche ou à droite de l’écran.</p><div class="best" id="bestStart"></div></div></div>
 <div class="overlay hidden" id="end"><div class="panel"><div class="eyebrow">FIN DE LA DESCENTE</div><h1 style="font-size:34px;letter-spacing:-.04em;line-height:1.05;margin-top:8px">Échec de la désescalade</h1><p id="result"></p><button id="again">RECOMMENCER</button></div></div>
 <div class="overlay hidden" id="paused"><div class="panel"><div class="eyebrow">PAUSE</div><h1 style="font-size:40px">On souffle.</h1><p>Le patient attend le Pr Alèfia.</p><button id="resume">REPRENDRE</button></div></div>
-<div class="controls"><div class="pad"><button id="left" aria-label="Aller à gauche">←</button><button id="right" aria-label="Aller à droite">→</button></div><button class="pause" id="pause" aria-label="Pause">Ⅱ</button></div>
+<div class="controls"><button class="pause" id="pause" aria-label="Pause">Ⅱ</button></div>
 </main>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),shell=document.querySelector('.shell');
 const scoreEl=document.getElementById('score'),tensionEl=document.getElementById('tension'),startEl=document.getElementById('start'),endEl=document.getElementById('end'),pausedEl=document.getElementById('paused');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TOUCH=matchMedia('(pointer: coarse)').matches;
 let W=0,H=0,dpr=1,state='start',camera=0,depth=0,last=0,keys={left:false,right:false},player,platforms,hazards=[],particles=[],calms=[],floaters=[];
-let tension=0,inv=0,shake=0,flash=0,calmFlash=0,frame=0;
+let touchDir=0,tension=0,inv=0,shake=0,flash=0,calmFlash=0,frame=0;
 const MAXT=3;
 const rand=(a,b)=>a+Math.random()*(b-a);
 // interpolation linéaire dans une table [[profondeur en m, valeur], …]
@@ -113,11 +112,11 @@ function addPlatforms(){while(path[path.length-1].y<camera+H+600)addRow();
  while(filled>6&&path[0].y<camera-500){path.shift();filled--}}
 function setTension(v){tension=v;tensionEl.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<v));tensionEl.className='tension t'+v;void tensionEl.offsetWidth;tensionEl.classList.add('bump');tensionEl.setAttribute('aria-label',`Tension ${v} sur ${MAXT}`)}
 function showToast(title,sub,color){toasts.push({title,sub,color,t:120})}
-function reset(){camera=0;depth=0;acc=0;particles=[];hazards=[];calms=[];floaters=[];bag=[];cols=[];filled=0;seen=new Set();toasts=[];toast=null;palier=0;inv=0;shake=0;flash=0;calmFlash=0;frame=0;
+function reset(){touchDir=0;camera=0;depth=0;acc=0;particles=[];hazards=[];calms=[];floaters=[];bag=[];cols=[];filled=0;seen=new Set();toasts=[];toast=null;palier=0;inv=0;shake=0;flash=0;calmFlash=0;frame=0;
  const first=makePlatform(W/2-65,190,130,'safe');platforms=[first];path=[{y:190,tx:W/2,pl:first}];
  player={x:W/2-14,y:110,vx:0,vy:1,w:PW,h:PH};addPlatforms();scoreEl.textContent='0 m';setTension(0);tensionEl.classList.remove('bump')}
 function start(){reset();resize();state='playing';startEl.classList.add('hidden');endEl.classList.add('hidden');pausedEl.classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}
-function pause(){if(state==='playing'){state='paused';pausedEl.classList.remove('hidden');document.getElementById('resume').focus()}else if(state==='paused'){state='playing';pausedEl.classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}}
+function pause(){if(state==='playing'){state='paused';touches.clear();touchDir=0;pausedEl.classList.remove('hidden');document.getElementById('resume').focus()}else if(state==='paused'){state='playing';pausedEl.classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}}
 function gameOver(){state='over';const m=Math.floor(depth/10),record=m>best;if(record){best=m;try{localStorage.setItem('onlydown-best',m)}catch(e){}}
  draw();document.getElementById('result').innerHTML=`La tension est montée trop haut : contention à <strong>${m} m</strong> de profondeur.<br>`+(record?'<strong>Nouveau record !</strong>':`Record : ${best} m.`);
  endEl.classList.remove('hidden');document.getElementById('again').focus()}
@@ -226,15 +225,18 @@ function draw(){ctx.save();if(shake&&!RM)ctx.translate(rand(-shake,shake)*.6,ran
  if(flash>0){const g=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);g.addColorStop(0,'rgba(220,38,38,0)');g.addColorStop(1,`rgba(220,38,38,${flash*.35})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  if(calmFlash>0){const g=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);g.addColorStop(0,'rgba(167,139,250,0)');g.addColorStop(1,`rgba(167,139,250,${calmFlash*.3})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  if(tension===MAXT-1&&state==='playing'){const p=.12+.08*Math.sin(frame/8);ctx.strokeStyle=`rgba(220,38,38,${p})`;ctx.lineWidth=10;ctx.strokeRect(0,0,W,H)}
+ if(touchDir){const x0=touchDir<0?0:W/2,g=ctx.createLinearGradient(touchDir<0?0:W,0,W/2,0);g.addColorStop(0,'rgba(109,63,192,.18)');g.addColorStop(1,'rgba(109,63,192,0)');ctx.fillStyle=g;ctx.fillRect(x0,0,W/2,H)}
  drawToast();
- if(depth<300){ctx.globalAlpha=1-depth/300;ctx.fillStyle='#7d66a8';ctx.font='800 11px system-ui';ctx.textAlign='center';ctx.fillText('VERS LE BAS ↓',W/2,H-96);ctx.textAlign='start';ctx.globalAlpha=1}}
+ if(depth<300){ctx.globalAlpha=1-depth/300;ctx.fillStyle='#7d66a8';ctx.font='800 11px system-ui';ctx.textAlign='center';
+  if(TOUCH){ctx.font='800 13px system-ui';ctx.fillText('‹ GAUCHE',W*.25,H-86);ctx.fillText('DROITE ›',W*.75,H-86);ctx.strokeStyle='rgba(125,102,168,.35)';ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(W/2,H*.55);ctx.lineTo(W/2,H-20);ctx.stroke();ctx.setLineDash([])}
+  else ctx.fillText('VERS LE BAS ↓',W/2,H-96);ctx.textAlign='start';ctx.globalAlpha=1}}
 let best=0;try{best=+localStorage.getItem('onlydown-best')||0}catch(e){}
 function burst(x,y,n,c,sp=2.5,life=22,s=3){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-sp,sp),vy:rand(-sp,sp*.4),life,max:life,c,s})}
 function hit(h){setTension(tension+1);inv=100;shake=10;flash=1;h.dead=true;burst(h.x+h.w/2,h.y+h.h/2,16,'#dc2626',3.5,28,3);
  floaters.push({x:h.x+h.w/2,y:h.y,text:'Tension +1',c:'#b91c1c',life:50});
  if(tension>=MAXT){gameOver();return true}
  if(tension===MAXT-1)showToast('Attention','Encore un heurt et c’est la contention','#b91c1c');return false}
-function step(){frame++;const p=player,old=p.y+p.h;move(p,(keys.right?1:0)-(keys.left?1:0));
+function step(){frame++;const p=player,old=p.y+p.h;move(p,((keys.right?1:0)-(keys.left?1:0))||touchDir);
  if(p.vy>0)for(const q of platforms){if(!q.broken&&old<=q.y&&p.y+p.h>=q.y&&[-W,0,W].some(o=>p.x+o+p.w>q.x+5&&p.x+o<q.x+q.w-5)){p.y=q.y-p.h;p.vy=JUMP;p.land=10;
   burst(p.x+PW/2,q.y,6,q.type==='fragile'?'#c99a4e':'#8657cc');
   if(q.type==='fragile'){q.broken=true;for(let i=0;i<6;i++)particles.push({x:q.x+rand(0,q.w),y:q.y+4,vx:rand(-1.5,1.5),vy:rand(0,2),life:40,max:40,c:'#c99a4e',s:rand(5,10),sq:true})}break}}
@@ -257,8 +259,13 @@ function setKey(k,v){if(k==='ArrowLeft'||k==='q'||k==='Q'||k==='a'||k==='A')keys
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowDown'].includes(e.key)&&state==='playing')e.preventDefault();setKey(e.key,true);if(e.code==='Space'&&(state==='playing'||state==='paused')){e.preventDefault();pause()}});
 window.addEventListener('keyup',e=>setKey(e.key,false));
 window.addEventListener('blur',()=>{keys.left=keys.right=false;if(state==='playing')pause()});
-function bindHold(id,key){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false))}
-bindHold('left','left');bindHold('right','right');
+// Commande tactile : doigt posé sur la moitié gauche ou droite de l'écran ; on peut glisser d'un côté à l'autre. Le dernier doigt posé l'emporte.
+const touches=new Map();
+const side=e=>{const r=canvas.getBoundingClientRect();return e.clientX<r.left+r.width/2?-1:1};
+const syncTouch=()=>{touchDir=touches.size?[...touches.values()].pop():0};
+canvas.addEventListener('pointerdown',e=>{if(state!=='playing')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);touches.delete(e.pointerId);touches.set(e.pointerId,side(e));syncTouch()});
+canvas.addEventListener('pointermove',e=>{if(touches.has(e.pointerId)){touches.set(e.pointerId,side(e));syncTouch()}});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,e=>{touches.delete(e.pointerId);syncTouch()}));
 document.getElementById('play').onclick=start;document.getElementById('again').onclick=start;document.getElementById('pause').onclick=pause;document.getElementById('resume').onclick=pause;
 if(best)document.getElementById('bestStart').textContent=`Record : ${best} m`;
 reset();draw();
