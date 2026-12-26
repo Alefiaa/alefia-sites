@@ -225,7 +225,9 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .seg{display:flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--soft);border-radius:999px}
 .seg{position:relative;isolation:isolate}
 /* Infobulles des âges (0-11 ans…) : la ligne survolée passe devant la ligne Soins, qui la cachait */
-.seg:hover,.seg:focus-within{z-index:20}
+.seg:focus-within{z-index:20}
+/* Le survol passe devant la ligne qui a le focus (ex. Soins cliqué, puis survol d’un âge) */
+.seg:hover{z-index:21}
 .seg .ch{z-index:1;border:0;background:transparent;color:var(--tx);transition:color .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
 .seg .ch:hover{background:rgba(109,40,217,.08)}
 .seg .ch[aria-pressed="true"]{background:var(--ac);color:#fff}
@@ -435,7 +437,7 @@ body.compact header{padding-top:80px}
 <nav aria-label="Liens utiles">
 <a class="map" href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener"><svg class="secmap" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="secmap-a"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></clipPath></defs><g clip-path="url(#secmap-a)" stroke="none"><path fill="#6d3bbd" d="M2 2h7v20H2z"/><path fill="#58b1be" d="M9 2h6v20H9z"/><path fill="#f39000" d="M15 2h7v20h-7z"/></g><g class="kl" stroke-width="3"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></g><g stroke="currentColor" stroke-width="2"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></g></svg>Carte des secteurs</a>
 </nav>
-<div class="last-update">Dernière mise à jour : <time datetime="2026-12-25">25/12/2026</time></div>
+<div class="last-update">Dernière mise à jour : <time datetime="2026-12-26">26/12/2026</time></div>
 </div>
 <a class="snake" href="./snake.html" aria-label="Snake (jeu)" title="Snake"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c2.5 0 3.5-2 6-2s3.5 2 6 2 4-1.5 4-4-2-3.5-5-3.5-5-1-5-3.5S11 5 14 5"/><ellipse cx="17" cy="5" rx="3" ry="2.3"/><path d="M20 5h2.2M22.2 5l.8-.9M22.2 5l.8.9" stroke-width="1.5"/><circle cx="17.6" cy="4.4" r=".4" fill="currentColor" stroke="none"/></svg></span></a>
 </div>
