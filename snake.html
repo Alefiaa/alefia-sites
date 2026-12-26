@@ -5,93 +5,119 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snake · Alèfia</title>
+<link rel="stylesheet" href="./fonts/public-sans.css">
 <style>
-:root{--purple:#6d3bbd;--purple-dark:#4c1d95;--purple-light:#f0e8fb;--ink:#2d2340;--muted:#746580;--line:#e4d9ef;--green:#16a34a}
+/* Design « S3 » (26/12/2026) : plateau + carnet de visite ; plateau vertical sur téléphone. */
+:root{--v:#6D28D9;--vd:#4C1D95;--ink:#2D2340;--mut:#5B4B75;--line:#E4DCF5;--lav:#F3EEFD;--bg:#FAF8FE}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(circle at 15% 0%,#ede4f8 0,transparent 32rem),radial-gradient(circle at 100% 20%,#e9def7 0,transparent 28rem),#f7f4fb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:680px;margin:auto}
-footer{max-width:680px;margin:18px auto 0;text-align:center;font-size:12px}
-footer a{color:var(--purple)}
-header{position:relative;text-align:center;margin:0 0 18px;padding:8px 0}
-.back-link{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--purple);text-decoration:none;font-size:.8rem;font-weight:750;box-shadow:0 3px 12px #4c1d950c}
-.back-link:hover{background:var(--purple-light)}
-.back-link:focus-visible{outline:3px solid #8b5cf66b;outline-offset:3px}
-.eyebrow{font-size:11px;font-weight:850;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-h1{margin:5px 0;color:var(--purple-dark);font-size:clamp(30px,7vw,42px);letter-spacing:-1.5px}
-.intro{max-width:480px;margin:10px auto 0;font-weight:650;line-height:1.45}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 4px;text-align:center;box-shadow:0 4px 14px #4c1d950a}
-.stat small{display:block;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.8px}
-.stat strong{display:block;margin-top:2px;color:var(--purple-dark);font-size:26px}
-.board-wrap{position:relative}
-canvas{display:block;width:100%;height:auto;background:#f3eef9;border:2px solid #d8c7eb;border-radius:18px;box-shadow:0 8px 24px #4c1d9520;touch-action:none}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#2e1065a6;border-radius:17px;padding:16px}
-.dialog{background:#fffdfE;color:var(--ink);border:1px solid #eadcf7;border-radius:19px;padding:23px;max-width:370px;width:100%;text-align:center;box-shadow:0 14px 38px #1e0b3b55}
-.dialog .emoji{font-size:50px;line-height:1.1}
-.dialog h2{margin:8px 0;color:var(--purple-dark);font-size:23px}
-.dialog p{font-size:14px;color:var(--muted);line-height:1.5}
-button{border:1px solid var(--line);border-radius:11px;padding:11px 16px;font-weight:750;font-size:14px;background:#fff;color:var(--purple-dark);cursor:pointer;transition:transform .15s ease,background .15s ease}
-button:hover{background:var(--purple-light)}
-button:active{transform:scale(.97)}
-button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
-.primary{background:linear-gradient(135deg,var(--purple-dark),var(--purple));color:#fff;border-color:var(--purple);width:100%;box-shadow:0 5px 14px #6d3bbd35}
-.primary:hover{background:linear-gradient(135deg,#3b0764,#7c3aed)}
-.actions{display:flex;justify-content:center;gap:9px;margin:12px 0}
-.status{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:10px 2px;color:var(--muted)}
-.status strong{color:var(--purple-dark)}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12px;box-shadow:0 3px 12px #4c1d9508}
-.legend span{white-space:nowrap}
-.plant-note{text-align:center;color:#15803d;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:11px;font-size:13px;font-weight:800;margin:12px 0;padding:9px}
-.controls{display:grid;grid-template-columns:repeat(3,49px);gap:5px;justify-content:center;margin:8px auto}
-.controls button{height:44px;padding:2px;font-size:20px}
-.hint{text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
-@media(min-width:650px){body{padding-top:32px}}
-@media(max-width:520px){.back-link{width:38px;height:38px;padding:0;justify-content:center;font-size:0}.back-link::before{content:"←";font-size:18px}.stats{gap:6px}.stat strong{font-size:23px}.legend{gap:8px 10px}}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 8px}
+header{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+h1{margin:0;font-size:36px;font-weight:800;color:var(--vd);letter-spacing:-.02em;line-height:1.1}
+h1 span{font-size:22px;font-weight:600;color:var(--mut);letter-spacing:0}
+.back{order:2;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--v);font-weight:700;font-size:14px;text-decoration:none;border-radius:10px}
+.back:hover{color:var(--vd);text-decoration:underline}
+.game{display:flex;gap:28px;align-items:flex-start;justify-content:center}
+.board-wrap{position:relative;flex:1 1 600px;max-width:600px;min-width:0}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.overlay{position:absolute;inset:var(--m,0) 0 0 0;display:flex;align-items:center;justify-content:center;padding:16px;background:#FAF8FED9;border-radius:16px}
+.dialog{width:100%;max-width:360px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:center;box-shadow:0 12px 32px #2E106520}
+.dialog h2{margin:0 0 8px;font-size:22px;font-weight:800;color:var(--vd);text-wrap:balance}
+.dialog p{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--v);border-radius:12px;background:#fff;color:var(--vd);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--lav)}
+.btn:active{transform:scale(.97)}
+.btn.primary{width:100%;background:var(--v);color:#fff}
+.btn.primary:hover{background:var(--vd)}
+.btn:focus-visible,.back:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.carnet{flex:0 1 312px;min-width:270px;display:flex;flex-direction:column;gap:14px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.carnet h2{margin:0;font-size:20px;font-weight:800;color:var(--vd)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row span{flex:1;font-size:15px;font-weight:600}
+.row strong{font-size:22px;font-weight:800;color:var(--vd);font-variant-numeric:tabular-nums}
+.rec{display:flex;justify-content:space-between;padding-top:10px;font-size:14px;color:var(--mut)}
+.rec strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.prog{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}
+.segs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.segs i{height:8px;border-radius:4px;background:var(--line);transition:background .2s}
+.segs i.on{background:#16A34A}
+.keys{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.keys div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;background:#fff;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;color:var(--vd);font:700 12px/1 "Public Sans",system-ui,sans-serif}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.btn svg{flex:none}
+.bar,.m-only{display:none}
+.bar{flex-direction:column;gap:10px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.bar .tot{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.bar .tot strong{color:var(--vd);font-size:18px;font-variant-numeric:tabular-nums}
+.bar small{font-size:12px;color:var(--mut)}
+.bar .segs i{height:6px}
+.swipe{margin:0;text-align:center;font-size:13px;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{margin:24px 0;text-align:center;font-size:12px}
+footer a{color:var(--v)}
+@media(max-width:760px){
+ main{padding:12px 16px 4px}
+ header{gap:8px;margin-bottom:12px}
+ .back{order:0;margin:0;width:44px;justify-content:center}
+ .back .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ h1{font-size:26px}
+ h1 span{display:none}
+ .pause-m{margin-left:auto;width:44px;padding:0}
+ .game{flex-direction:column;gap:12px}
+ .carnet{display:none}
+ .bar,.m-only{display:flex}
+ .board-wrap{flex:none;width:100%;max-width:440px;margin:0 auto}
+ .restart-m{width:100%}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-<a class="back-link" href="./index.html" aria-label="Retour au site principal">← Site principal</a>
-<div class="eyebrow">Alèfia · visite professorale</div>
-<h1>🐍 Snake</h1>
-<div class="intro">Récupérez les externes pour la visite professorale et ne manquez pas les plantes vertes !</div>
+<a class="back" href="./index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Retour au site</span></a>
+<h1>Snake <span>· la visite professorale</span></h1>
+<button type="button" class="btn pause-m m-only js-pause" aria-label="Pause"></button>
 </header>
-<section class="stats" aria-label="Score du jeu">
-<div class="stat"><small>EXTERNES</small><strong id="students">0</strong></div>
-<div class="stat"><small>PLANTES VERTES</small><strong id="plants">0</strong></div>
-<div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+
+<section class="bar" aria-label="Carnet de visite">
+<div class="tot"><span><strong data-v="students">0</strong> externes · <strong data-v="plants">0</strong> plante</span><span><strong data-v="score">0</strong> pts</span></div>
+<div class="segs" aria-hidden="true"></div>
+<small id="barText">Plante verte dans 10 externes · record 0</small>
 </section>
-<div class="board-wrap">
-<canvas id="game" width="640" height="480" aria-label="Plateau de jeu Snake"></canvas>
+
+<div class="game">
+<div class="board-wrap" id="wrap">
+<canvas id="game" width="480" height="416" aria-label="Plateau de jeu Snake : le cortège du Pr Alèfia"></canvas>
 <div class="overlay" id="overlay">
 <div class="dialog">
-<div class="emoji">🩺</div>
-<h2 id="overlayTitle">La visite commence bientôt !</h2>
-<p id="overlayText">Le Pr Alèfia vous attend. Récupérez les externes et les plantes vertes pour remplir le carnet de visite.</p>
-<button class="primary" id="start">▶ Commencer la visite</button>
+<h2 id="overlayTitle">La visite commence bientôt</h2>
+<p id="overlayText"></p>
+<button class="btn primary" id="start" type="button">Commencer la visite</button>
 </div>
 </div>
 </div>
-<div class="actions">
-<button id="pause" type="button">Ⅱ Pause</button>
-<button id="restart" type="button">↻ Recommencer</button>
+
+<section class="carnet" aria-label="Carnet de visite">
+<h2>Carnet de visite</h2>
+<div>
+<div class="row"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -18 32 32"><rect x="-9" y="-1" width="18" height="14" rx="5" fill="#fff" stroke="#C9B6EE" stroke-width="1.4"/><path d="M-3 0l3 5 3-5z" fill="#6D28D9"/><circle cy="-8" r="7.5" fill="#d99a6c"/><path d="M-8-8a8 8 0 0 1 16 0q-4-4-8-2.5q-4-1.5-8 2.5z" fill="#4a342a"/><circle cx="-2.8" cy="-7" r="1.1" fill="#3b302b"/><circle cx="2.8" cy="-7" r="1.1" fill="#3b302b"/></svg><span>Externes</span><strong data-v="students">0</strong></div>
+<div class="row"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -17 32 32"><path d="M-7 2h14l-2 10q-5 3-10 0z" fill="#C2410C"/><rect x="-8" y="0" width="16" height="3.5" rx="1" fill="#EA8A5B"/><path d="M0 1v-13M0-3l-7-7M0-6l7-7" stroke="#15803D" stroke-width="2" fill="none"/><g fill="#22C55E" stroke="#15803D" stroke-width=".8"><ellipse cx="-7" cy="-10" rx="5.5" ry="3.2" transform="rotate(-28 -7 -10)"/><ellipse cx="7" cy="-13" rx="5.5" ry="3.2" transform="rotate(28 7 -13)"/><ellipse cx="0" cy="-14" rx="3.6" ry="5.2"/></g></svg><span>Plantes vertes</span><strong data-v="plants">0</strong></div>
+<div class="row"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -17 32 32"><path d="M-12 15q0-12 12-12t12 12z" fill="#fff" stroke="#C9B6EE" stroke-width="1.4"/><path d="M-4 3h8L0 13z" fill="#EDE4FB"/><path d="M-1.4 3.5h2.8l.7 6L0 12l-2.1-2.5z" fill="#6D28D9"/><circle cy="-5" r="8" fill="#F0BD92"/><g fill="#D6D3DE"><circle cx="-7.4" cy="-8" r="3.1"/><circle cx="7.4" cy="-8" r="3.1"/><circle cx="-7" cy="-4.6" r="2.3"/><circle cx="7" cy="-4.6" r="2.3"/></g><path d="M-6.2-8.4l4.8.8M1.4-7.6l4.8-.8" stroke="#8E8A9C" stroke-width="1.8"/><g fill="none" stroke="#4C1D95" stroke-width="1.3"><circle cx="-3.4" cy="-4.6" r="2.7"/><circle cx="3.4" cy="-4.6" r="2.7"/></g><circle cx="-3.4" cy="-4.6" r=".95" fill="#3b302b"/><circle cx="3.4" cy="-4.6" r=".95" fill="#3b302b"/><g fill="#A8A3B5"><ellipse cx="-2.1" cy="-.9" rx="2.7" ry="1.3" transform="rotate(14 -2.1 -.9)"/><ellipse cx="2.1" cy="-.9" rx="2.7" ry="1.3" transform="rotate(-14 2.1 -.9)"/></g></svg><span>Score</span><strong data-v="score">0</strong></div>
+<div class="rec"><span>Record</span><strong data-v="best">0</strong></div>
 </div>
-<div class="status"><span id="status" aria-live="polite">En attente de la visite</span><strong>Record : <span id="best">0</span></strong></div>
-<div class="legend">
-<span>🩺 <b>Pr Alèfia</b></span>
-<span>🧑🏻‍🎓 <b>Externes variés</b></span>
-<span>🪴 <b>Plante verte</b></span>
+<div class="prog"><span id="progText">Prochaine plante verte : 0 / 10</span><div class="segs" aria-hidden="true"></div></div>
+<div class="keys">
+<div><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>ou Z Q S D pour tourner</span></div>
+<div><kbd>Espace</kbd><span>pause</span></div>
 </div>
-<div class="plant-note" id="plantNote">🌿 Tous les 10 externes, une plante verte apparaît sur le plateau !</div>
-<div class="hint">COMMANDES</div>
-<div class="controls">
-<span></span><button type="button" data-dir="up" aria-label="Haut">⬆️</button><span></span>
-<button type="button" data-dir="left" aria-label="Gauche">⬅️</button>
-<button type="button" data-dir="down" aria-label="Bas">⬇️</button>
-<button type="button" data-dir="right" aria-label="Droite">➡️</button>
+<div class="duo"><button type="button" class="btn js-pause"></button><button type="button" class="btn js-restart"></button></div>
+</section>
+
+<p class="swipe m-only">Balayez le plateau pour tourner</p>
+<button type="button" class="btn restart-m m-only js-restart"></button>
 </div>
-<div class="hint">Flèches directionnelles ou ZQSD · Espace pour mettre en pause<br>Sur mobile : utilisez les flèches ou balayez le plateau.</div>
+<p class="sr" id="status" aria-live="polite">En attente de la visite</p>
 </main>
 <footer><a href="./mentions-legales.html">Mentions légales</a></footer>
 <script>
@@ -99,15 +125,58 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
  'use strict';
  const canvas=document.getElementById('game');
  const ctx=canvas.getContext('2d');
- const W=20,H=15,S=32;
+ const S=32,M=36,CRASH=1100;
+ const wrap=document.getElementById('wrap');
+ let W=15,H=13,scale=1,floor=null;
+ const NARROW=matchMedia('(max-width:760px)');
+ const RM=matchMedia('(prefers-reduced-motion: reduce)');
  const el=id=>document.getElementById(id);
  const TAU=Math.PI*2;
  const SKINS=['#f2c29b','#d99a6c','#b97850','#8d5524','#f5d0aa','#c68642'];
  const HAIRS=['#2f2530','#4a342a','#6b4226','#1f2937','#7c4a03','#3b2d4d'];
  const STYLES=['long','short','calot','curly','glasses','calotBeard'];
- let snake=[],bodyItems=[],dir,nextDir,food=null,foodType='student',foodPerson=null;
- let students=0,plants=0,score=0,best=0,running=false,over=false,timer=null,externalIndex=0;
+ const I_PAUSE='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+ const I_PLAY='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>';
+ const I_AGAIN='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+ let snake=[],prev=[],queue=[],bodyItems=[],dir,food=null,foodType='student',foodPerson=null;
+ let students=0,plants=0,score=0,best=0,running=false,over=false,externalIndex=0;
+ let crashing=false,crash=null,effects=[],raf=0,lastTick=0,alpha=1,facing=1,steps=0;
  try{best=Number(localStorage.getItem('alefia-snake-best'))||0}catch(e){}
+
+ /* Barres de progression (10 cases) et libellés des boutons. */
+ document.querySelectorAll('.segs').forEach(s=>{s.innerHTML='<i></i>'.repeat(10)});
+ document.querySelectorAll('.js-restart').forEach(b=>{b.innerHTML=I_AGAIN+'<span>Recommencer</span>'});
+ function pauseLabel(paused){
+  document.querySelectorAll('.js-pause').forEach(b=>{
+   const mobile=b.classList.contains('pause-m');
+   b.innerHTML=(paused?I_PLAY:I_PAUSE)+(mobile?'':'<span>'+(paused?'Reprendre':'Pause')+'</span>');
+   b.setAttribute('aria-label',paused?'Reprendre':'Pause');
+  });
+ }
+
+ /* Plateau 15×13 sur ordinateur, 13×15 (vertical) sur téléphone : un peu moins de cases que Google Snake (17×15), personnages plus grands ;
+    choisi à chaque nouvelle partie. */
+ function setGrid(){
+  const portrait=NARROW.matches;W=portrait?13:15;H=portrait?15:13;
+  fit();
+ }
+ /* Définition du canevas calée sur sa taille affichée (net, sans pixels inutiles) ; sol dessiné une fois. */
+ /* Le canevas garde une marge M au-dessus du plateau : la tête du professeur peut y dépasser
+    quand il longe le bord du haut. La marge remonte sous l'en-tête (marge négative). */
+ function fit(){
+  const shown=canvas.clientWidth||W*S;
+  scale=Math.min(Math.max(shown*(window.devicePixelRatio||1)/(W*S),.5),3);
+  canvas.style.aspectRatio=W*S+' / '+(H*S+M);
+  canvas.width=Math.round(W*S*scale);canvas.height=Math.round((H*S+M)*scale);
+  const m=shown*M/(W*S);wrap.style.marginTop=-m+'px';wrap.style.setProperty('--m',m+'px');
+  floor=document.createElement('canvas');floor.width=Math.round(W*S*scale);floor.height=Math.round(H*S*scale);
+  const f=floor.getContext('2d');f.setTransform(scale,0,0,scale,0,0);
+  f.fillStyle='#F8F5FE';f.fillRect(0,0,W*S,H*S);f.fillStyle='#EEE7FA';
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if((x+y)%2===0)f.fillRect(x*S,y*S,S,S);
+ }
+ /* Position affichée du maillon i, entre la case précédente et la case actuelle. */
+ function at(i){const c=snake[i],p=prev[i]||c;return{x:p.x+(c.x-p.x)*alpha,y:p.y+(c.y-p.y)*alpha}}
+
  function rounded(x,y,w,h,r,color){
   ctx.fillStyle=color;ctx.beginPath();
   if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);
@@ -129,23 +198,59 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
    hair:HAIRS[Math.floor(index/(cycle*SKINS.length))%HAIRS.length]
   };
  }
- function drawProfessor(x,y){
-  ctx.save();ctx.translate(x*S+16,y*S+16);
-  ctx.fillStyle='#2e106520';ctx.beginPath();ctx.ellipse(0,13,13,4,0,0,TAU);ctx.fill();
-  rounded(-12,-1,24,17,7,'#fff');
-  ctx.fillStyle='#8b5cf6';ctx.fillRect(-2,0,4,14);
-  ctx.strokeStyle='#6d3bbd';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-6,2);ctx.lineTo(-6,10);ctx.quadraticCurveTo(0,16,6,10);ctx.stroke();
-  circle(0,-11,10,'#f0bd92');
-  ctx.fillStyle='#4b342a';ctx.beginPath();ctx.arc(0,-15,9,Math.PI,TAU);ctx.lineTo(9,-9);ctx.quadraticCurveTo(3,-13,0,-11);ctx.lineTo(-9,-9);ctx.fill();
-  ctx.strokeStyle='#4c1d95';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(-4,-11,3.2,0,TAU);ctx.arc(4,-11,3.2,0,TAU);ctx.moveTo(-1,-11);ctx.lineTo(1,-11);ctx.stroke();
-  circle(-4,-11,1,'#3b302b');circle(4,-11,1,'#3b302b');
-  ctx.strokeStyle='#9a5147';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,-7,2,.2,2.9);ctx.stroke();
-  rounded(5,3,5,5,1,'#ede9fe');
+ /* Le Pr Alèfia, chef de la visite : debout, une case et demie de haut, il dépasse ses externes,
+    les bras croisés dans le dos, tourné du côté où il marche. */
+ function drawProfessor(x,y,ox=0,oy=0,rot=0){
+  const SK='#F0BD92',LN='#C9B6EE',HAIR='#D6D3DE';
+  ctx.save();ctx.translate(x*S+16+ox,y*S+16+oy);
+  /* Socle violet : il reste ancré dans sa case. */
+  ctx.fillStyle='#6D28D93D';ctx.beginPath();ctx.ellipse(0,12,15,5,0,0,TAU);ctx.fill();
+  ctx.translate(0,13);ctx.rotate(rot);ctx.scale(1.3,1.3);ctx.translate(0,-13);
+  ctx.scale(facing,1);
+  /* Pas de marche : les jambes alternent à chaque case. */
+  const st=running?(steps%2?1:-1)*Math.sin(alpha*Math.PI)*1.8:0;
+  rounded(-6+st,2,4.6,11,2,'#3B3355');rounded(1.4-st,2,4.6,11,2,'#3B3355');
+  ctx.fillStyle='#1F1A2E';ctx.beginPath();ctx.ellipse(-3.5+st,13.6,4,2,0,0,TAU);ctx.ellipse(4-st,13.6,4,2,0,0,TAU);ctx.fill();
+  /* Bras croisés dans le dos : les manches longent les flancs puis passent derrière la blouse. */
+  ctx.lineCap='round';
+  [[-1,-8.6],[1,8.6]].forEach(([k,sx])=>{
+   ctx.strokeStyle=LN;ctx.lineWidth=6.4;ctx.beginPath();ctx.moveTo(sx,-14.5);ctx.quadraticCurveTo(sx+k*8,-8.5,sx+k*1.2,-2.5);ctx.stroke();
+   ctx.strokeStyle='#fff';ctx.lineWidth=4.6;ctx.stroke();
+  });
+  /* Longue blouse ouverte. */
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-8.5,-16);ctx.lineTo(8.5,-16);ctx.lineTo(12,9);ctx.quadraticCurveTo(0,12.5,-12,9);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=LN;ctx.lineWidth=1.4;ctx.stroke();
+  ctx.fillStyle='#EDE4FB';ctx.beginPath();ctx.moveTo(-4,-16);ctx.lineTo(4,-16);ctx.lineTo(0,-5);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#6D28D9';ctx.beginPath();ctx.moveTo(-1.4,-15.5);ctx.lineTo(1.4,-15.5);ctx.lineTo(2.1,-8);ctx.lineTo(0,-5.6);ctx.lineTo(-2.1,-8);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=LN;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-4,-16);ctx.lineTo(-.6,-4.5);ctx.lineTo(-.6,10.5);ctx.moveTo(4,-16);ctx.lineTo(.6,-4.5);ctx.stroke();
+  /* Poche et stylos, stéthoscope. */
+  ctx.strokeStyle=LN;ctx.strokeRect(4,-8,5,4.5);
+  ctx.lineWidth=1.4;ctx.strokeStyle='#6D28D9';ctx.beginPath();ctx.moveTo(5.4,-10.5);ctx.lineTo(5.4,-7.5);ctx.stroke();
+  ctx.strokeStyle='#F59E0B';ctx.beginPath();ctx.moveTo(7.4,-10);ctx.lineTo(7.4,-7.5);ctx.stroke();
+  ctx.strokeStyle='#4B5563';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-5.5,-15.5);ctx.quadraticCurveTo(-7,-6,-2.5,-5.5);ctx.stroke();
+  circle(-2.3,-5.4,1.9,'#9CA3AF');
+  /* Tête : crâne dégarni, couronne de cheveux gris, sourcils broussailleux, moustache. */
+  ctx.fillStyle=SK;ctx.fillRect(-2,-19,4,3.5);
+  circle(-8,-24,1.8,SK);circle(8,-24,1.8,SK);
+  circle(0,-24,8,SK);
+  circle(-7.4,-27,3.1,HAIR);circle(7.4,-27,3.1,HAIR);circle(-7,-23.6,2.3,HAIR);circle(7,-23.6,2.3,HAIR);
+  ctx.fillStyle='#FFFFFF99';ctx.beginPath();ctx.ellipse(-2.5,-29.2,2.3,1.2,-.3,0,TAU);ctx.fill();
+  ctx.strokeStyle='#8E8A9C';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-6.2,-27.4);ctx.lineTo(-1.4,-26.6);ctx.moveTo(1.4,-26.6);ctx.lineTo(6.2,-27.4);ctx.stroke();
+  ctx.strokeStyle='#4C1D95';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(-3.4,-23.6,2.7,0,TAU);ctx.moveTo(6.1,-23.6);ctx.arc(3.4,-23.6,2.7,0,TAU);ctx.moveTo(-.7,-23.6);ctx.lineTo(.7,-23.6);ctx.stroke();
+  if(crash){
+   /* Yeux en croix après le choc. */
+   ctx.strokeStyle='#3b302b';ctx.lineWidth=1.1;ctx.beginPath();
+   [-3.4,3.4].forEach(c=>{ctx.moveTo(c-1.2,-24.8);ctx.lineTo(c+1.2,-22.4);ctx.moveTo(c+1.2,-24.8);ctx.lineTo(c-1.2,-22.4)});ctx.stroke();
+  }else{circle(-3.4,-23.6,.95,'#3b302b');circle(3.4,-23.6,.95,'#3b302b')}
+  ctx.fillStyle='#A8A3B5';ctx.beginPath();ctx.ellipse(-2.1,-19.9,2.7,1.3,.25,0,TAU);ctx.ellipse(2.1,-19.9,2.7,1.3,-.25,0,TAU);ctx.fill();
+  if(crash){ctx.strokeStyle='#9a5147';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,-17.4,1.2,0,TAU);ctx.stroke()}
   ctx.restore();
  }
- function drawExternal(x,y,p){
-  ctx.save();ctx.translate(x*S+16,y*S+16);
-  ctx.fillStyle='#2e106520';ctx.beginPath();ctx.ellipse(0,12,10,4,0,0,TAU);ctx.fill();
+ function drawExternal(x,y,p,oy=0){
+  ctx.save();ctx.translate(x*S+16,y*S+16+oy);
+  /* Dessin d'origine de 38 px de haut ramené à une case. */
+  ctx.scale(.84,.84);ctx.translate(0,3);
+  ctx.fillStyle='#2e106520';ctx.beginPath();ctx.ellipse(0,12-oy/.84,10,4,0,0,TAU);ctx.fill();
   /* Les cheveux longs et bouclés sont dessinés derrière le visage. */
   if(p.style==='long'){
    rounded(-10,-14,4,20,2,p.hair);rounded(6,-14,4,20,2,p.hair);
@@ -176,12 +281,16 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   }
   ctx.restore();
  }
- function drawPlant(x,y){
-  ctx.save();ctx.translate(x*S+16,y*S+16);
-  /* Halo vert et feuille contrastées : la plante reste visible sur le fond violet. */
-  circle(0,0,15,'#4ade8030');
-  ctx.strokeStyle='#16a34a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,14,0,TAU);ctx.stroke();
-  ctx.fillStyle='#264b3125';ctx.beginPath();ctx.ellipse(0,13,11,3,0,0,TAU);ctx.fill();
+ function drawPlant(x,y,oy=0,halo=false){
+  ctx.save();ctx.translate(x*S+16,y*S+16+oy);
+  /* Halo vert seulement pour la plante à récupérer. */
+  if(halo){
+   circle(0,0,15,'#DCFCE7');
+   ctx.strokeStyle='#16a34a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,14,0,TAU);ctx.stroke();
+  }
+  /* Dessin d'origine de 39 px de haut ramené à une case. */
+  ctx.scale(.77,.77);ctx.translate(0,3.5);
+  ctx.fillStyle='#264b3125';ctx.beginPath();ctx.ellipse(0,13-oy/.77,11,3,0,0,TAU);ctx.fill();
   ctx.fillStyle='#c7774f';ctx.beginPath();ctx.moveTo(-8,3);ctx.lineTo(8,3);ctx.lineTo(6,13);ctx.quadraticCurveTo(0,16,-6,13);ctx.closePath();ctx.fill();
   ctx.fillStyle='#e5a078';ctx.fillRect(-9,1,18,4);
   ctx.strokeStyle='#15803d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(0,-13);ctx.moveTo(0,-3);ctx.lineTo(-8,-11);ctx.moveTo(0,-7);ctx.lineTo(8,-15);ctx.stroke();
@@ -192,29 +301,106 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   circle(10,-17,1.5,'#facc15');
   ctx.restore();
  }
- function drawSnake(){
-  /* Les éléments mangés sont dessinés dans leur ordre d'ingestion. */
-  for(let i=snake.length-1;i>=1;i--){
-   const p=snake[i],item=bodyItems[i-1];
-   if(!item)continue;
-   if(item.type==='plant')drawPlant(p.x,p.y);
-   else drawExternal(p.x,p.y,item.person);
-  }
-  if(snake.length)drawProfessor(snake[0].x,snake[0].y);
+ function star(x,y,r,color){
+  ctx.fillStyle=color;ctx.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}
+  ctx.closePath();ctx.fill();
+ }
+
+ /* Animation du choc : t = millisecondes depuis le choc. */
+ function crashState(t){
+  const p=Math.min(t/CRASH,1);
+  const shake=p<.45?Math.sin(t*.09)*7*(1-p/.45):0;
+  const lunge=t<330?Math.sin(t/330*Math.PI)*5:0;
+  const rot=Math.sin(t*.025)*.35*Math.max(0,1-p);
+  return{p,shake,lunge,rot};
  }
  function draw(){
-  ctx.fillStyle='#f3eef9';ctx.fillRect(0,0,640,480);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if((x+y)%2===0){ctx.fillStyle='#eee5f7';ctx.fillRect(x*S,y*S,S,S)}
-  ctx.strokeStyle='#e2d5ef';ctx.lineWidth=.6;
-  for(let x=0;x<=W;x++){ctx.beginPath();ctx.moveTo(x*S,0);ctx.lineTo(x*S,480);ctx.stroke()}
-  for(let y=0;y<=H;y++){ctx.beginPath();ctx.moveTo(0,y*S);ctx.lineTo(640,y*S);ctx.stroke()}
-  drawSnake();
-  /* Les éléments à récupérer restent visibles, même près du serpent. */
-  if(food){
-   if(foodType==='plant')drawPlant(food.x,food.y);
-   else if(foodPerson)drawExternal(food.x,food.y,foodPerson);
+  const now=performance.now();
+  const cs=crash&&!RM.matches?crashState(now-crash.t0):null;
+  ctx.setTransform(scale,0,0,scale,0,0);
+  ctx.clearRect(0,0,W*S,H*S+M);
+  ctx.save();
+  ctx.translate(0,M);
+  if(cs)ctx.translate(dir.x*cs.shake,dir.y*cs.shake);
+  /* Damier : un carré par case, pré-dessiné, dans un cadre arrondi (rouge pendant le choc). */
+  ctx.save();ctx.beginPath();if(ctx.roundRect)ctx.roundRect(1,1,W*S-2,H*S-2,14);else ctx.rect(1,1,W*S-2,H*S-2);
+  ctx.clip();ctx.drawImage(floor,0,0,W*S,H*S);ctx.restore();
+  ctx.lineWidth=2;ctx.strokeStyle=crashing?'#DC2626':'#D9CCF3';ctx.stroke();
+  /* Ruban qui relie le cortège : il passe par le centre des cases, les virages restent nets. */
+  const n=snake.length;
+  if(n>1){
+   const pts=[at(0)];for(let i=1;i<n;i++)pts.push(snake[i]);pts.push(at(n-1));
+   ctx.strokeStyle='#DDD0F7';ctx.lineWidth=S*.78;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+   pts.forEach((p,i)=>{const X=p.x*S+16,Y=p.y*S+16;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
   }
+  /* Élément à récupérer. */
+  if(food){
+   if(foodType==='plant')drawPlant(food.x,food.y,0,true);
+   else if(foodPerson){
+    ctx.strokeStyle='#6D28D9';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.arc(food.x*S+16,food.y*S+16,16,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    drawExternal(food.x,food.y,foodPerson);
+   }
+  }
+  /* Cortège, de la queue vers la tête ; au choc, chacun se tasse à son tour. */
+  for(let i=snake.length-1;i>=1;i--){
+   const item=bodyItems[i-1];
+   if(!item)continue;
+   const p=at(i);
+   let oy=0;
+   if(cs){const l=(now-crash.t0-120-i*40)/220;if(l>0&&l<1)oy=-6*Math.sin(l*Math.PI)}
+   if(item.type==='plant')drawPlant(p.x,p.y,oy);
+   else drawExternal(p.x,p.y,item.person,oy);
+  }
+  if(snake.length){
+   const h=at(0);
+   if(cs)drawProfessor(h.x,h.y,dir.x*cs.lunge,dir.y*cs.lunge,cs.rot);
+   else drawProfessor(h.x,h.y);
+  }
+  if(crash){
+   const t=RM.matches?CRASH:now-crash.t0;
+   /* Étoile d'impact rouge au point de choc. */
+   if(t<550||RM.matches){
+    const q=RM.matches?.4:t/550;
+    ctx.save();ctx.globalAlpha=1-q*.9;ctx.strokeStyle='#DC2626';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();
+    for(let k=0;k<8;k++){const a=k*Math.PI/4+.2,r0=4+14*q,r1=10+18*q;ctx.moveTo(crash.ix+Math.cos(a)*r0,crash.iy+Math.sin(a)*r0);ctx.lineTo(crash.ix+Math.cos(a)*r1,crash.iy+Math.sin(a)*r1)}
+    ctx.stroke();
+    if(q<.35)circle(crash.ix,crash.iy,8*(1-q),'#FCA5A5');
+    ctx.restore();
+   }
+   /* Étoiles de vertige au-dessus de la tête. */
+   if(t>300){
+    const h=snake[0],cx=h.x*S+16,cy=Math.max(h.y*S-14,6);
+    for(let k=0;k<3;k++){const a=now*.006+k*TAU/3;star(cx+Math.cos(a)*16,cy+Math.sin(a)*5,6,'#F59E0B')}
+   }
+  }
+  ctx.restore();
+  /* Points gagnés qui montent depuis la case mangée. */
+  effects.forEach(e=>{
+   const q=(now-e.t0)/700;
+   ctx.save();ctx.globalAlpha=Math.max(0,1-q);ctx.fillStyle=e.color;ctx.font='800 16px "Public Sans",system-ui,sans-serif';ctx.textAlign='center';
+   ctx.fillText(e.text,e.x*S+16,Math.max(e.y*S-2,16)-q*18);ctx.restore();
+  });
  }
+ function loop(){
+  if(raf)return;
+  const f=()=>{
+   raf=0;
+   const now=performance.now();
+   if(running&&now-lastTick>=delay()){
+    lastTick+=delay();if(now-lastTick>delay())lastTick=now;
+    tick();
+   }
+   if(running)alpha=Math.min((now-lastTick)/delay(),1);
+   effects=effects.filter(e=>now-e.t0<700);
+   draw();
+   if(crashing&&now-crash.t0>=CRASH){end();return}
+   if(running||crashing||effects.length)raf=requestAnimationFrame(f);
+  };
+  raf=requestAnimationFrame(f);
+ }
+
  function spawn(type){
   foodType=type;
   if(type==='student')foodPerson=makeExternal(externalIndex++);
@@ -225,84 +411,114 @@ button:focus-visible{outline:3px solid #8b5cf66b;outline-offset:2px}
   food=p;
  }
  function update(){
-  el('students').textContent=students;el('plants').textContent=plants;
-  el('score').textContent=score;el('best').textContent=best;
+  const v={students,plants,score,best};
+  document.querySelectorAll('[data-v]').forEach(n=>{n.textContent=v[n.dataset.v]});
+  const plantOn=foodType==='plant',n=students%10,filled=plantOn?10:n;
+  document.querySelectorAll('.segs').forEach(s=>[...s.children].forEach((c,i)=>c.classList.toggle('on',i<filled)));
+  el('progText').textContent=plantOn?'Plante verte sur le plateau !':`Prochaine plante verte : ${n} / 10`;
+  el('barText').textContent=(plantOn?'Plante verte sur le plateau !':`Plante verte dans ${10-n} externe${10-n>1?'s':''}`)+` · record ${best}`;
  }
  function reset(){
-  clearInterval(timer);snake=[{x:8,y:7}];bodyItems=[];
-  dir={x:1,y:0};nextDir={x:1,y:0};students=0;plants=0;score=0;running=false;over=false;externalIndex=0;food=null;
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  crashing=false;crash=null;effects=[];el('wrap').classList.remove('hit');
+  setGrid();
+  snake=[{x:Math.floor(W/2)-3,y:Math.floor(H/2)}];prev=[];queue=[];alpha=1;facing=1;steps=0;bodyItems=[];
+  dir={x:1,y:0};students=0;plants=0;score=0;running=false;over=false;externalIndex=0;food=null;
   spawn('student');update();draw();
-  el('overlayTitle').textContent='La visite commence bientôt !';
-  el('overlayText').textContent='Le Pr Alèfia vous attend. Récupérez les externes et les plantes vertes pour remplir le carnet de visite.';
-  el('start').textContent='▶ Commencer la visite';el('overlay').style.display='flex';
-  el('status').textContent='En attente de la visite';el('pause').textContent='Ⅱ Pause';
+  el('overlayTitle').textContent='La visite commence bientôt';
+  el('overlayText').textContent='Le Pr Alèfia vous attend. Récupérez les externes pour la visite professorale : une plante verte apparaît tous les 10 externes.';
+  el('start').textContent='Commencer la visite';el('overlay').style.display='flex';
+  el('status').textContent='En attente de la visite';pauseLabel(false);
  }
- function delay(){return Math.max(145,235-Math.floor(students/10)*8)}
- function schedule(){clearInterval(timer);timer=setInterval(tick,delay())}
+ function delay(){return Math.max(105,165-Math.floor(students/10)*10)}
  function saveBest(){try{localStorage.setItem('alefia-snake-best',String(best))}catch(e){}}
  function start(){
-  if(running)return;if(over)reset();
-  running=true;el('overlay').style.display='none';el('pause').textContent='Ⅱ Pause';el('status').textContent='Visite en cours';schedule();
+  if(running||crashing)return;if(over)reset();
+  running=true;el('overlay').style.display='none';pauseLabel(false);el('status').textContent='Visite en cours';
+  lastTick=performance.now()-alpha*delay();loop();
+ }
+ /* Choc contre un bord ou le cortège : animation, puis message de fin. */
+ function hit(wall){
+  running=false;crashing=true;queue=[];prev=[];alpha=1;
+  const h=snake[0];
+  crash={t0:performance.now(),wall,ix:(h.x+.5+dir.x*.5)*S,iy:(h.y+.5+dir.y*.5)*S};
+  el('wrap').classList.add('hit');
+  el('status').textContent=wall?'Le Pr Alèfia heurte le mur !':'Le Pr Alèfia trébuche sur son cortège !';
+  if(RM.matches){draw();setTimeout(()=>{if(crashing)end()},500)}
+  else loop();
  }
  function end(){
-  running=false;over=true;clearInterval(timer);best=Math.max(best,score);saveBest();update();
-  el('overlayTitle').textContent='Fin de la visite !';
-  el('overlayText').textContent=`Le Pr Alèfia a récupéré ${students} externe(s) et ${plants} plante(s) verte(s). Score final : ${score} points.`;
-  el('start').textContent='↻ Rejouer';el('overlay').style.display='flex';el('status').textContent='Visite terminée';
+  const wall=crash&&crash.wall;
+  crashing=false;over=true;best=Math.max(best,score);saveBest();update();draw();
+  el('wrap').classList.remove('hit');
+  el('overlayTitle').textContent='Fin de la visite';
+  el('overlayText').textContent=(wall?'Le Pr Alèfia s’est cogné contre le mur. ':'Le Pr Alèfia a trébuché sur son propre cortège. ')+`${students} externe${students>1?'s':''} et ${plants} plante${plants>1?'s':''} verte${plants>1?'s':''} : ${score} points.`;
+  el('start').textContent='Rejouer';el('overlay').style.display='flex';el('status').textContent='Visite terminée';
+  el('start').focus({preventScroll:true});
  }
  function tick(){
-  dir=nextDir;const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-  if(head.x<0||head.x>=W||head.y<0||head.y>=H){end();return}
+  if(queue.length)dir=queue.shift();
+  if(dir.x)facing=dir.x;
+  steps++;
+  const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(head.x<0||head.x>=W||head.y<0||head.y>=H){hit(true);return}
   const eating=food&&head.x===food.x&&head.y===food.y;
   const body=eating?snake:snake.slice(0,-1);
-  if(body.some(s=>s.x===head.x&&s.y===head.y)){end();return}
+  if(body.some(s=>s.x===head.x&&s.y===head.y)){hit(false);return}
+  prev=snake.map(p=>({x:p.x,y:p.y}));alpha=0;
   snake.unshift(head);
   if(eating){
    const eatenItem=foodType==='plant'?{type:'plant'}:{type:'student',person:foodPerson};
    bodyItems.push(eatenItem);
+   if(!RM.matches)effects.push({x:head.x,y:head.y,t0:performance.now(),text:foodType==='plant'?'+50':'+10',color:foodType==='plant'?'#15803D':'#4C1D95'});
    if(foodType==='student'){
     students++;score+=10;
     if(students%10===0){
-     spawn('plant');el('status').textContent='🌿 PLANTE VERTE à récupérer ! +50 points';
+     spawn('plant');el('status').textContent='Plante verte à récupérer ! +50 points';
     }else{
      spawn('student');el('status').textContent='Externe récupéré ! +10 points';
     }
    }else{
-    plants++;score+=50;spawn('student');el('status').textContent='🌿 Plante verte récupérée ! +50 points';
+    plants++;score+=50;spawn('student');el('status').textContent='Plante verte récupérée ! +50 points';
    }
-   best=Math.max(best,score);saveBest();update();schedule();
+   best=Math.max(best,score);saveBest();update();
   }else snake.pop();
-  draw();
  }
+ /* Un seul virage par case : les virages rapides sont mis en file (2 au plus) et joués case après case,
+    jamais deux dans la même case ; un demi-tour sur le cortège est refusé. */
+ const DIRS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
  function change(d){
-  if(over)return;
+  if(over||crashing)return;
+  const v=DIRS[d],last=queue.length?queue[queue.length-1]:dir;
+  if(!(v.x===last.x&&v.y===last.y)&&!(v.x===-last.x&&v.y===-last.y&&snake.length>1)&&queue.length<2)queue.push(v);
   if(!running)start();
-  if(d==='up'&&dir.y!==1)nextDir={x:0,y:-1};
-  if(d==='down'&&dir.y!==-1)nextDir={x:0,y:1};
-  if(d==='left'&&dir.x!==1)nextDir={x:-1,y:0};
-  if(d==='right'&&dir.x!==-1)nextDir={x:1,y:0};
  }
  function togglePause(){
-  if(over)return;
-  if(running){running=false;clearInterval(timer);el('pause').textContent='▶ Reprendre';el('status').textContent='Visite en pause'}
+  if(over||crashing)return;
+  if(running){running=false;pauseLabel(true);el('status').textContent='Visite en pause'}
   else start();
  }
  const keys={ArrowUp:'up',z:'up',Z:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',q:'left',Q:'left',ArrowRight:'right',d:'right',D:'right'};
  document.addEventListener('keydown',e=>{
-  if(keys[e.key]){e.preventDefault();change(keys[e.key])}
+  if(keys[e.key]){e.preventDefault();if(!e.repeat)change(keys[e.key])}
   if(e.code==='Space'){e.preventDefault();togglePause()}
  });
- document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.dir)));
  el('start').addEventListener('click',start);
- el('pause').addEventListener('click',togglePause);
- el('restart').addEventListener('click',reset);
+ document.querySelectorAll('.js-pause').forEach(b=>b.addEventListener('click',togglePause));
+ document.querySelectorAll('.js-restart').forEach(b=>b.addEventListener('click',reset));
  let touch=null;
  canvas.addEventListener('touchstart',e=>{touch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
- canvas.addEventListener('touchend',e=>{
-  if(!touch)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;
-  if(Math.max(Math.abs(dx),Math.abs(dy))>20)change(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
-  touch=null;
+ canvas.addEventListener('touchmove',e=>{
+  if(!touch)return;const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+  change(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+  touch={x:t.clientX,y:t.clientY};
  },{passive:true});
+ canvas.addEventListener('touchend',()=>{touch=null},{passive:true});
+ /* Taille affichée qui change : on recalcule la définition. */
+ new ResizeObserver(()=>{const w=Math.round(W*S*Math.min(Math.max(canvas.clientWidth*(window.devicePixelRatio||1)/(W*S),.5),3));if(w!==canvas.width){fit();draw()}}).observe(canvas);
+ /* Passage ordinateur ↔ téléphone : nouveau plateau seulement si aucune partie n'est en cours. */
+ NARROW.addEventListener('change',()=>{if(!running&&!crashing&&(over||snake.length===1&&!students))reset()});
  reset();
 })();
 </script>
