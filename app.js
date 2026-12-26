@@ -222,7 +222,10 @@ o.innerHTML=html;animateRows()}
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;var y=window.scrollY;TAB=b.getAttribute("data-tab");render();room(y);window.scrollTo(0,y);var nb=document.querySelector('#tabs button[data-tab="'+TAB+'"]');if(nb){nb.focus({preventScroll:true});var tb=document.getElementById("tabs");tb.scrollTo({left:Math.max(0,nb.offsetLeft-tb.clientWidth/2+nb.offsetWidth/2),behavior:CALM?"auto":"smooth"})}});
 document.getElementById("res").addEventListener("click",function(e){var b=e.target.closest("button.row[data-id]");if(!b)return;var id=+b.getAttribute("data-id"),it=b.parentNode,d=document.getElementById("det-"+id),open=!it.classList.contains("open");
  Array.prototype.forEach.call(document.querySelectorAll("#res .item.open"),function(o2){if(o2!==it){o2.classList.remove("open");o2.querySelector("button.row").setAttribute("aria-expanded","false");o2.querySelector(".det").hidden=true}});
- it.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));d.hidden=!open;OPEN=open?id:null});
+ it.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));d.hidden=!open;OPEN=open?id:null;if(open)reveal(it)});
+/* Fiche ouverte dont la moitié ou plus dépasse en bas de l’écran : on fait défiler pour la montrer en entier,
+   sans que son haut passe sous la barre collée (#ctx en mode réduit). */
+function reveal(it){requestAnimationFrame(function(){var r=it.getBoundingClientRect(),vh=window.innerHeight,hid=r.bottom-vh;if(hid<r.height/2)return;var c=document.querySelector(".ctx"),top=c?Math.max(0,c.getBoundingClientRect().bottom):0,dy=Math.min(hid+16,r.top-top-12);if(dy>0)window.scrollBy({top:dy,behavior:CALM?"auto":"smooth"})})}
 document.getElementById("q").addEventListener("input",render);
 /* Petit écran : texte d’exemple raccourci, sans les exemples de noms. */
 (function(){var q=document.getElementById("q"),long=q.placeholder,mq=window.matchMedia&&window.matchMedia("(max-width: 560px)");if(!mq)return;var set=function(){q.placeholder=mq.matches?q.getAttribute("data-short"):long};set();if(mq.addEventListener)mq.addEventListener("change",set)})();
