@@ -57,6 +57,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px
 footer{margin:24px 0;text-align:center;font-size:12px}
 footer a{color:var(--v)}
 @media(max-width:760px){
+ html,body{overscroll-behavior:none}
  main{padding:12px 16px 4px}
  header{gap:8px;margin-bottom:12px}
  .back{order:0;margin:0;width:44px;justify-content:center}
@@ -140,6 +141,7 @@ footer a{color:var(--v)}
  const I_AGAIN='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
  let snake=[],prev=[],queue=[],bodyItems=[],dir,food=null,foodType='student',foodPerson=null;
  let students=0,plants=0,score=0,best=0,running=false,over=false,externalIndex=0;
+ const PHONE=matchMedia('(max-width:760px)');
  let crashing=false,crash=null,effects=[],raf=0,lastTick=0,alpha=1,facing=1,steps=0;
  try{best=Number(localStorage.getItem('alefia-snake-best'))||0}catch(e){}
 
@@ -434,6 +436,7 @@ footer a{color:var(--v)}
  function saveBest(){try{localStorage.setItem('alefia-snake-best',String(best))}catch(e){}}
  function start(){
   if(running||crashing)return;if(over)reset();
+  if(PHONE.matches&&scrollY)scrollTo(0,0);
   running=true;el('overlay').style.display='none';pauseLabel(false);el('status').textContent='Visite en cours';
   lastTick=performance.now()-alpha*delay();loop();
  }
@@ -515,6 +518,9 @@ footer a{color:var(--v)}
   touch={x:t.clientX,y:t.clientY};
  },{passive:true});
  canvas.addEventListener('touchend',()=>{touch=null},{passive:true});
+ /* Sur téléphone, pendant une partie, la page ne défile pas (ni rebond), où que glisse le doigt ;
+    en pause ou à la fin, on peut de nouveau descendre jusqu'au pied de page. */
+ document.addEventListener('touchmove',e=>{if(PHONE.matches&&(running||crashing))e.preventDefault()},{passive:false});
  /* Taille affichée qui change : on recalcule la définition. */
  new ResizeObserver(()=>{const w=Math.round(W*S*Math.min(Math.max(canvas.clientWidth*(window.devicePixelRatio||1)/(W*S),.5),3));if(w!==canvas.width){fit();draw()}}).observe(canvas);
  /* Passage ordinateur ↔ téléphone : nouveau plateau seulement si aucune partie n'est en cours. */
