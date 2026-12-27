@@ -175,14 +175,31 @@ function is3114(x){return nz(x[0]).indexOf("3114")===0}
 function isVigilans(x){return nz(x[0]).indexOf("vigilans")>=0}
 function isReflex(x){return is3114(x)||isVigilans(x)}
 function primaryCategory(x){if(isOrientationName(x))return"orientation";var t=typesOf(x);if(t.indexOf("Intra-hospitalier de Crise / urgence")>=0||t.indexOf("Ambulatoire de crise")>=0)return"crise";if(t.indexOf("Hôpital de jour")>=0)return"hdj";if(t.indexOf("Extra-hospitalier équipe mobile")>=0)return"mobile";if(t.indexOf("Plateforme / ligne d'écoute")>=0||t.indexOf("Évaluation / orientation")>=0)return"orientation";if(t.indexOf("Intra-hospitalier")>=0)return"hospit";if(t.indexOf("Extra-hospitalier ambulatoire")>=0)return"suivi";return"autre"}
+/* Copies locales des PDF externes (dossier pdf/, téléchargées le 27/12/2026) pour les ouvrir dans la visionneuse de la page.
+   dispositifs.json garde les URL d’origine (copie de Notion) ; la copie remplace l’URL seulement à l’affichage. À refaire si un PDF change.
+   Plaquette POP enregistrée à la main (le site du Vinatier refuse le téléchargement automatique). Absents : livret « Offre de soins » du Vinatier (même refus), brochure SSE Lyon 1 (téléchargement toujours coupé par le serveur). */
+var PDF_COPY={
+ "https://www.chu-lyon.fr/sites/default/files/plaquette-crp.pdf":"pdf/crp-plaquette.pdf",
+ "https://www.chu-lyon.fr/sites/default/files/plaquette-accompagnement-elsa-croix-rousse.pdf":"pdf/addicto-elsa-croix-rousse.pdf",
+ "https://www.cptsestlyonnais.fr/sites/default/files/2023-12/AFFICHE%20LIVE%20V7.pdf":"pdf/live-affiche.pdf",
+ "https://centre-ressource-rehabilitation.org/IMG/pdf/pcrg_cadeo.pdf":"pdf/cadeo-flyer-lyon-3-6-8.pdf",
+ "https://moodle.univ-lyon1.fr/pluginfile.php/2692801/mod_folder/content/0/Plaquette%20LA%20VAGUE.pdf?forcedownload=1":"pdf/la-vague-plaquette.pdf",
+ "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/10/CEMADO-Plaquette-familles-V2024.pdf":"pdf/cemado-plaquette.pdf",
+ "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/11/Plaquette-CAPC-octobre-2020.pdf":"pdf/capc-plaquette.pdf",
+ "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2026/11/Depliant-3-volets-Centre-PEP-Venissieux_11_2026.pdf":"pdf/pep-venissieux-depliant.pdf",
+ "https://www.ch-le-vinatier.fr/documents/Actualites/Plaquete_POP_-_Nlle_charte_-_juin_2024.pdf":"pdf/pop-plaquette.pdf"
+};
+function pdfUrl(u){return PDF_COPY[u]||u}
 function linkLabel(url){return /^data:application\/pdf/i.test(url)||/\.pdf(?:$|[?#])/i.test(url)?"Flyer":"Page du service"}
 function deviceLinks(x){
  var links=Array.isArray(x[13])?x[13].map(function(l){return{label:l[0],url:l[1]}}):[];
  if(x[9]&&!links.some(function(l){return l.url===x[9]}))links.push({label:linkLabel(x[9]),url:x[9]});
  /* Règle d’affichage : « Page du service » toujours en premier, donc avant tout flyer (ex. CAPC) ; ordre des autres liens inchangé. */
  var pg=function(l){return /^page du service$/i.test(l.label)?0:1};
- return links.map(function(l,i){return[l,i]}).sort(function(a,b){return pg(a[0])-pg(b[0])||a[1]-b[1]}).map(function(p){return p[0]});
+ return links.map(function(l,i){return[l,i]}).sort(function(a,b){return pg(a[0])-pg(b[0])||a[1]-b[1]}).map(function(p){return{label:p[0].label,url:pdfUrl(p[0].url)}});
 }
+/* PDF hébergés sur le site (ex. flyer MDA du Rhône, numéros CAdEO) : ouverts dans la page (visionneuse #pdfv, index.html), avec Télécharger et Imprimer. Les PDF d’autres sites restent dans un nouvel onglet (souvent interdits en iframe). */
+function isLocalPdf(u){return !/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^\/\//.test(u)&&/\.pdf(?:$|[?#])/i.test(u)}
 var SV=' aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 var ICO_OUT='<svg width="14" height="14" viewBox="0 0 24 24"'+SV+'><path d="M7 17L17 7M7 7h10v10"/></svg>';
 var ICO_TEL='<svg width="16" height="16" viewBox="0 0 24 24"'+SV+'><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
@@ -198,7 +215,7 @@ function item(x){
  var sec=isG27(x)?"Secteur Saint-Jean-de-Dieu (G27)":x[12]==="Secteur"?(x[1]==="V"||x[1]==="S"||x[1]==="J"?"Secteur "+ETAB_LABEL[x[1]]:"Sectorisé"):"";
  var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"";
  var actions="";
- deviceLinks(x).forEach(function(l){actions+='<a class="lk" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+ICO_OUT+'</a>'});
+ deviceLinks(x).forEach(function(l){actions+='<a class="lk'+(isLocalPdf(l.url)?' pdf" data-t="'+esc(x[0]+" · "+l.label):'')+'" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+ICO_OUT+'</a>'});
  /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
  if(x[8])actions+='<a class="tel" href="tel:'+esc(x[8].replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(x[8])+'</a>';
  var adr=x[15]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[15]==="Non renseigné"?' unk':'')+'">'+esc(x[15])+'</span></span></p>':'';
@@ -207,7 +224,7 @@ function item(x){
 }
 
 /* Repères en deux groupes (piste 3 du 25/12/2026) : prévention du suicide, puis outils d’orientation. */
-function renderQuick(){var groups=[{label:"Prévention du suicide",specs:[{label:"3114",test:is3114},{label:"VigilanS",test:isVigilans}]},{label:"Orientation",specs:[{label:"POP",test:function(x){return nz(x[0]).indexOf("pop")===0}},{label:"LIVE",test:function(x){return nz(x[0]).indexOf("live")===0}}]}];var html='';groups.forEach(function(g){var h='',k=0;g.specs.forEach(function(spec){var x=D.filter(spec.test)[0];if(!x)return;if(k++)h+='<span class="sep" aria-hidden="true">·</span>';h+=x[9]?'<a href="'+esc(x[9])+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(spec.label)+'</a>':'<span>'+esc(spec.label)+'</span>'});if(k)html+='<span class="quick-g"><span class="quick-label">'+esc(g.label)+' :</span>'+h+'</span>'});document.getElementById('quick').innerHTML=html}
+function renderQuick(){var groups=[{label:"Prévention du suicide",specs:[{label:"3114",test:is3114},{label:"VigilanS",test:isVigilans}]},{label:"Orientation",specs:[{label:"POP",test:function(x){return nz(x[0]).indexOf("pop")===0}},{label:"LIVE",test:function(x){return nz(x[0]).indexOf("live")===0}}]}];var html='';groups.forEach(function(g){var h='',k=0;g.specs.forEach(function(spec){var x=D.filter(spec.test)[0];if(!x)return;if(k++)h+='<span class="sep" aria-hidden="true">·</span>';var u=x[9]&&pdfUrl(x[9]);h+=u?'<a'+(isLocalPdf(u)?' class="pdf" data-t="'+esc(x[0])+'"':'')+' href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(spec.label)+'</a>':'<span>'+esc(spec.label)+'</span>'});if(k)html+='<span class="quick-g"><span class="quick-label">'+esc(g.label)+' :</span>'+h+'</span>'});document.getElementById('quick').innerHTML=html}
 /* Encadré « Conduite à tenir » (piste 1 du 25/12/2026) : dès que TS/IS est choisi, ou si la recherche trouve 3114 ou VigilanS.
    VigilanS ne concerne pas les mineurs : ligne cachée si l’âge choisi est Enfant ou Ado. */
 function reflexFill(q){var el=document.getElementById("reflex"),hay=function(x){return nz(x[0]+" "+x[7])},v=D.filter(isVigilans)[0],t=D.filter(is3114)[0],rows=[];

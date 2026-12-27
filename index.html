@@ -375,6 +375,18 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .det .act{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 -20px -20px;padding:14px 20px;border-top:1px solid var(--line)}
 .det .lk{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border:1.5px solid var(--ac);border-radius:10px;background:#fff;color:var(--ac);font-size:.94rem;line-height:1.3;text-align:center;font-weight:700;text-decoration:none}
 .det .lk:hover{background:var(--hover);color:var(--ac-d)}
+/* Visionneuse PDF (PDF hébergés sur le site) : fenêtre dans la page, iframe, Télécharger, Imprimer, Fermer. */
+.pdfv{width:min(1000px,calc(100vw - 32px));height:calc(100dvh - 32px);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--bd);border-radius:16px;background:#fff;color:var(--tx);box-shadow:0 24px 60px rgba(29,21,48,.35);overflow:hidden}
+.pdfv[open]{display:flex;flex-direction:column}
+.pdfv::backdrop{background:rgba(29,21,48,.55)}
+.pdfv-h{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;border-bottom:1px solid var(--line)}
+.pdfv-h h2{flex:1;min-width:0;margin:0;font-size:1.05rem;font-weight:800;color:var(--ac-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdfv-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--ac);border-radius:10px;background:#fff;color:var(--ac);font:inherit;font-size:.92rem;font-weight:700;text-decoration:none;cursor:pointer}
+.pdfv-b:hover{background:var(--hover);color:var(--ac-d)}
+.pdfv-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--mu);cursor:pointer}
+.pdfv-x:hover{background:var(--soft);color:var(--ac-d)}
+.pdfv iframe{flex:1;width:100%;border:0;background:#525659}
+@media (max-width:560px){.pdfv-b span{display:none}.pdfv-b{padding:0 10px}}
 .det .tel{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;padding:0 2px;color:var(--ac-d);font-size:1.06rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-underline-offset:3px}
 .det .tel:hover{color:var(--ac)}
 .empty{padding:28px 18px;text-align:center;color:var(--mu);animation:fadeUp .3s ease both}
@@ -554,6 +566,36 @@ box.addEventListener('focusout',e=>{if(!phone.matches&&e.relatedTarget&&!box.con
 phone.addEventListener('change',()=>close(false));
 }
 </script>
-<script src="./app.js?v=20261227-1"></script>
+<dialog class="pdfv" id="pdfv" aria-labelledby="pdfv-t">
+<div class="pdfv-h"><h2 id="pdfv-t">PDF</h2>
+<a class="pdfv-b" id="pdfv-dl" href="#" download><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Télécharger</span></a>
+<button type="button" class="pdfv-b" id="pdfv-pr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg><span>Imprimer</span></button>
+<button type="button" class="pdfv-x" id="pdfv-x" aria-label="Fermer" title="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<iframe id="pdfv-f" title="Aperçu du PDF"></iframe>
+</dialog>
+
+<script>
+/* Visionneuse PDF : un clic sur un lien .pdf (PDF hébergé sur le site, classe « pdf » posée par app.js) l’ouvre dans la page.
+   Sans lecteur PDF intégré au navigateur (téléphones Android, etc.) ou sur écran tactile, on laisse le lien ouvrir le PDF dans un nouvel onglet. */
+{
+const dlg=document.getElementById('pdfv'),fr=document.getElementById('pdfv-f'),dl=document.getElementById('pdfv-dl'),tt=document.getElementById('pdfv-t');
+let from=null;
+const can=()=>typeof dlg.showModal==='function'&&navigator.pdfViewerEnabled!==false&&!matchMedia('(pointer:coarse)').matches;
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a.pdf');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button||!can())return;
+ e.preventDefault();from=a;
+ const u=a.getAttribute('href');
+ tt.textContent=a.dataset.t||'PDF';fr.title='Aperçu : '+tt.textContent;
+ dl.href=u;dl.setAttribute('download',u.split(/[?#]/)[0].split('/').pop());
+ fr.src=u;dlg.showModal();
+});
+document.getElementById('pdfv-pr').addEventListener('click',()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(err){window.open(fr.src,'_blank','noopener')}});
+document.getElementById('pdfv-x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConnected)from.focus();from=null});
+}
+</script>
+<script src="./app.js?v=20261227-3"></script>
 </body>
 </html>
