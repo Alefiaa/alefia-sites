@@ -187,7 +187,8 @@ var PDF_COPY={
  "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/10/CEMADO-Plaquette-familles-V2024.pdf":"pdf/cemado-plaquette.pdf",
  "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/11/Plaquette-CAPC-octobre-2020.pdf":"pdf/capc-plaquette.pdf",
  "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2026/11/Depliant-3-volets-Centre-PEP-Venissieux_11_2026.pdf":"pdf/pep-venissieux-depliant.pdf",
- "https://www.ch-le-vinatier.fr/documents/Actualites/Plaquete_POP_-_Nlle_charte_-_juin_2024.pdf":"pdf/pop-plaquette.pdf"
+ "https://www.ch-le-vinatier.fr/documents/Actualites/Plaquete_POP_-_Nlle_charte_-_juin_2024.pdf":"pdf/pop-plaquette.pdf",
+ "https://www.smc.asso.fr/Telechargements/Plaquette-PJA.pdf":"pdf/smc-pja-plaquette.pdf"
 };
 function pdfUrl(u){return PDF_COPY[u]||u}
 /* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026.

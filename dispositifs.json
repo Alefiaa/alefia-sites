@@ -827,7 +827,16 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
+      "liens": [
+        {
+          "libelle": "Page du service",
+          "url": "https://www.smc.asso.fr/PJA-pole-jeunes-adultes.php"
+        },
+        {
+          "libelle": "Plaquette PJA",
+          "url": "https://www.smc.asso.fr/Telechargements/Plaquette-PJA.pdf"
+        }
+      ],
       "prise_en_charge_rapide": true
     },
     {
