@@ -41,6 +41,7 @@ function chips(id,items,key,multi,after){
   if(it[2])b.setAttribute("data-tip",it[2]);
   b.setAttribute("aria-pressed","false");
   b.onclick=function(){
+   if(!SPE_HOLD)b.classList.remove("picked");
    var on=b.getAttribute("aria-pressed")==="true";
    if(multi==="single")S[key]=on?[]:[it[0]];
    else if(multi){
@@ -55,7 +56,7 @@ function chips(id,items,key,multi,after){
    }else S[key]=on?null:it[0];
    sync();
    if(after)after();
-   if(key==="spe"){var sq=document.getElementById("speq");if(sq.value){sq.value="";filterSpe()}}
+   if(key==="spe"&&!SPE_HOLD){var sq=document.getElementById("speq");if(sq.value){sq.value="";filterSpe()}}
    render();
   };
   if(key==="spe"){b.setAttribute("data-label",it[1]);document.getElementById("spe-"+(SPE_GROUP[it[0]]||"c")).appendChild(b)}
@@ -79,9 +80,30 @@ function filterSpe(){
   if(none)none.hidden=!!shown;
   n+=shown;
  });
- document.getElementById("speq-hint").textContent=q?n+" situation"+(n>1?"s":"")+" correspond"+(n>1?"ent":"")+".":"";
+ var hh=document.getElementById("speq-hint");if(q)hh.classList.remove("ok");if(q||!hh.classList.contains("ok"))hh.textContent=q?(n?n+" trouvée"+(n>1?"s":""):"Aucune trouvée"):"";
 }
-document.getElementById("speq").addEventListener("input",filterSpe);
+document.getElementById("speq").addEventListener("input",function(){clearTimeout(this._back);filterSpe()});
+var SPE_HOLD=false,HOLD_MS=440;
+/* Entrée dans « Filtrer » : si une seule situation reste affichée, elle est choisie (jamais décochée).
+   1) seule à l'écran, la pastille rebondit avec un halo (« picked ») et le message « ✓ Ajouté : … » s'affiche ;
+   2) le champ se vide, les autres pastilles reviennent et celle-ci glisse de sa place filtrée à sa vraie place.
+   Animations réduites : sélection et retour immédiats, message seul. */
+document.getElementById("speq").addEventListener("keydown",function(e){
+ if(e.key!=="Enter"||e.isComposing)return;var inp=this;if(!nz(inp.value))return;
+ var v=Array.prototype.filter.call(document.querySelectorAll("#spe .ch"),function(b){return !b.hidden});if(v.length!==1)return;
+ e.preventDefault();var b=v[0],was=b.getAttribute("aria-pressed")==="true";
+ if(!was){SPE_HOLD=true;b.click();SPE_HOLD=false}inp.focus();
+ var h=document.getElementById("speq-hint");h.classList.remove("ok");h.textContent=(was?"✓ Déjà choisi : ":"✓ Ajouté : ")+b.getAttribute("data-label");h.offsetWidth;h.classList.add("ok");
+ clearTimeout(h._tm);h._tm=setTimeout(function(){h.classList.remove("ok");if(!inp.value)h.textContent=""},1800);
+ if(!CALM){b.classList.remove("picked");b.offsetWidth;b.classList.add("picked")}
+ clearTimeout(inp._back);inp._back=setTimeout(function(){
+  var r0=b.getBoundingClientRect();inp.value="";filterSpe();if(CALM)return;
+  var r1=b.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top;if(!dx&&!dy)return;
+  b.style.transition="none";b.style.transform="translate("+dx+"px,"+dy+"px)";b.offsetWidth;
+  b.style.transition="transform .34s cubic-bezier(.2,.8,.2,1)";b.style.transform="";
+  setTimeout(function(){b.style.transition=""},360);
+ },CALM?0:HOLD_MS);
+});
 document.getElementById("coml").innerHTML=COM.map(function(c){return'<option value="'+esc(c[0])+'">'}).join("");
 function lookup(t){var n=nz(t),m;if(!n)return null;if(m=n.match(/^690(0[1-9])$/))return{z:"L"+(+m[1]),l:"Lyon "+LY[+m[1]-1]};if(m=n.match(/^lyon\s*([1-9])/))return{z:"L"+m[1],l:"Lyon "+LY[+m[1]-1]};var k=comKey(t),f=COM.filter(function(c){return comKey(c[0])===k})[0]||COM.filter(function(c){return comKey(c[0]).indexOf(k)===0})[0];return f?{z:f[1],l:f[0]}:{z:null}}
 function setCom(){
@@ -240,7 +262,7 @@ document.getElementById("res").addEventListener("click",function(e){var b=e.targ
 function reveal(it){requestAnimationFrame(function(){var r=it.getBoundingClientRect(),vh=window.innerHeight,c=document.querySelector(".ctx"),top=c?Math.max(0,c.getBoundingClientRect().bottom):0,dy=0;
  if(r.top<top+12)dy=r.top-top-12;else if(r.bottom>vh-8)dy=Math.min(r.bottom-vh+16,r.top-top-12);
  if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:CALM?"auto":"smooth"})})}
-document.getElementById("q").addEventListener("input",render);
+(function(){var q=document.getElementById("q"),x=document.getElementById("qx");var sync=function(){x.hidden=!q.value};q.addEventListener("input",function(){sync();render()});x.addEventListener("click",function(){q.value="";sync();render();q.focus()});q.addEventListener("keydown",function(e){if(e.key==="Escape"&&q.value){q.value="";sync();render()}});sync()})();
 /* Petit écran : texte d’exemple raccourci, sans les exemples de noms. */
 (function(){var q=document.getElementById("q"),long=q.placeholder,mq=window.matchMedia&&window.matchMedia("(max-width: 560px)");if(!mq)return;var set=function(){q.placeholder=mq.matches?q.getAttribute("data-short"):long};set();if(mq.addEventListener)mq.addEventListener("change",set)})();
 /* Infobulle des onglets (HDJ, EM…) : placée hors de la barre, qui défile et couperait une infobulle CSS. */
@@ -259,7 +281,7 @@ function toResults(){var t=document.querySelector(".ts-inline");room(t.getBoundi
 function fold(on){var pn=document.getElementById("panel");pn.classList.toggle("folded",on);document.getElementById("fold").setAttribute("aria-expanded",String(!on));document.getElementById("unfold").setAttribute("aria-expanded",String(!on));if(on){toResults();document.getElementById("unfold").focus({preventScroll:true})}else{pn.scrollIntoView({behavior:CALM?"auto":"smooth",block:"start"});document.getElementById("fold").focus({preventScroll:true})}}
 document.getElementById("fold").onclick=function(){if(!ready()){toResults();document.getElementById("res-title").focus({preventScroll:true});return}compact(true,"go")};document.getElementById("unfold").onclick=function(){compact(false)};
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
-document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
+document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
 fetch("./dispositifs.json?v=20261226-5").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 

@@ -287,6 +287,8 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .ts-inline>.work{grid-area:work}
 .search{display:flex;align-items:center;gap:10px;padding:0 18px;background:#fff;border:1px solid var(--bd);border-radius:999px}
 .search input{flex:1;min-width:0;min-height:50px;border:0;outline:none;background:none;font-size:1rem}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.qx{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:-8px;padding:0;border:0;border-radius:50%;background:var(--soft);color:#4C1D95;cursor:pointer;position:relative}.qx[hidden]{display:none}.qx:hover{background:#E4DCF5}.qx::after{content:"";position:absolute;inset:-7px}
 .sum{margin:0;font-size:.93rem;color:var(--mu)}
 .sum:empty{display:none}
 /* Barre des types de dispositifs : surligneur lilas en demi-pilule + filet (choix V3 du 24/12/2026) */
@@ -386,6 +388,10 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .grp .ch,.grp .none{animation:chipIn .22s ease both}
 .ch[aria-pressed="true"]{animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
 .seg .ch[aria-pressed="true"]{animation:none}
+@keyframes picked{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(109,40,217,.45)}35%{transform:scale(1.14)}70%{transform:scale(.98)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(109,40,217,0)}}
+.grp .ch.picked{animation:picked .42s cubic-bezier(.3,1.4,.5,1);position:relative;z-index:2}
+@keyframes okIn{0%{opacity:0;transform:translateY(-3px)}12%,82%{opacity:1;transform:none}100%{opacity:0}}
+.hint.ok{color:var(--ac-d,#4C1D95);font-weight:700;animation:okIn 1.8s ease both}
 .item.in,.cat-head.in{animation:rowIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*24ms)}
 .item.open .det{animation:open .26s cubic-bezier(.2,.8,.2,1) both}
 .sum.fresh{animation:fadeUp .3s ease both}
@@ -465,7 +471,7 @@ body.compact header{padding-top:80px}
 <nav aria-label="Liens utiles">
 <a class="map" href="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" target="_blank" rel="noopener"><svg class="secmap" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="secmap-a"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></clipPath></defs><g clip-path="url(#secmap-a)" stroke="none"><path fill="#6d3bbd" d="M2 2h7v20H2z"/><path fill="#58b1be" d="M9 2h6v20H9z"/><path fill="#f39000" d="M15 2h7v20h-7z"/></g><g class="kl" stroke-width="3"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></g><g stroke="currentColor" stroke-width="2"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></g></svg>Carte des secteurs</a>
 </nav>
-<div class="last-update">Dernière mise à jour : <time datetime="2026-12-26">26/12/2026</time></div>
+<div class="last-update">Dernière mise à jour : <time datetime="2026-12-27">27/12/2026</time></div>
 </div>
 <div class="games" id="games">
 <button type="button" class="joy" id="joy" aria-expanded="false" aria-controls="gmenu" aria-label="Jeux" title="Jeux"><span><svg aria-hidden="true" width="25" height="25" viewBox="3 2 58 60"><defs>
@@ -502,7 +508,7 @@ body.compact header{padding-top:80px}
 <section class="panel" id="panel" aria-labelledby="f-title">
 <div class="panel-top"><h2 id="f-title" class="ts-title">Votre patient :</h2><button type="button" class="rs" id="rs">Réinitialiser</button><button type="button" class="unfold" id="unfold" aria-controls="panel" aria-expanded="true">Modifier</button><p class="fsum" id="fsum" aria-live="polite"></p></div>
 <div class="line" data-k="sect"><span class="lab"><i class="ck" aria-hidden="true"></i>Secteur<span class="sr st"> : à choisir</span></span>
-<div id="etab"><label class="com-field"><input type="text" id="com" list="coml" placeholder="Ou ville du patient (Lyon 3e, Bron…)" autocomplete="off" aria-label="Ville, arrondissement ou code postal du patient"></label><datalist id="coml"></datalist></div>
+<div id="etab"><label class="com-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="com" list="coml" placeholder="Ville du patient (Lyon 3e, Bron…)" autocomplete="off" aria-label="Ville, arrondissement ou code postal du patient"></label><datalist id="coml"></datalist></div>
 </div>
 <div class="line" data-k="age"><span class="lab"><i class="ck" aria-hidden="true"></i>Âge<span class="sr st"> : à choisir</span></span><div class="seg" id="age" role="group" aria-label="Âge du patient"></div></div>
 <div class="line" data-k="mode"><span class="lab"><i class="ck" aria-hidden="true"></i>Soins<span class="sr st"> : à choisir</span></span><div class="seg" id="mode" role="group" aria-label="Modalité de soins"></div></div>
@@ -519,7 +525,7 @@ body.compact header{padding-top:80px}
 
 <section class="ts-inline" aria-labelledby="res-title">
 <h2 class="sr" id="res-title" tabindex="-1">Dispositifs</h2>
-<div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom (ignore les filtres)</span><input type="search" id="q" placeholder="Chercher un dispositif par nom (ignore les filtres) : RéCrEA, CAdEO, Mouv’Ado…" data-short="Chercher par nom (ignore les filtres)" autocomplete="off"></label></div>
+<div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom (ignore les filtres)</span><input type="search" id="q" placeholder="Chercher un dispositif par nom (ignore les filtres) : RéCrEA, CAdEO, Mouv’Ado…" data-short="Chercher par nom (ignore les filtres)" autocomplete="off"><button type="button" id="qx" class="qx" aria-label="Effacer la recherche" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></label></div>
 <div class="scope">
 <p class="sum" id="sum" aria-live="polite"></p>
 <section id="reflex" class="reflex" aria-label="Conduite à tenir" hidden></section>
@@ -548,6 +554,6 @@ box.addEventListener('focusout',e=>{if(!phone.matches&&e.relatedTarget&&!box.con
 phone.addEventListener('change',()=>close(false));
 }
 </script>
-<script src="./app.js?v=20261226-8"></script>
+<script src="./app.js?v=20261227-1"></script>
 </body>
 </html>
