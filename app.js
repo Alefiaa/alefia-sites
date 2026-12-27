@@ -212,6 +212,8 @@ function deviceLinks(x){
 function isLocalPdf(u){return !/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^\/\//.test(u)&&/\.pdf(?:$|[?#])/i.test(u)}
 var SV=' aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 var ICO_OUT='<svg width="14" height="14" viewBox="0 0 24 24"'+SV+'><path d="M7 17L17 7M7 7h10v10"/></svg>';
+/* Icône des PDF du site (visionneuse), à la place de la flèche ↗ réservée aux autres sites, du même côté (choix « PL1 » du 27/12/2026). */
+var ICO_DOC='<svg width="16" height="16" viewBox="0 0 24 24"'+SV+'><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>';
 var ICO_TEL='<svg width="16" height="16" viewBox="0 0 24 24"'+SV+'><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 var ICO_ADR='<svg width="20" height="20" viewBox="0 0 24 24"'+SV+'><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>';
 /* Nom en deux temps (maquette K8e) : sigle ou nom court en gras, puis le nom développé en gris, coupés au premier « - » ou « – » suivi d’une espace, seulement si la première partie est un sigle ou un nom court (chaque mot commence par une majuscule, un chiffre ou une parenthèse) et ne coupe pas une parenthèse ; sinon tout le nom en gras. */
@@ -225,7 +227,7 @@ function item(x){
  var sec=isG27(x)?"Secteur Saint-Jean-de-Dieu (G27)":x[12]==="Secteur"?(x[1]==="V"||x[1]==="S"||x[1]==="J"?"Secteur "+ETAB_LABEL[x[1]]:"Sectorisé"):"";
  var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"";
  var actions="";
- deviceLinks(x).forEach(function(l){actions+='<a class="lk'+(isLocalPdf(l.url)?' pdf"'+pdfAttrs(l.url,x[0]+" · "+l.label):'"')+' href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+ICO_OUT+'</a>'});
+ deviceLinks(x).forEach(function(l){var pdf=isLocalPdf(l.url);actions+='<a class="lk'+(pdf?' pdf"'+pdfAttrs(l.url,x[0]+" · "+l.label):'"')+' href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+(pdf?'<span class="sr"> (PDF)</span>'+ICO_DOC:ICO_OUT)+'</a>'});
  /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
  if(x[8])actions+='<a class="tel" href="tel:'+esc(x[8].replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(x[8])+'</a>';
  var adr=x[15]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[15]==="Non renseigné"?' unk':'')+'">'+esc(x[15])+'</span></span></p>':'';
