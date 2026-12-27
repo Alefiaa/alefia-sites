@@ -160,7 +160,12 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
+      "liens": [
+        {
+          "libelle": "Annuaire thérapeutes",
+          "url": "https://www.emdr-france.org/fr/annuaire-therapeutes-emdr"
+        }
+      ],
       "prise_en_charge_rapide": false
     },
     {
