@@ -1706,7 +1706,7 @@
       "details": "1re demande de soins adultes 18-65 ans (ou arrêt des soins > 12 mois) : évaluation clinique puis orientation.",
       "telephone": "",
       "adressage": "Appel du patient / Mail souhaitable",
-      "lien": "cadeo-numeros.pdf",
+      "lien": "pdf/cadeo-numeros.pdf",
       "verifie": 1,
       "types": [
         "Évaluation / orientation"
@@ -1715,7 +1715,7 @@
       "liens": [
         {
           "libelle": "Tous les numéros",
-          "url": "cadeo-numeros.pdf"
+          "url": "pdf/cadeo-numeros.pdf"
         },
         {
           "libelle": "Flyer Lyon 3-6-8",
@@ -1816,7 +1816,7 @@
         },
         {
           "libelle": "Flyer non officiel (généré par IA)",
-          "url": "flyer-mda-rhone.pdf"
+          "url": "pdf/flyer-mda-rhone.pdf"
         }
       ],
       "prise_en_charge_rapide": true

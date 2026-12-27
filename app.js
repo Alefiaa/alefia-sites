@@ -194,8 +194,8 @@ function pdfUrl(u){return PDF_COPY[u]||u}
 /* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026.
    Les deux PDF faits pour le site ne sont pas des copies : la note le dit (page extraite, flyer généré par IA). */
 var PDF_SRC={
- "cadeo-numeros.pdf":["https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf","26/12/2026","Page 10 du livret « Offre de soins » du Vinatier, extraite le"],
- "flyer-mda-rhone.pdf":["https://mda69.fr/","26/12/2026","Flyer non officiel, généré par IA à partir du site de la MDA, le"]
+ "pdf/cadeo-numeros.pdf":["https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf","26/12/2026","Page 10 du livret « Offre de soins » du Vinatier, extraite le"],
+ "pdf/flyer-mda-rhone.pdf":["https://mda69.fr/","26/12/2026","Flyer non officiel, généré par IA à partir du site de la MDA, le"]
 };
 Object.keys(PDF_COPY).forEach(function(o){PDF_SRC[PDF_COPY[o]]=[o,"27/12/2026",""]});
 /* Attributs du lien vers un PDF du site : classe « pdf » (visionneuse), titre, original, date, note. */
