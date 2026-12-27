@@ -190,6 +190,15 @@ var PDF_COPY={
  "https://www.ch-le-vinatier.fr/documents/Actualites/Plaquete_POP_-_Nlle_charte_-_juin_2024.pdf":"pdf/pop-plaquette.pdf"
 };
 function pdfUrl(u){return PDF_COPY[u]||u}
+/* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026.
+   Les deux PDF faits pour le site ne sont pas des copies : la note le dit (page extraite, flyer généré par IA). */
+var PDF_SRC={
+ "cadeo-numeros.pdf":["https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf","26/12/2026","Page 10 du livret « Offre de soins » du Vinatier, extraite le"],
+ "flyer-mda-rhone.pdf":["https://mda69.fr/","26/12/2026","Flyer non officiel, généré par IA à partir du site de la MDA, le"]
+};
+Object.keys(PDF_COPY).forEach(function(o){PDF_SRC[PDF_COPY[o]]=[o,"27/12/2026",""]});
+/* Attributs du lien vers un PDF du site : classe « pdf » (visionneuse), titre, original, date, note. */
+function pdfAttrs(u,t){var s=PDF_SRC[u]||[];return' data-t="'+esc(t)+'"'+(s[0]?' data-o="'+esc(s[0])+'" data-d="'+esc(s[1])+'"'+(s[2]?' data-n="'+esc(s[2])+'"':''):'')}
 function linkLabel(url){return /^data:application\/pdf/i.test(url)||/\.pdf(?:$|[?#])/i.test(url)?"Flyer":"Page du service"}
 function deviceLinks(x){
  var links=Array.isArray(x[13])?x[13].map(function(l){return{label:l[0],url:l[1]}}):[];
@@ -215,7 +224,7 @@ function item(x){
  var sec=isG27(x)?"Secteur Saint-Jean-de-Dieu (G27)":x[12]==="Secteur"?(x[1]==="V"||x[1]==="S"||x[1]==="J"?"Secteur "+ETAB_LABEL[x[1]]:"Sectorisé"):"";
  var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"";
  var actions="";
- deviceLinks(x).forEach(function(l){actions+='<a class="lk'+(isLocalPdf(l.url)?' pdf" data-t="'+esc(x[0]+" · "+l.label):'')+'" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+ICO_OUT+'</a>'});
+ deviceLinks(x).forEach(function(l){actions+='<a class="lk'+(isLocalPdf(l.url)?' pdf"'+pdfAttrs(l.url,x[0]+" · "+l.label):'"')+' href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+ICO_OUT+'</a>'});
  /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
  if(x[8])actions+='<a class="tel" href="tel:'+esc(x[8].replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(x[8])+'</a>';
  var adr=x[15]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[15]==="Non renseigné"?' unk':'')+'">'+esc(x[15])+'</span></span></p>':'';
@@ -224,7 +233,7 @@ function item(x){
 }
 
 /* Repères en deux groupes (piste 3 du 25/12/2026) : prévention du suicide, puis outils d’orientation. */
-function renderQuick(){var groups=[{label:"Prévention du suicide",specs:[{label:"3114",test:is3114},{label:"VigilanS",test:isVigilans}]},{label:"Orientation",specs:[{label:"POP",test:function(x){return nz(x[0]).indexOf("pop")===0}},{label:"LIVE",test:function(x){return nz(x[0]).indexOf("live")===0}}]}];var html='';groups.forEach(function(g){var h='',k=0;g.specs.forEach(function(spec){var x=D.filter(spec.test)[0];if(!x)return;if(k++)h+='<span class="sep" aria-hidden="true">·</span>';var u=x[9]&&pdfUrl(x[9]);h+=u?'<a'+(isLocalPdf(u)?' class="pdf" data-t="'+esc(x[0])+'"':'')+' href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(spec.label)+'</a>':'<span>'+esc(spec.label)+'</span>'});if(k)html+='<span class="quick-g"><span class="quick-label">'+esc(g.label)+' :</span>'+h+'</span>'});document.getElementById('quick').innerHTML=html}
+function renderQuick(){var groups=[{label:"Prévention du suicide",specs:[{label:"3114",test:is3114},{label:"VigilanS",test:isVigilans}]},{label:"Orientation",specs:[{label:"POP",test:function(x){return nz(x[0]).indexOf("pop")===0}},{label:"LIVE",test:function(x){return nz(x[0]).indexOf("live")===0}}]}];var html='';groups.forEach(function(g){var h='',k=0;g.specs.forEach(function(spec){var x=D.filter(spec.test)[0];if(!x)return;if(k++)h+='<span class="sep" aria-hidden="true">·</span>';var u=x[9]&&pdfUrl(x[9]);h+=u?'<a'+(isLocalPdf(u)?' class="pdf"'+pdfAttrs(u,x[0]):'')+' href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(spec.label)+'</a>':'<span>'+esc(spec.label)+'</span>'});if(k)html+='<span class="quick-g"><span class="quick-label">'+esc(g.label)+' :</span>'+h+'</span>'});document.getElementById('quick').innerHTML=html}
 /* Encadré « Conduite à tenir » (piste 1 du 25/12/2026) : dès que TS/IS est choisi, ou si la recherche trouve 3114 ou VigilanS.
    VigilanS ne concerne pas les mineurs : ligne cachée si l’âge choisi est Enfant ou Ado. */
 function reflexFill(q){var el=document.getElementById("reflex"),hay=function(x){return nz(x[0]+" "+x[7])},v=D.filter(isVigilans)[0],t=D.filter(is3114)[0],rows=[];

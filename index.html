@@ -385,6 +385,8 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac)
 .pdfv-b:hover{background:var(--hover);color:var(--ac-d)}
 .pdfv-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--mu);cursor:pointer}
 .pdfv-x:hover{background:var(--soft);color:var(--ac-d)}
+.pdfv-s{margin:0;padding:7px 18px;border-bottom:1px solid var(--line);background:var(--soft);color:var(--mu);font-size:.86rem;line-height:1.4}
+.pdfv-s a{font-weight:700;white-space:nowrap}
 .pdfv iframe{flex:1;width:100%;border:0;background:#525659}
 @media (max-width:560px){.pdfv-b span{display:none}.pdfv-b{padding:0 10px}}
 .det .tel{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;padding:0 2px;color:var(--ac-d);font-size:1.06rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-underline-offset:3px}
@@ -571,6 +573,7 @@ phone.addEventListener('change',()=>close(false));
 <a class="pdfv-b" id="pdfv-dl" href="#" download><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Télécharger</span></a>
 <button type="button" class="pdfv-b" id="pdfv-pr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg><span>Imprimer</span></button>
 <button type="button" class="pdfv-x" id="pdfv-x" aria-label="Fermer" title="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<p class="pdfv-s" id="pdfv-s" hidden></p>
 <iframe id="pdfv-f" title="Aperçu du PDF"></iframe>
 </dialog>
 
@@ -578,7 +581,7 @@ phone.addEventListener('change',()=>close(false));
 /* Visionneuse PDF : un clic sur un lien .pdf (PDF hébergé sur le site, classe « pdf » posée par app.js) l’ouvre dans la page.
    Sans lecteur PDF intégré au navigateur (téléphones Android, etc.) ou sur écran tactile, on laisse le lien ouvrir le PDF dans un nouvel onglet. */
 {
-const dlg=document.getElementById('pdfv'),fr=document.getElementById('pdfv-f'),dl=document.getElementById('pdfv-dl'),tt=document.getElementById('pdfv-t');
+const src=document.getElementById('pdfv-s'),dlg=document.getElementById('pdfv'),fr=document.getElementById('pdfv-f'),dl=document.getElementById('pdfv-dl'),tt=document.getElementById('pdfv-t');
 let from=null;
 const can=()=>typeof dlg.showModal==='function'&&navigator.pdfViewerEnabled!==false&&!matchMedia('(pointer:coarse)').matches;
 document.addEventListener('click',e=>{
@@ -588,6 +591,13 @@ document.addEventListener('click',e=>{
  const u=a.getAttribute('href');
  tt.textContent=a.dataset.t||'PDF';fr.title='Aperçu : '+tt.textContent;
  dl.href=u;dl.setAttribute('download',u.split(/[?#]/)[0].split('/').pop());
+ /* Source : « Copie du JJ/MM/AAAA · Source : site · Voir l’original ↗ » (ou la note pour un PDF fait pour le site). */
+ const o=a.dataset.o,d=a.dataset.d,n=a.dataset.n;src.hidden=!o;src.textContent='';
+ if(o){
+  let host='';try{host=new URL(o).hostname.replace(/^www\./,'')}catch(err){}
+  src.append((n?n+' '+d:'Copie du '+d+(host?' · Source : '+host:''))+' · ');
+  const l=document.createElement('a');l.href=o;l.target='_blank';l.rel='noopener';l.textContent=(n&&!/\.pdf(?:$|[?#])/i.test(o)?'Voir le site':'Voir l’original')+' ↗';src.append(l);
+ }
  fr.src=u;dlg.showModal();
 });
 document.getElementById('pdfv-pr').addEventListener('click',()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(err){window.open(fr.src,'_blank','noopener')}});
@@ -596,6 +606,6 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConnected)from.focus();from=null});
 }
 </script>
-<script src="./app.js?v=20261227-3"></script>
+<script src="./app.js?v=20261227-4"></script>
 </body>
 </html>
