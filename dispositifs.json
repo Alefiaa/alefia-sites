@@ -1,6 +1,6 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
-  "genere_le": "2026-12-25",
+  "genere_le": "2026-12-27",
   "nombre": 62,
   "dispositifs": [
     {
@@ -35,7 +35,7 @@
       "telephone": "3018",
       "adressage": "Appel du patient",
       "lien": "https://3018.fr",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Plateforme / ligne d'écoute"
       ],
@@ -75,7 +75,7 @@
       "telephone": "0 800 235 236",
       "adressage": "Appel du patient",
       "lien": "https://www.filsantejeunes.com/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Plateforme / ligne d'écoute"
       ],
@@ -109,11 +109,11 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Ligne d'écoute de 21h à 2h30. En français : 0 809 104 104. En anglais : 0 809 104 105.",
       "telephone": "0 809 104 104",
       "adressage": "Appel du patient",
       "lien": "https://www.nightline.fr/lyon",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Plateforme / ligne d'écoute"
       ],
@@ -155,7 +155,7 @@
       "telephone": "",
       "adressage": "Non renseigné",
       "lien": "https://www.emdr-france.org/fr/annuaire-therapeutes-emdr",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -237,7 +237,7 @@
       "telephone": "04 82 91 02 20",
       "adressage": "Non renseigné",
       "lien": "https://masante.universite-lyon.fr/sante-mentale/le-102-centre-de-sante/le-102-centre-de-sante-universite-de-lyon-357821.kjsp",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -279,7 +279,7 @@
       "telephone": "04 72 11 63 96",
       "adressage": "Non renseigné",
       "lien": "https://www.chu-lyon.fr/centre-regional-du-psychotraumatisme-auvergne-rhone-alpes-crp",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -330,7 +330,7 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Service de psychopathologie de l'enfant et de l'adolescent (HFME) : 04 72 12 95 62 ou 04 72 35 75 94 (pas de numéro propre au secteur bleu sur le site des HCL).",
       "telephone": "04 72 12 95 62",
       "adressage": "Non renseigné",
       "lien": "https://www.chu-lyon.fr/service-de-psychopathologie-du-developpement-de-lenfant-et-de-ladolescent",
@@ -374,7 +374,7 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Service de psychopathologie de l'enfant et de l'adolescent (HFME) : 04 72 12 95 62 ou 04 72 35 75 94 (pas de numéro propre au secteur vert sur le site des HCL).",
       "telephone": "04 72 12 95 62",
       "adressage": "Non renseigné",
       "lien": "https://www.chu-lyon.fr/service-de-psychopathologie-du-developpement-de-lenfant-et-de-ladolescent",
@@ -477,7 +477,7 @@
       "telephone": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-st-cyr69.fr/annuaires-2/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -524,7 +524,7 @@
       "telephone": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-st-cyr69.fr/annuaires-2/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -571,7 +571,7 @@
       "telephone": "",
       "adressage": "Mail souhaitable",
       "lien": "https://sjd.fondationarhm.fr/publics/adultes-et-personnes-agees/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -601,10 +601,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxgco",
+        "codes": "tyxgco",
         "libelles": [
           "TS/IS",
-          "PEP",
           "Psychotique",
           "Thymique/Anxieux",
           "Agitation",
@@ -613,11 +612,11 @@
         ]
       },
       "territoire": "ROANNE",
-      "details": "",
+      "details": "Téléphone : 09 83 78 78 05. Mobile : 07 61 07 01 03.",
       "telephone": "09 83 78 78 05",
       "adressage": "Présentation spontanée",
       "lien": "https://mda-roanne.fr/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Maison des adolescents"
       ],
@@ -647,10 +646,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxgco",
+        "codes": "tyxgco",
         "libelles": [
           "TS/IS",
-          "PEP",
           "Psychotique",
           "Thymique/Anxieux",
           "Agitation",
@@ -663,7 +661,7 @@
       "telephone": "04 74 60 59 00",
       "adressage": "Présentation spontanée",
       "lien": "https://www.instagram.com/p/DeRhrQcCPnC/?img_index=1",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Maison des adolescents"
       ],
@@ -702,7 +700,7 @@
       "telephone": "04 37 91 50 55",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/hc-pep-s-323.html?cHash=9a0eaa2d9ad96abdb938e474f12bb462",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
@@ -738,9 +736,9 @@
       "territoire": "",
       "details": "",
       "telephone": "",
-      "adressage": "Non renseigné",
+      "adressage": "Appel du patient",
       "lien": "https://www.drogues-info-service.fr/Adresses-utiles/(lng)/4.8280831/(lat)/45.7712918/(address)/69000/(country)/FR/(activite)/15",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -935,10 +933,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxgco",
+        "codes": "tyxgco",
         "libelles": [
           "TS/IS",
-          "PEP",
           "Psychotique",
           "Thymique/Anxieux",
           "Agitation",
@@ -951,7 +948,7 @@
       "telephone": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.fondationarhm.fr/blog/2023/09/18/recrea-un-dispositif-innovant-de-soins-ambulatoires/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Hôpital de jour",
         "Extra-hospitalier équipe mobile"
@@ -992,7 +989,7 @@
       "telephone": "04 37 91 56 99",
       "adressage": "Appel du patient",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/vigilans-288.html?cHash=a2438f987c522e9a835679598999727a",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Plateforme / ligne d'écoute"
       ],
@@ -1033,11 +1030,11 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "Standard : 04 37 91 55 55. Service d'urgence du Vinatier : 04 37 91 54 54.",
       "telephone": "04 37 91 55 55",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services-535.html",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
@@ -1118,11 +1115,11 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "Soins intensifs à domicile. Les professionnels de 1re ligne peuvent contacter l'équipe mobile uniquement pour les patients en cours de suivi par l'équipe. Pôle Centre : 04 26 73 86 35 ou 04 26 73 86 33. Pôle Ouest : 04 37 91 50 79.",
       "telephone": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier équipe mobile"
       ],
@@ -1167,7 +1164,7 @@
       "telephone": "04 72 42 19 19",
       "adressage": "Adressage médical obligatoire",
       "lien": "http://www.ch-st-cyr69.fr",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
@@ -1207,7 +1204,7 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "98 rue Boileau, 69006 Lyon. Équipe mobile d'évaluation et d'orientation PsyPA (EMPSYPA) : 04 26 23 76 00. Soin psychiatrique intersectoriel à domicile (SPID) : 04 26 23 76 01. Centre de guidance : 04 26 73 85 45. Hotline professionnelle (personnes âgées) : 04 37 91 52 90.",
       "telephone": "04 26 23 76 00",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf",
@@ -1256,7 +1253,7 @@
       "telephone": "04 37 90 10 10",
       "adressage": "Adressage médical obligatoire",
       "lien": "http://sjd.arhm.fr",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
@@ -1296,7 +1293,7 @@
       "telephone": "3114",
       "adressage": "Appel du patient",
       "lien": "https://3114.fr/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Plateforme / ligne d'écoute"
       ],
@@ -1337,11 +1334,11 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "HDJ intensifs. Les professionnels de 1re ligne peuvent contacter l'HDJ uniquement pour les patients en cours de suivi. HDJ Quadrille, Pôle Centre rive gauche (Lyon 3/6/8), 30 rue Edouard Nieuport, Lyon 8e : 04 26 73 86 03. HDJ Pôle Ouest (campus du Vinatier, Bron) : 04 37 91 54 10. HDJ Pôle Est (campus du Vinatier, Bron) : 04 37 91 50 38.",
       "telephone": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Hôpital de jour"
       ],
@@ -1388,7 +1385,7 @@
       "telephone": "0 805 05 05 69",
       "adressage": "Appel du patient",
       "lien": "https://www.cptsestlyonnais.fr/sites/default/files/2023-12/AFFICHE%20LIVE%20V7.pdf",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Plateforme / ligne d'écoute"
       ],
@@ -1434,7 +1431,7 @@
       "telephone": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -1477,11 +1474,11 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "CMP adultes (patients déjà connus ; 1re demande : voir CAdEO) : Villette Lyon 3/6/8 04 26 73 86 10 ; Persoz Villeurbanne 04 26 73 85 56 ; Bron 04 78 26 83 74 ; Décines-Charpieu 04 37 42 33 55 ; Perrache Lyon 1/2/4/5 04 26 73 86 22 ; Les Mercières Rillieux/Caluire/Neuville 04 26 73 85 88 ; Vaulx-en-Velin 04 26 73 86 46.\nCMP personnes âgées (à partir de 65 ans) : Pierres Plantées Lyon 1/2/4/5 04 72 10 12 68 ; Quadrille Lyon 3/6/8 04 26 73 86 04 ; Les Mercières Rillieux/Caluire/Neuville/Vaulx-en-Velin 04 26 73 85 93 ; Persoz Villeurbanne 04 26 73 85 60 ; Décines-Charpieu/Meyzieu 04 37 42 00 14. Hotline professionnelle personnes âgées : 04 37 91 52 90.",
       "telephone": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -1527,7 +1524,7 @@
       "telephone": "",
       "adressage": "Mail souhaitable",
       "lien": "https://sjd.fondationarhm.fr/publics/enfants-et-adolescents/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -1566,7 +1563,7 @@
       "telephone": "04 26 73 86 02",
       "adressage": "Non renseigné",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/pep-s-ambulatoire-278.html?cHash=d4b50756ec4044422d4643b46c6221ae",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -1606,7 +1603,7 @@
       "telephone": "04 37 91 54 78",
       "adressage": "Non renseigné",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/pass-permanence-d-acces-aux-soins-et-a-la-sante-185.html?cHash=48beb2cfa4fd548246fc0fd8dfb8c3ab",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -1694,7 +1691,7 @@
       "territoire": "V",
       "details": "1re demande de soins adultes 18-65 ans (ou arrêt des soins > 12 mois) : évaluation clinique puis orientation.",
       "telephone": "",
-      "adressage": "Appel du patient",
+      "adressage": "Appel du patient / Mail souhaitable",
       "lien": "cadeo-numeros.pdf",
       "verifie": 1,
       "types": [
@@ -1748,7 +1745,7 @@
       "telephone": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://sjd.fondationarhm.fr/notre-organisation/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
@@ -1778,10 +1775,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxgco",
+        "codes": "tyxgco",
         "libelles": [
           "TS/IS",
-          "PEP",
           "Psychotique",
           "Thymique/Anxieux",
           "Agitation",
@@ -1794,7 +1790,7 @@
       "telephone": "04 37 23 65 03",
       "adressage": "Présentation spontanée",
       "lien": "https://mda69.fr/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Maison des adolescents"
       ],
@@ -1890,11 +1886,11 @@
         ]
       },
       "territoire": "V",
-      "details": "0-18 ans, territoire du Vinatier : 1res demandes de soins, évaluation rapide et orientation. 0 800 71 51 50.",
+      "details": "0-18 ans, territoire du Vinatier : 1res demandes de soins, évaluation rapide et orientation.",
       "telephone": "0 800 71 51 50",
       "adressage": "Appel du patient",
       "lien": "https://www.ch-le-vinatier.fr/documents/Actualites/Plaquete_POP_-_Nlle_charte_-_juin_2024.pdf",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Plateforme / ligne d'écoute"
       ],
@@ -1933,7 +1929,7 @@
       "telephone": "04 74 42 19 70",
       "adressage": "Adressage médical obligatoire",
       "lien": "",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier équipe mobile"
       ],
@@ -1977,7 +1973,7 @@
       "telephone": "04 72 19 58 80",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://moodle.univ-lyon1.fr/pluginfile.php/2692801/mod_folder/content/0/Plaquette%20LA%20VAGUE.pdf?forcedownload=1",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Hôpital de jour"
       ],
@@ -2007,10 +2003,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxgco",
+        "codes": "tyxgco",
         "libelles": [
           "TS/IS",
-          "PEP",
           "Psychotique",
           "Thymique/Anxieux",
           "Agitation",
@@ -2023,7 +2018,7 @@
       "telephone": "",
       "adressage": "Présentation spontanée",
       "lien": "https://anmda.fr/fr/maison-des-adolescents-de-villefranche",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Maison des adolescents"
       ],
@@ -2062,11 +2057,11 @@
         ]
       },
       "territoire": "",
-      "details": "Demande sur ViaTrajectoire. Expertises: TCA: Clinique Saint Vincent de Paul - Lyon 8; TOC: Clinique Lyon Lumière - Meyzieu",
+      "details": "Demande sur ViaTrajectoire.\nExpertises: TCA: Clinique Saint Vincent de Paul - Lyon 8; TOC: Clinique Lyon Lumière - Meyzieu",
       "telephone": "",
       "adressage": "Présentation spontanée / Adressage médical",
       "lien": "",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Clinique privée",
         "Intra-hospitalier"
@@ -2116,7 +2111,7 @@
       "telephone": "",
       "adressage": "Présentation spontanée / Adressage médical",
       "lien": "https://ieaja-lyon.fr/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Clinique privée",
         "Intra-hospitalier"
@@ -2160,7 +2155,7 @@
       "telephone": "04 37 31 54 45",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/unite-dhospitalisation-breve-pour-adolescents-uhba-343.html?cHash=b0e10489a87ca604d742b342a809b2eb",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
@@ -2189,10 +2184,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxgco",
+        "codes": "tyxgco",
         "libelles": [
           "TS/IS",
-          "PEP",
           "Psychotique",
           "Thymique/Anxieux",
           "Agitation",
@@ -2205,7 +2199,7 @@
       "telephone": "04 87 34 38 20",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/10/CEMADO-Plaquette-familles-V2024.pdf",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Hôpital de jour",
         "Extra-hospitalier équipe mobile"
@@ -2244,11 +2238,11 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Secrétariat de l'unité psychiatrique de crise : 04 72 11 00 75. Urgences psychiatriques (Edouard Herriot) : 04 72 11 00 09.",
       "telephone": "04 72 11 00 75",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.chu-lyon.fr/service-urgences-psychiatriques-edouard-herriot",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier de Crise / urgence"
       ],
@@ -2287,11 +2281,11 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "Secrétariat (Dr Thierry Rochet) : 04 37 91 54 48 (9h-17h). Unité de soins Hubert Flavigny : 04 37 91 52 25.",
       "telephone": "04 37 91 54 48",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/unite-flavigny-78.html?cHash=afac0efbfde807579e913483ae20f54e",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
@@ -2336,7 +2330,7 @@
       "telephone": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/services-536/departement-13-18-ans-adolescents-et-transition-345.html?cHash=43444468555ed090d0556b987cab68d1",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Hôpital de jour"
       ],
@@ -2366,10 +2360,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxgco",
+        "codes": "tyxgco",
         "libelles": [
           "TS/IS",
-          "PEP",
           "Psychotique",
           "Thymique/Anxieux",
           "Agitation",
@@ -2382,7 +2375,7 @@
       "telephone": "",
       "adressage": "Présentation spontanée",
       "lien": "https://www.auvergne-rhone-alpes.ars.sante.fr/maisons-des-adolescents-mda-en-auvergne-rhone-alpes",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Maison des adolescents"
       ],
@@ -2424,7 +2417,7 @@
       "telephone": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/uco-341.html?cHash=e883129127feaef1a22fc0d4118948ed",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Intra-hospitalier de Crise / urgence"
       ],
@@ -2469,7 +2462,7 @@
       "telephone": "",
       "adressage": "Non renseigné",
       "lien": "https://www.info.gouv.fr/actualite/mon-soutien-psy-12-seances-remboursees-par-an",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -2611,7 +2604,7 @@
       "telephone": "04 87 34 38 30",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://sjd.fondationarhm.fr/structures/centre-pep/",
-      "verifie": 0,
+      "verifie": 1,
       "types": [
         "Extra-hospitalier ambulatoire"
       ],
@@ -2728,10 +2721,10 @@
         ]
       },
       "territoire": "",
-      "details": "Étudiants de Lyon 1 : consultations de médecine et de psychologie, gratuites. Rendez-vous au 04 27 46 57 57 (lundi-vendredi, 8h30-12h). Sites : La Doua (Villeurbanne), Rockefeller (Lyon 8e), Lyon Sud (Oullins). Étudiants de Lyon 2 : SSE Lyon 2 (Porte des Alpes et Berges du Rhône), sur rendez-vous.",
+      "details": "Lyon 1 : consultations de médecine et de psychologie, gratuites. Rendez-vous au 04 27 46 57 57 (lundi-vendredi, 8h30-12h). Sites : La Doua (Villeurbanne), Rockefeller (Lyon 8e), Lyon Sud (Oullins).\nLyon 2 : SSE Lyon 2 (Porte des Alpes et Berges du Rhône), sur rendez-vous.",
       "telephone": "04 27 46 57 57",
       "adressage": "Appel du patient",
-      "lien": "https://www.univ-lyon1.fr/universite/organisation/ssu-service-de-sante-universitaire",
+      "lien": "",
       "verifie": 0,
       "types": [
         "Extra-hospitalier ambulatoire"
