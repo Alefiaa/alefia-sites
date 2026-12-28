@@ -56,6 +56,7 @@ function chips(id,items,key,multi,after){
    }else S[key]=on?null:it[0];
    sync();
    if(after)after();
+   clearQ();
    if(key==="spe"&&!SPE_HOLD){var sq=document.getElementById("speq");if(sq.value){sq.value="";filterSpe()}}
    render();
   };
@@ -120,7 +121,9 @@ function setCom(){
  if(S.zone)S.bad=null;
  render();
 }
-document.getElementById("com").addEventListener("input",setCom);
+/* Choisir un critère dans « Votre patient » efface la recherche par nom (qui ignore les filtres). Pas depuis une fiche CMP ouverte, qui appelle setCom elle-même : la fiche trouvée doit rester affichée. */
+function clearQ(){document.getElementById("q").value="";document.getElementById("qx").hidden=true}
+document.getElementById("com").addEventListener("input",function(){clearQ();setCom()});
 function ageLab(a){if(!a)return"";if(a.length>=5)return"Tout âge";return a.split("").map(function(c){var x=AGES.filter(function(y){return y[0]===c})[0];return x?x[1]:c}).join(" · ")}
 function zoneMatches(a,b){
  if(a===b)return true;
