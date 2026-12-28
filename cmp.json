@@ -1,0 +1,849 @@
+{
+ "source": "Base Notion « CMP JSON » (copie statique)",
+ "genere_le": "2026-12-28",
+ "cmp": [
+  {
+   "nom": "Antenne de pédopsychiatrie - Neuville",
+   "nom_notion": "Antenne de pédopsychiatrie - Neuville",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Cailloux-sur-Fontaines",
+    "Caluire-et-Cuire",
+    "Fleurieu-sur-Saône",
+    "Fontaines-Saint-Martin",
+    "Fontaines-sur-Saône",
+    "Genas",
+    "Jons",
+    "Montanay",
+    "Neuville-sur-Saône",
+    "Rillieux-la-Pape",
+    "Rochetaillée-sur-Saône",
+    "Sathonay-Camp",
+    "Sathonay-Village"
+   ],
+   "adresse": "2 avenue Marie-Thérèse Prost, 69250 Neuville-sur-Saône",
+   "telephone": "06 65 74 55 67",
+   "horaires": "Mercredi, 13h-17h"
+  },
+  {
+   "nom": "CMP Caluire",
+   "nom_notion": "CMP Enfants et ados - Caluire",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Caluire-et-Cuire"
+   ],
+   "adresse": "71 rue François Peissel, 69300 Caluire-et-Cuire",
+   "telephone": "04 37 40 15 80",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Chassieu",
+   "nom_notion": "CMP Enfants et ados - Chassieu",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Chassieu",
+    "Genas",
+    "Saint-Bonnet-de-Mure",
+    "Saint-Laurent-de-Mure"
+   ],
+   "adresse": "19 route de Genas, 69680 Chassieu",
+   "telephone": "04 72 47 05 05",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Croix-Rousse",
+   "nom_notion": "CMP Enfants et ados - Croix-Rousse",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Lyon 1er",
+    "Lyon 2e",
+    "Lyon 4e",
+    "Lyon 5e"
+   ],
+   "adresse": "12 rue de Cuire, 69004 Lyon",
+   "telephone": "04 26 73 86 90",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP ITTAC (Villeurbanne)",
+   "nom_notion": "CMP Enfants et ados - ITTAC (Villeurbanne)",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Villeurbanne"
+   ],
+   "adresse": "9 rue des Teinturiers, 69100 Villeurbanne",
+   "telephone": "04 72 75 53 24",
+   "horaires": "8h30-17h30 ; accueil téléphonique 8h30-16h30"
+  },
+  {
+   "nom": "CMP Les Verchères (Rillieux-la-Pape)",
+   "nom_notion": "CMP Enfants et ados - Les Verchères (Rillieux-la-Pape)",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Cailloux-sur-Fontaines",
+    "Caluire-et-Cuire",
+    "Fleurieu-sur-Saône",
+    "Fontaines-Saint-Martin",
+    "Fontaines-sur-Saône",
+    "Genay",
+    "Montanay",
+    "Neuville-sur-Saône",
+    "Rillieux-la-Pape",
+    "Rochetaillée-sur-Saône",
+    "Sathonay-Camp",
+    "Sathonay-Village"
+   ],
+   "adresse": "62 avenue de l’Europe, 69140 Rillieux-la-Pape",
+   "telephone": "04 26 73 86 70",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Maryse Bastié",
+   "nom_notion": "CMP Enfants et ados - Maryse Bastié",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Bron",
+    "Lyon 3e",
+    "Lyon 6e",
+    "Lyon 8e"
+   ],
+   "adresse": "77 rue Maryse Bastié, 69008 Lyon",
+   "telephone": "04 26 73 87 30",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Meyzieu",
+   "nom_notion": "CMP Enfants et ados - Meyzieu",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Chassieu",
+    "Colombier-Saugnieu",
+    "Décines-Charpieu",
+    "Genas",
+    "Jonage",
+    "Jons",
+    "Meyzieu",
+    "Pusignan",
+    "Saint-Bonnet-de-Mure",
+    "Saint-Laurent-de-Mure",
+    "Vaulx-en-Velin"
+   ],
+   "adresse": "5 rue Mélina Mercouri, 69330 Meyzieu",
+   "telephone": "04 26 73 85 70",
+   "horaires": "9h-18h"
+  },
+  {
+   "nom": "CMP Monplaisir",
+   "nom_notion": "CMP Enfants et ados - Monplaisir",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Bron",
+    "Lyon 3e",
+    "Lyon 6e",
+    "Lyon 8e"
+   ],
+   "adresse": "6 rue des Alouettes, 69008 Lyon",
+   "telephone": "04 26 73 86 77",
+   "horaires": "8h30-17h30"
+  },
+  {
+   "nom": "CMP Perrache",
+   "nom_notion": "CMP Enfants et ados - Perrache",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Lyon 1er",
+    "Lyon 2e",
+    "Lyon 4e",
+    "Lyon 5e"
+   ],
+   "adresse": "10 cours de Verdun-Rambaud, 69002 Lyon",
+   "telephone": "04 26 73 86 21",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Rillieux-la-Pape (rue de Rome)",
+   "nom_notion": "CMP Enfants et ados - Rillieux-la-Pape (rue de Rome)",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Cailloux-sur-Fontaines",
+    "Caluire-et-Cuire",
+    "Fleurieu-sur-Saône",
+    "Fontaines-Saint-Martin",
+    "Fontaines-sur-Saône",
+    "Genay",
+    "Montanay",
+    "Neuville-sur-Saône",
+    "Rillieux-la-Pape",
+    "Rochetaillée-sur-Saône",
+    "Sathonay-Camp",
+    "Sathonay-Village"
+   ],
+   "adresse": "1 bis rue de Rome, 69140 Rillieux-la-Pape",
+   "telephone": "04 26 73 86 65",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Vaulx-en-Velin",
+   "nom_notion": "CMP Enfants et ados - Vaulx-en-Velin",
+   "etablissement": "V",
+   "ages": "EA",
+   "age_precise": "",
+   "communes": [
+    "Chassieu",
+    "Colombier-Saugnieu",
+    "Décines-Charpieu",
+    "Genas",
+    "Jonage",
+    "Jons",
+    "Meyzieu",
+    "Pusignan",
+    "Saint-Bonnet-de-Mure",
+    "Saint-Laurent-de-Mure",
+    "Vaulx-en-Velin"
+   ],
+   "adresse": "20 boulevard des Droits de l’Homme, 69120 Vaulx-en-Velin",
+   "telephone": "04 37 45 17 87",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP / CAdEO Bron",
+   "nom_notion": "CMP / CAdEO Adultes - Bron",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Bron"
+   ],
+   "adresse": "4 rue Edgar Quinet, 69500 Bron",
+   "telephone": "04 78 26 83 74",
+   "horaires": "9h-17h ; accueil téléphonique : lundi 9h-12h30 et 15h-16h30, mardi à jeudi 9h-12h30 et 13h30-16h30, vendredi 13h30-16h30"
+  },
+  {
+   "nom": "CMP / CAdEO Décines",
+   "nom_notion": "CMP / CAdEO Adultes - Décines",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Chassieu",
+    "Colombier-Saugnieu",
+    "Décines-Charpieu",
+    "Genas",
+    "Jonage",
+    "Jons",
+    "Pusignan",
+    "Saint-Bonnet-de-Mure",
+    "Saint-Laurent-de-Mure"
+   ],
+   "adresse": "9 rue Marcel Therras, 69150 Décines-Charpieu",
+   "telephone": "04 26 73 86 80",
+   "horaires": "9h-17h ; accueil téléphonique du lundi au vendredi 9h-12h30 et 13h30-16h30, jeudi 13h30-16h30"
+  },
+  {
+   "nom": "CMP / CAdEO Persoz (Villeurbanne)",
+   "nom_notion": "CMP / CAdEO Adultes - Persoz (Villeurbanne)",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Villeurbanne"
+   ],
+   "adresse": "23 rue Persoz, 69100 Villeurbanne",
+   "telephone": "04 26 73 85 56",
+   "horaires": "9h-17h ; accueil téléphonique 9h-12h30 et 13h30-16h30"
+  },
+  {
+   "nom": "CMP Le Quadrille",
+   "nom_notion": "CMP Adultes - Le Quadrille",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Lyon 3e",
+    "Lyon 6e",
+    "Lyon 8e"
+   ],
+   "adresse": "30 rue Edouard Nieuport, 69008 Lyon",
+   "telephone": "04 26 73 86 00",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Perrache",
+   "nom_notion": "CMP Adultes - Perrache",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Lyon 1er",
+    "Lyon 2e",
+    "Lyon 4e",
+    "Lyon 5e"
+   ],
+   "adresse": "10 cours de Verdun-Rambaud, 69002 Lyon",
+   "telephone": "04 26 73 86 22",
+   "horaires": "Lundi au vendredi, 9h-17h"
+  },
+  {
+   "nom": "CMP Rillieux-la-Pape (Les Mercières)",
+   "nom_notion": "CMP Adultes - Rillieux-la-Pape (Les Mercières)",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Cailloux-sur-Fontaines",
+    "Caluire-et-Cuire",
+    "Fleurieu-sur-Saône",
+    "Fontaines-Saint-Martin",
+    "Genay",
+    "Montanay",
+    "Neuville-sur-Saône",
+    "Rillieux-la-Pape",
+    "Rochetaillée-sur-Saône",
+    "Sathonay-Camp",
+    "Sathonay-Village"
+   ],
+   "adresse": "109 rue des Mercières, 69140 Rillieux-la-Pape",
+   "telephone": "04 26 73 85 88",
+   "horaires": "Lundi au vendredi, 9h-17h"
+  },
+  {
+   "nom": "CMP Vaulx-en-Velin",
+   "nom_notion": "CMP Adultes - Vaulx-en-Velin",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Vaulx-en-Velin"
+   ],
+   "adresse": "20 boulevard des Droits de l’Homme, 69120 Vaulx-en-Velin",
+   "telephone": "04 26 73 86 46",
+   "horaires": "Lundi au vendredi, 9h-17h"
+  },
+  {
+   "nom": "CMP Villette",
+   "nom_notion": "CMP Adultes - Villette",
+   "etablissement": "V",
+   "ages": "JD",
+   "age_precise": "",
+   "communes": [
+    "Lyon 3e",
+    "Lyon 6e",
+    "Lyon 8e"
+   ],
+   "adresse": "57 rue Etienne Richerand, 69003 Lyon",
+   "telephone": "04 26 73 86 10",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP / CATTP Décines",
+   "nom_notion": "CMP / CATTP Personnes âgées - Décines",
+   "etablissement": "V",
+   "ages": "S",
+   "age_precise": "",
+   "communes": [
+    "Colombier-Saugnieu",
+    "Décines-Charpieu",
+    "Genas",
+    "Jonage",
+    "Jons",
+    "Meyzieu",
+    "Pusignan",
+    "Saint-Bonnet-de-Mure",
+    "Saint-Laurent-de-Mure"
+   ],
+   "adresse": "9 rue Marcel Therras, 69150 Décines-Charpieu",
+   "telephone": "04 26 73 85 00",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP / CATTP Les Mercières (Rillieux-la-Pape)",
+   "nom_notion": "CMP / CATTP Personnes âgées - Les Mercières (Rillieux-la-Pape)",
+   "etablissement": "V",
+   "ages": "S",
+   "age_precise": "",
+   "communes": [
+    "Rillieux-la-Pape"
+   ],
+   "adresse": "109 rue des Mercières, 69140 Rillieux-la-Pape",
+   "telephone": "04 26 73 85 93",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP / CATTP Persoz (Villeurbanne)",
+   "nom_notion": "CMP / CATTP Personnes âgées - Persoz (Villeurbanne)",
+   "etablissement": "V",
+   "ages": "S",
+   "age_precise": "",
+   "communes": [
+    "Villeurbanne"
+   ],
+   "adresse": "23 rue Persoz, 69100 Villeurbanne",
+   "telephone": "04 26 73 85 60",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP / CATTP Pierres Plantées",
+   "nom_notion": "CMP / CATTP Personnes âgées - Pierres Plantées",
+   "etablissement": "V",
+   "ages": "S",
+   "age_precise": "",
+   "communes": [
+    "Lyon 1er",
+    "Lyon 2e",
+    "Lyon 4e",
+    "Lyon 5e"
+   ],
+   "adresse": "6 rue des Pierres Plantées, 69001 Lyon",
+   "telephone": "04 26 73 86 95",
+   "horaires": "Lundi au vendredi, 9h-17h"
+  },
+  {
+   "nom": "CMP / CATTP Presqu’île",
+   "nom_notion": "CMP / CATTP Personnes âgées - Presqu’île",
+   "etablissement": "V",
+   "ages": "S",
+   "age_precise": "",
+   "communes": [
+    "Lyon 2e",
+    "Lyon 5e"
+   ],
+   "adresse": "10 cours de Verdun-Rambaud, 69002 Lyon",
+   "telephone": "04 26 73 86 26 / 04 26 73 86 22",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP / CATTP Quadrille",
+   "nom_notion": "CMP / CATTP Personnes âgées - Quadrille",
+   "etablissement": "V",
+   "ages": "S",
+   "age_precise": "",
+   "communes": [
+    "Lyon 3e",
+    "Lyon 6e",
+    "Lyon 8e"
+   ],
+   "adresse": "19 rue Jacqueline Auriol, 69008 Lyon",
+   "telephone": "04 26 73 86 04",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Jules Romains (Vaulx-en-Velin)",
+   "nom_notion": "CMP Personnes âgées - Jules Romains (Vaulx-en-Velin)",
+   "etablissement": "V",
+   "ages": "S",
+   "age_precise": "",
+   "communes": [
+    "Vaulx-en-Velin"
+   ],
+   "adresse": "25 rue Jules Romains, 69120 Vaulx-en-Velin",
+   "telephone": "04 37 45 17 87",
+   "horaires": "9h-17h"
+  },
+  {
+   "nom": "CMP Esther Bick",
+   "nom_notion": "CMP Esther Bick",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [
+    "Lyon 7e",
+    "Vénissieux (Moulin à Vent)"
+   ],
+   "adresse": "110 avenue Jean Jaurès, 69007 Lyon",
+   "telephone": "04 81 76 40 09",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Francheville",
+   "nom_notion": "CMP Francheville",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [
+    "Brindas",
+    "Chaponost",
+    "Charbonnières-les-Bains",
+    "Courzieu",
+    "Craponne",
+    "Francheville (Bel-Air)",
+    "Grézieu-la-Varenne",
+    "Marcy-l’Étoile",
+    "Messimy",
+    "Pollionnay",
+    "Rontalon",
+    "Soucieu-en-Jarrest",
+    "Sainte-Consorce",
+    "Saint-Genis-les-Ollières",
+    "Saint-Laurent-de-Vaux",
+    "Tassin-la-Demi-Lune (le Bourg)",
+    "Thurins",
+    "Vaugneray",
+    "Yzeron"
+   ],
+   "adresse": "1 bis chemin de Torey, bâtiment C, 69340 Francheville",
+   "telephone": "04 37 58 42 00",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Les Bords du Gier (Givors)",
+   "nom_notion": "CMP Les Bords du Gier (Givors) - Enfants",
+   "etablissement": "J",
+   "ages": "E",
+   "age_precise": "0 à 11 ans",
+   "communes": [],
+   "adresse": "1 rue Robespierre, 69700 Givors",
+   "telephone": "04 72 24 17 53",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Mions",
+   "nom_notion": "CMP Mions",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [],
+   "adresse": "24-26 route de Corbas, 69780 Mions",
+   "telephone": "04 37 54 25 15",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Oullins",
+   "nom_notion": "CMP Oullins - Enfants et ados",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [],
+   "adresse": "162 Grande Rue, 69600 Oullins",
+   "telephone": "04 78 50 94 86",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Pierre-Bénite",
+   "nom_notion": "CMP Pierre-Bénite",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [
+    "Pierre-Bénite",
+    "Irigny",
+    "Vernaison",
+    "Charly",
+    "Saint-Genis-Laval (quartier du Champlong uniquement)"
+   ],
+   "adresse": "5 rue Jean Bajard, 69310 Pierre-Bénite",
+   "telephone": "04 78 50 63 33",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Saint-Fons",
+   "nom_notion": "CMP Saint-Fons",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [],
+   "adresse": "5 rue Antoine Gravallon, 69190 Saint-Fons",
+   "telephone": "04 81 76 40 09",
+   "horaires": "Lundi, mercredi et jeudi 9h-17h, mardi 9h-18h"
+  },
+  {
+   "nom": "CMP Sainte-Foy",
+   "nom_notion": "CMP Sainte-Foy",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [],
+   "adresse": "1 bis chemin de Torey, bâtiment B, 69340 Francheville",
+   "telephone": "04 37 23 71 90",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Winnicott (Vénissieux)",
+   "nom_notion": "CMP Winnicott (Vénissieux)",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans, puis « 2 à 18 ans » sur la même page",
+   "communes": [],
+   "adresse": "2 bis avenue Marcel Cachin, 69200 Vénissieux",
+   "telephone": "04 27 85 15 20",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA Monts du Lyonnais (CMP / CATTP)",
+   "nom_notion": "CSA Monts du Lyonnais (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "EA",
+   "age_precise": "0 à 16 ans",
+   "communes": [],
+   "adresse": "52 chemin de l’Hôpital, 69930 Saint-Laurent-de-Chamousset",
+   "telephone": "04 74 70 53 72",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA ados Arthur Rimbaud (CMP / CATTP)",
+   "nom_notion": "CSA ados Arthur Rimbaud (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "A",
+   "age_precise": "12 à 16 ans",
+   "communes": [],
+   "adresse": "50 rue de Marseille, 69007 Lyon",
+   "telephone": "04 72 94 39 80",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA ados Givors (CMP / CATTP)",
+   "nom_notion": "CSA ados Givors (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "A",
+   "age_precise": "12 à 18 ans",
+   "communes": [],
+   "adresse": "44 rue Roger Salengro, 69700 Givors",
+   "telephone": "04 37 20 28 85",
+   "horaires": ""
+  },
+  {
+   "nom": "CMP Condrieu",
+   "nom_notion": "CMP Condrieu",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "À partir de 18 ans",
+   "communes": [
+    "Ampuis",
+    "Condrieu",
+    "Les Haies",
+    "Longes",
+    "Sainte-Colombe",
+    "Saint-Cyr-sur-le-Rhône",
+    "Saint-Romain-en-Gal",
+    "Trèves",
+    "Tupin-et-Semons"
+   ],
+   "adresse": "6 place du 8 mai 1945, 69420 Condrieu",
+   "telephone": "04 74 56 82 94",
+   "horaires": "Mardi et vendredi, 9h-17h"
+  },
+  {
+   "nom": "CMP Les Bords du Gier (Givors)",
+   "nom_notion": "CMP Les Bords du Gier (Givors) - Adultes",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "À partir de 18 ans",
+   "communes": [
+    "Givors",
+    "Grigny",
+    "Millery",
+    "Montagny",
+    "Chassagny",
+    "Saint-Andéol-le-Château",
+    "Saint-Jean-de-Touslas",
+    "Saint-Romain-en-Gier",
+    "Échalas",
+    "Loire-sur-Rhône"
+   ],
+   "adresse": "1 rue Robespierre, 69700 Givors",
+   "telephone": "04 78 73 11 10",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA Lyon 7 (CMP / CATTP)",
+   "nom_notion": "CSA Lyon 7 (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "",
+   "communes": [],
+   "adresse": "37 rue de la Madeleine, 69007 Lyon",
+   "telephone": "04 78 58 49 09",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA Oullins (CMP / CATTP)",
+   "nom_notion": "CSA Oullins (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "",
+   "communes": [],
+   "adresse": "7 rue des Anciennes Tanneries, 69600 Oullins",
+   "telephone": "04 72 66 60 30",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA Saint-Priest - Le Vieux Village (CMP / CATTP)",
+   "nom_notion": "CSA Saint-Priest - Le Vieux Village (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "Plus de 18 ans",
+   "communes": [],
+   "adresse": "10 avenue Jean Jaurès, 69800 Saint-Priest",
+   "telephone": "04 78 21 01 16",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA Saint-Symphorien-d’Ozon (CMP / CATTP)",
+   "nom_notion": "CSA Saint-Symphorien-d’Ozon (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "Plus de 18 ans (page) ; plus de 16 ans (plaquette de 2020)",
+   "communes": [
+    "Chaponnay",
+    "Communay",
+    "Corbas",
+    "Feyzin",
+    "Marennes",
+    "Mions",
+    "Ternay",
+    "Saint-Pierre-de-Chandieu",
+    "Saint-Symphorien-d’Ozon",
+    "Sérézin-du-Rhône",
+    "Solaize",
+    "Simandres",
+    "Toussieu"
+   ],
+   "adresse": "3 rue de Selins, 69360 Saint-Symphorien-d’Ozon",
+   "telephone": "04 78 02 47 45",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA Tassin-la-Demi-Lune (CMP / CATTP)",
+   "nom_notion": "CSA Tassin-la-Demi-Lune (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "",
+   "communes": [],
+   "adresse": "3 avenue Général Brosset, 69160 Tassin-la-Demi-Lune",
+   "telephone": "04 72 59 13 70",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA Thurins (CMP / CATTP)",
+   "nom_notion": "CSA Thurins (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "Plus de 18 ans",
+   "communes": [
+    "Aveize",
+    "Brindas",
+    "Chabanière",
+    "Chaussan",
+    "Coise",
+    "Duerne",
+    "Grézieu-le-Marché",
+    "La Chapelle-sur-Coise",
+    "Larajasse",
+    "Messimy",
+    "Meys",
+    "Mornant",
+    "Orliénas",
+    "Pomeys",
+    "Riverie",
+    "Rontalon",
+    "Soucieu-en-Jarrest",
+    "Saint-André-la-Côte",
+    "Sainte-Catherine",
+    "Saint-Didier-sous-Riverie",
+    "Saint-Laurent-d’Agny",
+    "Saint-Martin-en-Haut",
+    "Saint-Maurice-sur-Dargoire",
+    "Saint-Sorlin",
+    "Saint-Symphorien-sur-Coise",
+    "Taluyers",
+    "Thurins",
+    "Yzeron"
+   ],
+   "adresse": "5 place du 11 Novembre, 69510 Thurins",
+   "telephone": "04 37 20 21 05",
+   "horaires": "Lundi au vendredi, 9h-17h"
+  },
+  {
+   "nom": "CSA Vénissieux - Saint-Fons (CMP / CATTP)",
+   "nom_notion": "CSA Vénissieux - Saint-Fons (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "",
+   "communes": [],
+   "adresse": "21 rue Jules Ferry, 69200 Vénissieux",
+   "telephone": "04 27 90 13 45",
+   "horaires": ""
+  },
+  {
+   "nom": "CSA d’Yvours (CMP / CATTP)",
+   "nom_notion": "CSA d’Yvours (CMP / CATTP)",
+   "etablissement": "J",
+   "ages": "JDS",
+   "age_precise": "",
+   "communes": [
+    "Brignais",
+    "Chaponost",
+    "Irigny",
+    "Pierre-Bénite",
+    "Saint-Genis-Laval",
+    "Vourles",
+    "Vernaison",
+    "Charly"
+   ],
+   "adresse": "33 rue d’Yvours, 69540 Irigny",
+   "telephone": "04 87 34 38 50",
+   "horaires": "9h30-17h, sauf mardi 9h30-14h (page) ; 9h-17h, mardi fermé au public 14h-17h (plaquette)"
+  },
+  {
+   "nom": "CMP Simone de Beauvoir - Gérontopsychiatrie",
+   "nom_notion": "CMP Simone de Beauvoir - Gérontopsychiatrie",
+   "etablissement": "J",
+   "ages": "S",
+   "age_precise": "Plus de 70 ans",
+   "communes": [
+    "Chaponnay",
+    "Communay",
+    "Corbas",
+    "Feyzin",
+    "Marennes",
+    "Mions",
+    "Saint-Fons",
+    "Saint-Pierre-de-Chandieu",
+    "Saint-Priest",
+    "Saint-Symphorien-d’Ozon",
+    "Sérézin-du-Rhône",
+    "Simandres",
+    "Solaize",
+    "Ternay",
+    "Toussieu",
+    "Vénissieux"
+   ],
+   "adresse": "290 route de Vienne (entrée F), 69008 Lyon",
+   "telephone": "04 27 18 79 60",
+   "horaires": "Lundi au vendredi, 9h-17h ; accueil téléphonique lundi, mardi et vendredi"
+  }
+ ],
+ "notes": [
+  {
+   "etablissement": "V",
+   "ages": "JD",
+   "texte": "1re demande : voir CAdEO. Ces numéros sont pour les patients déjà connus."
+  },
+  {
+   "etablissement": "V",
+   "ages": "S",
+   "texte": "Hotline professionnelle personnes âgées : 04 37 91 52 90."
+  }
+ ]
+}

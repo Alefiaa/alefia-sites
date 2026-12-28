@@ -1,7 +1,7 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
-  "genere_le": "2026-12-27",
-  "nombre": 62,
+  "genere_le": "2026-12-28",
+  "nombre": 64,
   "dispositifs": [
     {
       "dispositif": "3018 e-enfance",
@@ -280,9 +280,9 @@
         ]
       },
       "territoire": "",
-      "details": "Adressage non nécessaire si événement < 1an. Sinon adressage obligatoire.",
+      "details": "",
       "telephone": "04 72 11 63 96",
-      "adressage": "Non renseigné",
+      "adressage": "Présentation spontanée si évènement < 1mois sinon adressage médical obligatoire",
       "lien": "https://www.chu-lyon.fr/centre-regional-du-psychotraumatisme-auvergne-rhone-alpes-crp",
       "verifie": 1,
       "types": [
@@ -1948,7 +1948,7 @@
         ]
       },
       "territoire": "",
-      "details": "Pour jeunes en foyer (Dr Séverine LEJEUNE). Secrétariat (Mme TURCAT Sophie) : 04.74.42.19.70 – resilude@ch-st-cyr69.fr",
+      "details": "Pour jeunes en foyer (Dr Séverine LEJEUNE). Secrétariat (Mme TURCAT Sophie) resilude@ch-st-cyr69.fr",
       "telephone": "04 74 42 19 70",
       "adressage": "Adressage médical obligatoire",
       "lien": "",
@@ -2761,6 +2761,127 @@
         {
           "libelle": "SSE Lyon 2",
           "url": "https://welcome.univ-lyon2.fr/campus-life/health/student-health-service-sse"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "AddiPsy",
+      "etablissement": {
+        "code": "H",
+        "libelle": "Hors secteur"
+      },
+      "ages": {
+        "codes": "JDS",
+        "libelles": [
+          "Jeune adulte",
+          "Adulte",
+          "Personne âgée"
+        ]
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "xcona",
+        "libelles": [
+          "Thymique/Anxieux",
+          "TCA",
+          "TOC",
+          "TND",
+          "Addicto"
+        ]
+      },
+      "territoire": "",
+      "details": "Hôpital de jour privé (addictologie et psychiatrie générale) pour adultes, Lyon 7e. Tous types d’addiction (avec ou sans produit), troubles de l’humeur et anxieux, TCA. Préadmission par formulaire rempli par le médecin traitant ou le psychiatre, à envoyer à accueil@addipsy.com. Filière TDAH de l’adulte (contact-tdah@addipsy.com ; adressage possible aussi par un psychologue ou neuropsychologue) et filière EPSYLIA, trouble borderline, 18 ans et plus (contact-epsylia@addipsy.com) : 09 86 87 55 20. Pas de dépassement d’honoraires.",
+      "telephone": "04 72 94 34 03",
+      "adressage": "Adressage médical obligatoire",
+      "lien": "https://addipsy.com/",
+      "verifie": 0,
+      "types": [
+        "Hôpital de jour",
+        "Clinique privée"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Formulaire de pré-admission",
+          "url": "https://addipsy.com/wp-content/uploads/2025/04/Formulaire-Preadmission-Addispy_03-2025.pdf"
+        },
+        {
+          "libelle": "Formulaire TDAH",
+          "url": "https://addipsy.com/wp-content/uploads/2026/04/Addipsy_Formulaire_TDAH_251208.pdf"
+        },
+        {
+          "libelle": "Dépliant",
+          "url": "https://addipsy.com/wp-content/uploads/2026/02/ADDIPSY_Leaflet_15-26_260210.pdf"
+        },
+        {
+          "libelle": "Dépliant TDAH",
+          "url": "https://addipsy.com/wp-content/uploads/2026/12/Addipsy-Leaflet-TAHDA-30112026.pdf"
+        },
+        {
+          "libelle": "Dépliant EPSYLIA (borderline)",
+          "url": "https://addipsy.com/wp-content/uploads/2026/07/Leaflet-EPSYLIA-4INE.pdf"
+        },
+        {
+          "libelle": "Livret d’accueil",
+          "url": "https://addipsy.com/wp-content/uploads/2026/12/ADDIPSY_LivretAccueil_261013_BD.pdf"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "Psypro",
+      "etablissement": {
+        "code": "H",
+        "libelle": "Hors secteur"
+      },
+      "ages": {
+        "codes": "",
+        "libelles": []
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "xu",
+        "libelles": [
+          "Thymique/Anxieux",
+          "Trauma"
+        ]
+      },
+      "territoire": "",
+      "details": "Hôpital de jour privé conventionné spécialisé en psychopathologie du travail (burn-out, dépression réactionnelle, stress post-traumatique), Villeurbanne. Formulaire rempli par le médecin traitant ou le psychiatre, à retourner par messagerie sécurisée ou en main propre ; admission après accord d’un psychiatre de la structure. 1 à 2 demi-journées par semaine, 12 mois en moyenne. Accueil téléphonique 04 72 43 33 00 ; rendez-vous (patients déjà suivis) 04 72 43 33 10.",
+      "telephone": "04 72 43 33 00",
+      "adressage": "Adressage médical obligatoire",
+      "lien": "https://psypro-lyon.fr/",
+      "verifie": 0,
+      "types": [
+        "Hôpital de jour",
+        "Clinique privée"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Formulaire de demande d’admission",
+          "url": "https://ykoe.fr/app/uploads/sites/28/2026/07/fiche-demande-dadmission-psy-pro-lyon.pdf"
+        },
+        {
+          "libelle": "Messagerie sécurisée",
+          "url": "https://bluefiles.com/gie-santea/secretariat-medical-psypro-lyon"
+        },
+        {
+          "libelle": "Livret d’accueil",
+          "url": "https://ykoe.fr/app/uploads/sites/28/2026/10/b11-pec-ann-001-e-livret-accueil-patient-1.pdf"
         }
       ],
       "prise_en_charge_rapide": false

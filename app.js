@@ -68,8 +68,9 @@ function chips(id,items,key,multi,after){
 chips("etab",[["V","Vinatier"],["S","Saint-Cyr"],["J","Saint-Jean-de-Dieu"]],"etab",false,function(){S.zone=null;S.cl=null;S.bad=null;document.getElementById("com").value=""});
 chips("age",AGES,"age",false);chips("mode",MODES,"mode","single");chips("spe",SPE,"spe",true);
 /* Âge et Soins : un fond violet glisse sous le bouton choisi. */
-function segs(){["age","mode"].forEach(function(id){var g=document.getElementById(id),ind=g.querySelector(".seg-ind");if(!ind){ind=document.createElement("span");ind.className="seg-ind";ind.setAttribute("aria-hidden","true");g.insertBefore(ind,g.firstChild)}var on=g.querySelector('.ch[aria-pressed="true"]'),last=g._last;g._last=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}:null;if(!on||!last||CALM)return;var n=g._last;if(last.x===n.x&&last.y===n.y&&last.w===n.w)return;var put=function(p){ind.style.width=p.w+"px";ind.style.height=p.h+"px";ind.style.transform="translate("+p.x+"px,"+p.y+"px)"};ind.style.transition="none";put(last);ind.offsetWidth;ind.style.transition="";put(n);g.classList.add("moving");clearTimeout(g._tm);g._tm=setTimeout(function(){g.classList.remove("moving")},360)})}
-segs();window.addEventListener("resize",function(){["age","mode"].forEach(function(id){var g=document.getElementById(id),on=g.querySelector('.ch[aria-pressed="true"]');g._last=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}:null})});
+function segs(){["age","mode"].forEach(function(id){segSlide(document.getElementById(id))})}
+function segSlide(g){var ind=g.querySelector(".seg-ind");if(!ind){ind=document.createElement("span");ind.className="seg-ind";ind.setAttribute("aria-hidden","true");g.insertBefore(ind,g.firstChild)}var on=g.querySelector('.ch[aria-pressed="true"]'),last=g._last;g._last=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}:null;if(!on||!last||CALM)return;var n=g._last;if(last.x===n.x&&last.y===n.y&&last.w===n.w)return;var put=function(p){ind.style.width=p.w+"px";ind.style.height=p.h+"px";ind.style.transform="translate("+p.x+"px,"+p.y+"px)"};ind.style.transition="none";put(last);ind.offsetWidth;ind.style.transition="";put(n);g.classList.add("moving");clearTimeout(g._tm);g._tm=setTimeout(function(){g.classList.remove("moving")},360)}
+segs();window.addEventListener("resize",function(){[document.getElementById("age"),document.getElementById("mode"),document.querySelector("#res .cmp .seg")].forEach(function(g){if(!g)return;var on=g.querySelector('.ch[aria-pressed="true"]');g._last=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}:null})});
 function filterSpe(){
  var inp=document.getElementById("speq"),q=nz(inp.value),n=0;
  document.getElementById("speqbox").classList.toggle("on",!!q);
@@ -233,9 +234,93 @@ function item(x){
  /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
  if(x[8])actions+='<a class="tel" href="tel:'+esc(x[8].replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(x[8])+'</a>';
  var adr=x[15]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[15]==="Non renseigné"?' unk':'')+'">'+esc(x[15])+'</span></span></p>':'';
- var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>'+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
+ var cmp=cmpList(x).length;
+ var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+(cmp?'<div class="cmp" data-id="'+id+'"></div>':'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>')+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
  return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><span class="nt">'+nameHtml(x[0])+'</span></span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
 }
+
+/* Fiches CMP (28/12/2026, version A du canevas « Alèfia-CLIP — propositions fiche CMP ») : une seule fiche par établissement et public ; ouverte, elle montre le CMP de la ville du patient.
+   Données : cmp.json (copie de la base Notion « CMP JSON »). La fiche ne demande que ce qui manque dans les filtres du haut (ville, âge) ; ce qu’on y choisit remplit aussi ces filtres.
+   Saint-Cyr absent de cmp.json : son annuaire ne donne pas les communes, ses fiches gardent l’affichage simple. */
+var CMPS=[],CMP_NOTES=[],W=null,W_BUSY=false;
+var CMP_ALIAS={"oullins pierre benite":["oullins","pierre benite"],"grigny sur rhone":["grigny"],"beauvallon":["chassagny","saint andeol le chateau","saint jean de touslas"]};
+function cmpList(x){return/^CMP/.test(x[0])?CMPS.filter(function(c){return c.etablissement===x[1]&&cmpAge(c,x[2])}):[]}
+function cmpAge(c,ages){return ages.split("").some(function(a){return c.ages.indexOf(a)>=0})}
+/* Lien entre un CMP et une ville : « sur » (commune listée), « quartier » (une partie seulement), « lieu » (le CMP y est situé, mais son territoire n’est pas publié). */
+function cmpAt(c,city){
+ var k=comKey(city),ks=CMP_ALIAS[k]||[k],out=null;
+ c.communes.forEach(function(t){var m=/^(.*?)\s*\((.*)\)$/.exec(t);if(ks.indexOf(comKey(m?m[1]:t))>=0&&(!out||out.t!=="sur"))out=m?{t:"quartier",q:m[2]}:{t:"sur"}});
+ if(!out&&!c.communes.length){var cp=/\b690(0[1-9]) Lyon/.exec(c.adresse),lieu=cp?"lyon "+comKey(LY[+cp[1]-1]):comKey(c.adresse.replace(/^.*\b\d{5}\s+/,"")),nom=" "+comKey(c.nom)+" ";
+  if(ks.some(function(z){return lieu===z||nom.indexOf(" "+z+" ")>=0}))out={t:"lieu"}}
+ return out;
+}
+function cmpCity(t){var r=lookup(t);return r&&r.z?{l:r.l,e:r.z==="?"?"?":ZE[r.z]}:null}
+function cmpTel(t){return t.split(" / ").map(function(n){return'<a class="tel" href="tel:'+esc(n.replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(n)+'</a>'}).join("")}
+function cmpMount(old,act){
+ var el=document.querySelector("#res .item.open .cmp");if(!el){W=null;return}
+ var id=+el.getAttribute("data-id");
+ if(W&&W.id===id&&old&&old!==el){el.parentNode.replaceChild(old,el);el=old;el.closest(".item").classList.add("still");if(act){act.focus({preventScroll:true})}}
+ else W={id:id,askA:false,askC:false,txt:"",city:null,all:false,built:""};
+ cmpFill(el);
+}
+function cmpFill(el){
+ var x=D[W.id],list=cmpList(x),et=ETAB_LABEL[x[1]],age=S.age&&x[2].indexOf(S.age)>=0?S.age:null;
+ var differ=list.some(function(c){return x[2].split("").some(function(a){return c.ages.indexOf(a)<0})});
+ if(!age&&differ)W.askA=true;
+ if(!S.cl&&!W.city)W.askC=true;
+ if(S.cl&&(!W.city||W.city.l!==S.cl)){W.city={l:S.cl,e:ZE[S.zone]};W.txt=S.cl}
+ var key=(W.askC?"c":"")+(W.askA?"a":"");
+ if(W.built!==key||!el.firstChild){W.built=key;
+  el.innerHTML=(key?'<div class="cmp-ask">'+(W.askC?'<div class="cmp-f"><label class="cmp-l" for="cmp-com">Où habite le patient ?</label><div class="com-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="cmp-com" list="coml" placeholder="Lyon 3e, Bron…" autocomplete="off"><button type="button" class="cmp-x" aria-label="Effacer la ville">✕</button></div></div>':'')
+   +(W.askA?'<div class="cmp-f"><span class="cmp-l" id="cmp-al">Quel âge a le patient ?</span><div class="seg" role="group" aria-labelledby="cmp-al">'+AGES.filter(function(a){return x[2].indexOf(a[0])>=0}).map(function(a){return'<button type="button" class="ch" data-age="'+a[0]+'" data-tip="'+a[2]+'" aria-pressed="false">'+a[1]+'</button>'}).join("")+'</div></div>':'')+'</div>':'')+'<div class="cmp-out"></div>'}
+ var inp=el.querySelector("#cmp-com"),seg=el.querySelector(".seg");
+ if(inp){if(document.activeElement!==inp&&inp.value!==W.txt)inp.value=W.txt;el.querySelector(".cmp-x").hidden=!inp.value}
+ if(seg){Array.prototype.forEach.call(seg.querySelectorAll(".ch"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-age")===age))});segSlide(seg)}
+ var city=W.city,pool=list.filter(function(c){return!age||c.ages.indexOf(age)>=0}),hit=[],rest=[],msg="",rank={sur:0,quartier:1,lieu:2};
+ pool.forEach(function(c){var a=city&&cmpAt(c,city.l);if(a)hit.push([a,c]);else rest.push(c)});
+ hit=hit.map(function(h,i){return[h,i]}).sort(function(a,b){return rank[a[0][0].t]-rank[b[0][0].t]||a[1]-b[1]}).map(function(h){return h[0]});
+ var who=function(c){return c.age_precise||(W.askA&&!age?ageLab(c.ages):"")},html="";
+ if(hit.length){
+  var one=hit.length===1,sure=hit.every(function(h){return h[0].t==="sur"}),diff=!age&&hit.some(function(h){return h[1].ages!==hit[0][1].ages}),same=hit.some(function(h,i){return hit.some(function(g,k){return k>i&&h[0].t==="sur"&&g[0].t==="sur"&&cmpAge(h[1],g[1].ages)})});
+  html+='<p class="cmp-t" role="status">'+(one&&sure?"CMP du patient":one?"CMP possible":diff&&!same&&sure?"CMP selon l’âge":hit.length+" CMP possibles")+' · '+esc(city.l)+'</p><div class="cmp-g'+(one?' one':'')+'">'+hit.map(function(h){var a=h[0],c=h[1],w=who(c);
+   return'<div class="cmp-v"><div class="cmp-b"><h4>'+esc(c.nom)+'</h4>'+(w?'<p class="cmp-w">'+esc(w)+'</p>':'')+'<p>'+esc(c.adresse)+'</p>'+(c.horaires?'<p class="cmp-h">'+esc(c.horaires)+'</p>':'')+(a.t==="quartier"?'<p class="cmp-n">Pour '+esc(city.l)+', seulement : '+esc(a.q)+'</p>':a.t==="lieu"?'<p class="cmp-n">Territoire non publié : à confirmer par téléphone</p>':'')+'</div><div class="cmp-p">'+cmpTel(c.telephone)+'</div></div>'}).join("")+'</div>';
+  if(same)html+='<p class="cmp-m">L’annuaire ne dit pas comment ces CMP se partagent '+esc(city.l)+' : appeler pour confirmer.</p>';
+ }else if(city&&city.e!==x[1]&&city.e!=="?"){
+  html+='<p class="cmp-m" role="status"><b>'+esc(city.l)+'</b> dépend de '+esc(ETAB_LABEL[city.e])+', pas '+(x[1]==="V"?'du ':'de ')+esc(et)+'.</p><button type="button" class="lk cmp-go">Ouvrir la fiche CMP '+esc(ETAB_LABEL[city.e])+'</button>';
+ }else if(city){
+  html+='<p class="cmp-m" role="status">CMP non précisé pour <b>'+esc(city.l)+'</b>'+(age?' à cet âge':'')+' dans l’annuaire ('+esc(et)+'). À confirmer par téléphone.</p>';
+ }else if(W.txt.trim().length>=3){var r=lookup(W.txt);html+='<p class="cmp-m" role="status">'+(r&&r.many?"Plusieurs villes correspondent : précisez le nom.":"Ville non reconnue.")+'</p>'}
+ var shown=hit.length?hit.map(function(h){return h[1]}):pool;
+ if(hit.length||(W.all&&!city)||(city&&(city.e===x[1]||city.e==="?")))CMP_NOTES.forEach(function(n){if(n.etablissement===x[1]&&(!age||n.ages.indexOf(age)>=0)&&shown.some(function(c){return cmpAge(c,n.ages)}))html+='<p class="cmp-m">'+esc(n.texte)+'</p>'});
+ if(rest.length){
+  var gap=city&&!hit.length&&(city.e===x[1]||city.e==="?"),on=W.all||gap;
+  if(!gap)html+='<button type="button" class="cmp-all" aria-expanded="'+on+'">'+(on?"Masquer":"Voir")+(hit.length?(rest.length>1?" les "+rest.length+" autres CMP":" l’autre CMP"):" les "+rest.length+" CMP")+'</button>';
+  if(on)html+='<ul class="cmp-r">'+rest.map(function(c){var w=who(c);return'<li><div><b>'+esc(c.nom)+'</b>'+(w?'<span>'+esc(w)+'</span>':'')+'</div><p>'+esc(c.communes.join(", ")||"Communes non publiées. "+c.adresse)+'</p><div class="cmp-p">'+cmpTel(c.telephone)+'</div></li>'}).join("")+'</ul>';
+ }
+ el.querySelector(".cmp-out").innerHTML=html;
+}
+/* Met à jour toute la page sans que la fiche bouge sous le doigt. */
+function cmpKeep(fn){var el=document.querySelector("#res .item.open .cmp"),y=el&&el.getBoundingClientRect().top;fn();el=document.querySelector("#res .item.open .cmp");if(!el)return;var d=el.getBoundingClientRect().top-y;if(Math.abs(d)>1){room(window.scrollY+d);window.scrollBy(0,d)}if(W&&W.city)reveal(el.closest(".item"))}
+function cmpType(inp){
+ W.txt=inp.value;var c=cmpCity(W.txt),x=D[W.id],el=inp.closest(".cmp"),com=document.getElementById("com");
+ if(c&&W.city&&W.city.l===c.l){cmpFill(el);return}
+ W.city=c;
+ if(c&&c.e===x[1])cmpKeep(function(){com.value=c.l;setCom()});
+ else if(S.cl)cmpKeep(function(){var k=S.etab;com.value="";S.zone=S.cl=S.bad=null;S.etab=k;render()});
+ else cmpFill(el);
+}
+(function(){var res=document.getElementById("res");
+ res.addEventListener("input",function(e){if(e.target.id==="cmp-com")cmpType(e.target)});
+ res.addEventListener("focusout",function(e){if(W_BUSY||e.target.id!=="cmp-com"||!W||!W.city)return;W.txt=e.target.value=W.city.l});
+ res.addEventListener("click",function(e){var b=e.target.closest(".cmp button");if(!b||!W)return;var el=b.closest(".cmp");
+  if(b.classList.contains("cmp-x")){var i=el.querySelector("#cmp-com");i.value="";i.focus({preventScroll:true});cmpType(i)}
+  else if(b.hasAttribute("data-age")){var a=b.getAttribute("data-age");cmpKeep(function(){S.age=S.age===a?null:a;Array.prototype.forEach.call(document.querySelectorAll("#age .ch"),function(c){c.setAttribute("aria-pressed",String(c.getAttribute("data-chip")===S.age))});render()})}
+  else if(b.classList.contains("cmp-all")){W.all=!W.all;cmpFill(el);el.querySelector(".cmp-all").focus({preventScroll:true})}
+  else if(b.classList.contains("cmp-go")){var x=D[W.id],c=W.city,to=D.filter(function(y){return/^CMP/.test(y[0])&&y[1]===c.e&&y[2].split("").some(function(g){return x[2].indexOf(g)>=0})})[0];if(!to)return;
+   var q=document.getElementById("q");q.value="";document.getElementById("qx").hidden=true;OPEN=D.indexOf(to);TAB="all";document.getElementById("com").value=c.l;setCom();
+   var it=document.querySelector("#res .item.open");if(!it){q.value=to[0];document.getElementById("qx").hidden=false;render();it=document.querySelector("#res .item.open")}
+   if(it){it.querySelector("button.row").focus({preventScroll:true});reveal(it)}}
+ })})();
 
 /* Repères en deux groupes (piste 3 du 25/12/2026) : prévention du suicide, puis outils d’orientation. */
 function renderQuick(){var groups=[{label:"Prévention du suicide",specs:[{label:"3114",test:is3114},{label:"VigilanS",test:isVigilans}]},{label:"Orientation",specs:[{label:"POP",test:function(x){return nz(x[0]).indexOf("pop")===0}},{label:"LIVE",test:function(x){return nz(x[0]).indexOf("live")===0}}]}];var html='';groups.forEach(function(g){var h='',k=0;g.specs.forEach(function(spec){var x=D.filter(spec.test)[0];if(!x)return;if(k++)h+='<span class="sep" aria-hidden="true">·</span>';var u=x[9]&&pdfUrl(x[9]);h+=u?'<a'+(isLocalPdf(u)?' class="pdf"'+pdfAttrs(u,x[0]):'')+' href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(spec.label)+'</a>':'<span>'+esc(spec.label)+'</span>'});if(k)html+='<span class="quick-g"><span class="quick-label">'+esc(g.label)+' :</span>'+h+'</span>'});document.getElementById('quick').innerHTML=html}
@@ -277,14 +362,14 @@ document.getElementById("res-title").textContent=r.length+" dispositif"+(r.lengt
 var th='<button type="button" role="tab" data-tab="all" aria-selected="'+(TAB==="all")+'">Tout<span class="n">'+r.length+'</span></button>';
 CAT_ORDER.forEach(function(c){if(counts[c])th+='<button type="button" role="tab" data-tab="'+c+'" aria-selected="'+(TAB===c)+'"'+(CATS[c].tab?' data-tip="'+esc(CATS[c].label)+'"':'')+'>'+esc(CATS[c].tab||CATS[c].label)+(CATS[c].tab?'<span class="sr"> ('+esc(CATS[c].label)+')</span>':'')+'<span class="n">'+counts[c]+'</span></button>'});
 document.getElementById("tabs").innerHTML=r.length?th:"";tabPlace(prev);var nowN={};Array.prototype.forEach.call(document.querySelectorAll("#tabs button[data-tab]"),function(b){var k=b.getAttribute("data-tab"),n=b.querySelector(".n");nowN[k]=n.textContent;if(!CALM&&PREV_N&&PREV_N[k]!==n.textContent)n.classList.add("bump")});PREV_N=nowN;
-if(!r.length){/* Recherche : 3114 ou VigilanS trouvés sont dans l’encadré, pas de message contraire ; les filtres n’y sont pour rien. */o.innerHTML=q&&!document.getElementById("reflex").hidden?'':'<div class="empty">'+(q?'Aucun dispositif ne correspond à cette recherche.':'Aucun dispositif ne correspond. Élargissez les filtres ou appelez la plateforme LIVE (0 805 05 05 69).')+'</div>';SEEN={};return}
+if(!r.length){/* Recherche : 3114 ou VigilanS trouvés sont dans l’encadré, pas de message contraire ; les filtres n’y sont pour rien. */o.innerHTML=q&&!document.getElementById("reflex").hidden?'':'<div class="empty">'+(q?'Aucun dispositif ne correspond à cette recherche.':'Aucun dispositif ne correspond. Élargissez les filtres ou appelez la plateforme LIVE (0 805 05 05 69).')+'</div>';SEEN={};W=null;return}
 var html='',current=null;
 r.forEach(function(t){var x=t[2],cat=primaryCategory(x);if(TAB!=="all"&&cat!==TAB)return;if(TAB==="all"&&cat!==current){html+='<h3 class="cat-head" data-cat="'+cat+'">'+esc(CATS[cat].label)+' <span class="n">'+counts[cat]+'</span></h3>';current=cat}html+=item(x)});
-o.innerHTML=html;animateRows()}
+var old=o.querySelector(".item.open .cmp"),act=old&&old.contains(document.activeElement)?document.activeElement:null;W_BUSY=true;o.innerHTML=html;animateRows();cmpMount(old,act);W_BUSY=false}
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;var y=window.scrollY;TAB=b.getAttribute("data-tab");render();room(y);window.scrollTo(0,y);var nb=document.querySelector('#tabs button[data-tab="'+TAB+'"]');if(nb){nb.focus({preventScroll:true});var tb=document.getElementById("tabs");tb.scrollTo({left:Math.max(0,nb.offsetLeft-tb.clientWidth/2+nb.offsetWidth/2),behavior:CALM?"auto":"smooth"})}});
 document.getElementById("res").addEventListener("click",function(e){var b=e.target.closest("button.row[data-id]");if(!b)return;var id=+b.getAttribute("data-id"),it=b.parentNode,d=document.getElementById("det-"+id),open=!it.classList.contains("open"),y0=b.getBoundingClientRect().top;
  Array.prototype.forEach.call(document.querySelectorAll("#res .item.open"),function(o2){if(o2!==it){o2.classList.remove("open");o2.querySelector("button.row").setAttribute("aria-expanded","false");o2.querySelector(".det").hidden=true}});
- it.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));d.hidden=!open;OPEN=open?id:null;
+ it.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));d.hidden=!open;OPEN=open?id:null;W=null;if(open)cmpMount(null,null);
  /* La fiche refermée au-dessus raccourcit la page : on garde la ligne cliquée sous le doigt. */
  var sh=b.getBoundingClientRect().top-y0;if(Math.abs(sh)>1)window.scrollBy(0,sh);
  if(open)reveal(it)});
@@ -314,7 +399,9 @@ document.getElementById("fold").onclick=function(){if(!ready()){toResults();docu
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
 document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
-fetch("./dispositifs.json?v=20261228-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+/* cmp.json : sans lui, les fiches CMP gardent leur affichage simple. */
+var CMP_LOAD=fetch("./cmp.json?v=20261228-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
+fetch("./dispositifs.json?v=20261228-3").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return CMP_LOAD.then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */

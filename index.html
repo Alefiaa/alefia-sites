@@ -482,6 +482,32 @@ body.compact header{padding-top:80px}
 }
 @media (pointer:coarse){.ch,#etab .ch{min-height:44px}.com-field input,.qbox input{min-height:44px}button.rs{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Fiches CMP (28/12/2026) : ville et âge demandés seulement s’ils manquent, une vignette par CMP. */
+.cmp{grid-column:1/-1;display:flex;flex-direction:column;gap:18px;min-width:0}
+.cmp-ask{display:flex;flex-wrap:wrap;gap:16px 28px}
+.cmp-f{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.cmp-l{font-size:1rem;font-weight:800;color:var(--ac-d)}
+.cmp .com-field{flex:none;width:330px;max-width:100%;padding-right:4px}
+.cmp .com-field input{min-height:40px}
+.cmp-x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mu);cursor:pointer}.cmp-x:hover{color:var(--ac)}
+.cmp-out{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.cmp-out:empty{display:none}
+.det .cmp-t{font-weight:700;color:var(--mu)}
+.cmp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;width:100%}
+.cmp-v{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px 20px 12px;border:1.5px solid var(--chip);border-radius:14px;background:var(--soft)}
+.cmp-g.one .cmp-v{flex-direction:row;flex-wrap:wrap;align-items:center;padding-bottom:18px}
+.cmp-b{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cmp-v h4{margin:0;font-size:1.3rem;line-height:1.25;font-weight:800;letter-spacing:-.015em;color:var(--ac-d)}
+.det .cmp-v p{font-size:.95rem;line-height:1.45}.det .cmp-v .cmp-w{font-weight:700}.det .cmp-v .cmp-h{font-size:.88rem;color:var(--mu)}.det .cmp-v .cmp-n{color:#8A4B08;font-weight:600}
+.cmp-p{display:flex;flex-wrap:wrap;gap:0 18px}.det .cmp .tel{margin-left:0}
+.cmp-g.one .tel{font-size:1.25rem}
+.det .cmp-m{font-size:.95rem}
+.cmp-go{cursor:pointer;font-family:inherit}
+.cmp-all{min-height:44px;padding:0;border:0;background:none;color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.cmp-all:hover{color:var(--ac-d)}
+.cmp-r{width:100%;margin:0;padding:0;list-style:none}
+.cmp-r li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;align-items:center;gap:4px 24px;padding:8px 0;border-top:1px solid var(--line)}
+.cmp-r b{display:block;font-size:.98rem;line-height:1.35;color:#3B2A63}.cmp-r span{font-size:.88rem;color:var(--mu)}.det .cmp-r p{font-size:.88rem;line-height:1.45;color:var(--mu)}
+.item.open.still .det{animation:none}
+@media (max-width:760px){.cmp-f,.cmp .com-field{width:100%}.cmp .seg{align-self:stretch}.cmp-r li{grid-template-columns:minmax(0,1fr);padding:12px 0 4px}.cmp-g.one .cmp-v{align-items:flex-start;flex-direction:column;padding-bottom:12px}}
 </style>
 </head>
 <body>
@@ -612,6 +638,6 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConnected)from.focus();from=null});
 }
 </script>
-<script src="./app.js?v=20261228-3"></script>
+<script src="./app.js?v=20261228-4"></script>
 </body>
 </html>
