@@ -244,14 +244,14 @@ function item(x){
 
 /* Fiches CMP (28/12/2026, version A du canevas « Alèfia-CLIP — propositions fiche CMP ») : une seule fiche par établissement et public ; ouverte, elle montre le CMP de la ville du patient.
    Données : cmp.json (copie de la base Notion « CMP JSON »). La fiche ne demande que ce qui manque dans les filtres du haut (ville, âge) ; ce qu’on y choisit remplit aussi ces filtres.
-   Saint-Cyr absent de cmp.json : son annuaire ne donne pas les communes, ses fiches gardent l’affichage simple. */
+   Saint-Cyr : aucune commune publiée, donc seulement les CMP situés dans la ville, « à confirmer ». public_inconnu : public absent de l’annuaire (affiché tel quel) ; specialise : jamais proposé d’office, seulement dans la liste. */
 var CMPS=[],CMP_NOTES=[],W=null,W_BUSY=false;
-var CMP_ALIAS={"oullins pierre benite":["oullins","pierre benite"],"grigny sur rhone":["grigny"],"beauvallon":["chassagny","saint andeol le chateau","saint jean de touslas"]};
+var CMP_ALIAS={"belleville en beaujolais":["belleville en beaujolais","belleville"],"thizy":["thizy","thizy les bourgs"],"val d oingt":["val d oingt","le bois d oingt"],"le bois d oingt":["val d oingt","le bois d oingt"],"oingt":["val d oingt","le bois d oingt"],"saint laurent d oingt":["val d oingt","le bois d oingt"],"oullins pierre benite":["oullins","pierre benite"],"grigny sur rhone":["grigny"],"beauvallon":["chassagny","saint andeol le chateau","saint jean de touslas"]};
 function cmpList(x){return/^CMP/.test(x[0])?CMPS.filter(function(c){return c.etablissement===x[1]&&cmpAge(c,x[2])}):[]}
 function cmpAge(c,ages){return ages.split("").some(function(a){return c.ages.indexOf(a)>=0})}
 /* Lien entre un CMP et une ville : « sur » (commune listée), « quartier » (une partie seulement), « lieu » (le CMP y est situé, mais son territoire n’est pas publié). */
 function cmpAt(c,city){
- var k=comKey(city),ks=CMP_ALIAS[k]||[k],out=null;
+ if(c.specialise)return null;var k=comKey(city),ks=CMP_ALIAS[k]||[k],out=null;
  c.communes.forEach(function(t){var m=/^(.*?)\s*\((.*)\)$/.exec(t);if(ks.indexOf(comKey(m?m[1]:t))>=0&&(!out||out.t!=="sur"))out=m?{t:"quartier",q:m[2]}:{t:"sur"}});
  if(!out&&!c.communes.length){var cp=/\b690(0[1-9]) Lyon/.exec(c.adresse),lieu=cp?"lyon "+comKey(LY[+cp[1]-1]):comKey(c.adresse.replace(/^.*\b\d{5}\s+/,"")),nom=" "+comKey(c.nom)+" ";
   if(ks.some(function(z){return lieu===z||nom.indexOf(" "+z+" ")>=0}))out={t:"lieu"}}
@@ -279,19 +279,21 @@ function cmpFill(el){
  var inp=el.querySelector("#cmp-com"),seg=el.querySelector(".seg");
  if(inp){if(document.activeElement!==inp&&inp.value!==W.txt)inp.value=W.txt;el.querySelector(".cmp-x").hidden=!inp.value}
  if(seg){Array.prototype.forEach.call(seg.querySelectorAll(".ch"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-age")===age))});segSlide(seg)}
- var city=W.city,pool=list.filter(function(c){return!age||c.ages.indexOf(age)>=0}),hit=[],rest=[],msg="",rank={sur:0,quartier:1,lieu:2};
+ var city=W.city,pool=list.filter(function(c){return!age||c.ages.indexOf(age)>=0}),hit=[],rest=[],noage=false,rank={sur:0,quartier:1,lieu:2};
+ if(age&&!pool.some(function(c){return!c.public_inconnu})){noage=true;pool=list}
  pool.forEach(function(c){var a=city&&cmpAt(c,city.l);if(a)hit.push([a,c]);else rest.push(c)});
  hit=hit.map(function(h,i){return[h,i]}).sort(function(a,b){return rank[a[0][0].t]-rank[b[0][0].t]||a[1]-b[1]}).map(function(h){return h[0]});
- var who=function(c){return c.age_precise||(W.askA&&!age?ageLab(c.ages):"")},html="";
+ var who=function(c){return c.age_precise||((W.askA&&!age)||noage?ageLab(c.ages):"")},html="";
+ if(noage)html+='<p class="cmp-m">L’annuaire ('+esc(et)+') n’indique aucun CMP pour cet âge : à confirmer par téléphone.</p>';
  if(hit.length){
   var one=hit.length===1,sure=hit.every(function(h){return h[0].t==="sur"}),diff=!age&&hit.some(function(h){return h[1].ages!==hit[0][1].ages}),same=hit.some(function(h,i){return hit.some(function(g,k){return k>i&&h[0].t==="sur"&&g[0].t==="sur"&&cmpAge(h[1],g[1].ages)})});
   html+='<p class="cmp-t" role="status">'+(one&&sure?"CMP du patient":one?"CMP possible":diff&&!same&&sure?"CMP selon l’âge":hit.length+" CMP possibles")+' · '+esc(city.l)+'</p><div class="cmp-g'+(one?' one':'')+'">'+hit.map(function(h){var a=h[0],c=h[1],w=who(c);
    return'<div class="cmp-v"><div class="cmp-b"><h4>'+esc(c.nom)+'</h4>'+(w?'<p class="cmp-w">'+esc(w)+'</p>':'')+'<p>'+esc(c.adresse)+'</p>'+(c.horaires?'<p class="cmp-h">'+esc(c.horaires)+'</p>':'')+(a.t==="quartier"?'<p class="cmp-n">Pour '+esc(city.l)+', seulement : '+esc(a.q)+'</p>':a.t==="lieu"?'<p class="cmp-n">Territoire non publié : à confirmer par téléphone</p>':'')+'</div><div class="cmp-p">'+cmpTel(c.telephone)+'</div></div>'}).join("")+'</div>';
   if(same)html+='<p class="cmp-m">L’annuaire ne dit pas comment ces CMP se partagent '+esc(city.l)+' : appeler pour confirmer.</p>';
  }else if(city&&city.e!==x[1]&&city.e!=="?"){
-  html+='<p class="cmp-m" role="status"><b>'+esc(city.l)+'</b> dépend de '+esc(ETAB_LABEL[city.e])+', pas '+(x[1]==="V"?'du ':'de ')+esc(et)+'.</p><button type="button" class="lk cmp-go">Ouvrir la fiche CMP '+esc(ETAB_LABEL[city.e])+'</button>';
+  html+='<p class="cmp-m" role="status"><b>'+esc(city.l)+'</b> dépend '+(city.e==="V"?'du ':'de ')+esc(ETAB_LABEL[city.e])+', pas '+(x[1]==="V"?'du ':'de ')+esc(et)+'.</p><button type="button" class="lk cmp-go">Ouvrir la fiche CMP '+esc(ETAB_LABEL[city.e])+'</button>';
  }else if(city){
-  html+='<p class="cmp-m" role="status">CMP non précisé pour <b>'+esc(city.l)+'</b>'+(age?' à cet âge':'')+' dans l’annuaire ('+esc(et)+'). À confirmer par téléphone.</p>';
+  html+='<p class="cmp-m" role="status">CMP non précisé pour <b>'+esc(city.l)+'</b>'+(age&&!noage?' à cet âge':'')+' dans l’annuaire ('+esc(et)+'). À confirmer par téléphone.</p>';
  }else if(W.txt.trim().length>=3){var r=lookup(W.txt);html+='<p class="cmp-m" role="status">'+(r&&r.many?"Plusieurs villes correspondent : précisez le nom.":"Ville non reconnue.")+'</p>'}
  var shown=hit.length?hit.map(function(h){return h[1]}):pool;
  if(hit.length||(W.all&&!city)||(city&&(city.e===x[1]||city.e==="?")))CMP_NOTES.forEach(function(n){if(n.etablissement===x[1]&&(!age||n.ages.indexOf(age)>=0)&&shown.some(function(c){return cmpAge(c,n.ages)}))html+='<p class="cmp-m">'+esc(n.texte)+'</p>'});
@@ -381,7 +383,7 @@ document.getElementById("res").addEventListener("click",function(e){var b=e.targ
 function reveal(it){requestAnimationFrame(function(){var r=it.getBoundingClientRect(),vh=window.innerHeight,c=document.querySelector(".ctx"),top=c?Math.max(0,c.getBoundingClientRect().bottom):0,dy=0;
  if(r.top<top+12)dy=r.top-top-12;else if(r.bottom>vh-8)dy=Math.min(r.bottom-vh+16,r.top-top-12);
  if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:CALM?"auto":"smooth"})})}
-(function(){var q=document.getElementById("q"),x=document.getElementById("qx");var sync=function(){x.hidden=!q.value};q.addEventListener("input",function(){sync();render()});x.addEventListener("click",function(){q.value="";sync();render();q.focus()});q.addEventListener("keydown",function(e){if(e.key==="Escape"&&q.value){q.value="";sync();render()}});sync()})();
+(function(){var q=document.getElementById("q"),x=document.getElementById("qx");var sync=function(){x.hidden=!q.value};q.addEventListener("input",function(){sync();render()});x.addEventListener("click",function(){q.value="";sync();render();q.focus()});q.addEventListener("keydown",function(e){if(e.key==="Escape"&&q.value){q.value="";sync();render()}else if(e.key==="Enter"&&!e.isComposing&&nz(q.value)){e.preventDefault();toSearch()}});sync()})();
 /* Petit écran : texte d’exemple raccourci, sans les exemples de noms. */
 (function(){var q=document.getElementById("q"),long=q.placeholder,mq=window.matchMedia&&window.matchMedia("(max-width: 560px)");if(!mq)return;var set=function(){q.placeholder=mq.matches?q.getAttribute("data-short"):long};set();if(mq.addEventListener)mq.addEventListener("change",set)})();
 /* Infobulle des onglets (HDJ, EM…) : placée hors de la barre, qui défile et couperait une infobulle CSS. */
@@ -396,6 +398,9 @@ function flabels(){var p=[];if(S.cl)p.push(S.cl);else if(S.etab&&EN[S.etab])p.pu
 function fsum(){var p=flabels(),e=document.getElementById("fsum");e.innerHTML=p.length?p.map(function(t){return'<span>'+esc(t)+'</span>'}).join(""):'<span class="none">Aucun filtre</span>'}
 /* Garde assez de hauteur sous la liste pour que la page puisse rester (ou aller) à la position y. */
 function room(y){var w=document.querySelector(".work"),need=y+window.innerHeight-document.documentElement.scrollHeight;if(need>0)w.style.minHeight=(w.offsetHeight+need)+"px"}
+/* Entrée dans la recherche par nom : le champ de recherche arrive en haut de l’écran (sous la barre réduite si elle est là), types et résultats dessous. Le curseur reste dans le champ, sauf sur écran tactile (ferme le clavier). */
+function toSearch(){var q=document.getElementById("q"),c=document.querySelector(".ctx"),y=Math.max(0,q.closest(".search").getBoundingClientRect().top+window.scrollY-Math.max(0,CMP&&c?c.getBoundingClientRect().bottom:0)-10);
+ if(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches)q.blur();room(y);window.scrollTo({top:y,behavior:CALM?"auto":"smooth"})}
 function toResults(){var t=document.querySelector(".ts-inline");room(t.getBoundingClientRect().top+window.scrollY-80);t.scrollIntoView({behavior:CALM?"auto":"smooth",block:"start"})}
 function fold(on){var pn=document.getElementById("panel");pn.classList.toggle("folded",on);document.getElementById("fold").setAttribute("aria-expanded",String(!on));document.getElementById("unfold").setAttribute("aria-expanded",String(!on));if(on){toResults();document.getElementById("unfold").focus({preventScroll:true})}else{pn.scrollIntoView({behavior:CALM?"auto":"smooth",block:"start"});document.getElementById("fold").focus({preventScroll:true})}}
 document.getElementById("fold").onclick=function(){if(!ready()){toResults();document.getElementById("res-title").focus({preventScroll:true});return}compact(true,"go")};document.getElementById("unfold").onclick=function(){compact(false)};
@@ -403,7 +408,7 @@ if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unf
 document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
 /* cmp.json : sans lui, les fiches CMP gardent leur affichage simple. */
-var CMP_LOAD=fetch("./cmp.json?v=20261228-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
+var CMP_LOAD=fetch("./cmp.json?v=20261228-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
 fetch("./dispositifs.json?v=20261228-4").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return CMP_LOAD.then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
