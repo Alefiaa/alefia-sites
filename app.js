@@ -13,14 +13,14 @@ var COM_SECT={"V": "Cailloux-sur-Fontaines|Colombier-Saugnieu|Fleurieu-sur-Saôn
 Object.keys(COM_SECT).forEach(function(z){COM_SECT[z].split("|").forEach(function(c){if(!COM.some(function(x){return comKey(x[0])===comKey(c)}))COM.push([c,z])})});
 var AGES=[["E","Enfant","0-11 ans"],["A","Ado","12-17 ans"],["J","Jeune adulte","18-25 ans"],["D","Adulte","26-64 ans"],["S","Personne âgée","65 ans et plus"]];
 var MODES=[["a","Ambulatoire","Ambulatoire, hôpital de jour, équipes mobiles"],["h","Hospitalisation","Hospitalisation temps plein"]];
-var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["g","Agitation",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Etudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true],["l","LGBT+",null,true],["v","VIF","Violences intrafamiliales",true]];
+var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["b","Border","Trouble de la personnalité borderline"],["w","Travail",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Etudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true],["l","LGBT+",null,true],["v","VIF","Violences intrafamiliales",true]];
 /* Données Notion : [nom, établissement, âges, modalité, objectif inutilisé, caractéristiques, territoire PDF ou proximité MDA, détail, téléphone, lien, vérifié ignoré, type, secteur Notion, liens multiples facultatifs, urgence]. */
 /* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 prise en charge rapide, 15 adressage. */
 var D=[];
 function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url]}):null,d.prise_en_charge_rapide?1:0,d.adressage||""]}
 var S={age:null,etab:null,zone:null,mode:[],spe:[]};
 /* Regroupement d’affichage des caractéristiques (interface seulement, pas une donnée Notion). */
-var SPE_GROUP={t:"r",g:"r",p:"c",y:"c",x:"c",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x",l:"x",v:"x"};
+var SPE_GROUP={t:"r",p:"c",y:"c",x:"c",b:"c",w:"x",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x",l:"x",v:"x"};
 var OPEN=null,TAB="all";
 function nz(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g,"'").trim()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -409,7 +409,7 @@ document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
 /* cmp.json : sans lui, les fiches CMP gardent leur affichage simple. */
 var CMP_LOAD=fetch("./cmp.json?v=20261228-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
-fetch("./dispositifs.json?v=20261228-4").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return CMP_LOAD.then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261228-5").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return CMP_LOAD.then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */
