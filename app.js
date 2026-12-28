@@ -192,10 +192,11 @@ var PDF_COPY={
 };
 function pdfUrl(u){return PDF_COPY[u]||u}
 /* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026.
-   Les deux PDF faits pour le site ne sont pas des copies : la note le dit (page extraite, flyer généré par IA). */
+   Les PDF faits pour le site ne sont pas des copies : la note le dit (page extraite, flyer généré par IA). */
 var PDF_SRC={
  "pdf/cadeo-numeros.pdf":["https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf","26/12/2026","Page 10 du livret « Offre de soins » du Vinatier, extraite le"],
- "pdf/flyer-mda-rhone.pdf":["https://mda69.fr/","26/12/2026","Flyer non officiel, généré par IA à partir du site de la MDA, le"]
+ "pdf/flyer-mda-rhone.pdf":["https://mda69.fr/","26/12/2026","Flyer non officiel, généré par IA à partir du site de la MDA, le"],
+ "pdf/flyer-mda-arbresle.pdf":["https://www.instagram.com/p/DeRhrQcCPnC/","28/12/2026","Flyer non officiel, généré par IA à partir de la publication Instagram d’Info Jeunes Pays de L’Arbresle, le"]
 };
 Object.keys(PDF_COPY).forEach(function(o){PDF_SRC[PDF_COPY[o]]=[o,"27/12/2026",""]});
 /* Attributs du lien vers un PDF du site : classe « pdf » (visionneuse), titre, original, date, note. */
@@ -312,7 +313,7 @@ document.getElementById("fold").onclick=function(){if(!ready()){toResults();docu
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
 document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
-fetch("./dispositifs.json?v=20261227-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261228-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */

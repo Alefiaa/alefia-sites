@@ -671,7 +671,16 @@
         "Maison des adolescents"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
+      "liens": [
+        {
+          "libelle": "Page du service",
+          "url": "https://www.instagram.com/p/DeRhrQcCPnC/?img_index=1"
+        },
+        {
+          "libelle": "Flyer non officiel (généré par IA)",
+          "url": "pdf/flyer-mda-arbresle.pdf"
+        }
+      ],
       "prise_en_charge_rapide": true
     },
     {
