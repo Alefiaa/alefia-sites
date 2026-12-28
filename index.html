@@ -42,7 +42,7 @@ header{padding-top:16px}
 header h1{margin:0;line-height:0}
 header .wm{flex:none;width:clamp(220px,28vw,340px);align-self:center}
 header .wm svg{display:block;width:100%;height:auto}
-.disc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 0;padding:0 4px;font-size:.875rem;line-height:1.45;color:var(--mu)}
+.disc{display:flex;align-items:center;gap:4px 10px;margin:10px 0 0;padding:0 4px;font-size:.875rem;line-height:1.45;color:var(--mu)}
 .disc svg{flex:none;color:var(--ac)}
 .disc b{color:var(--tx)}
 .disc .u15{padding:1px 10px;border:1.5px solid var(--rd);border-radius:999px;color:var(--rd);font-size:.82rem;font-weight:700;white-space:nowrap}
@@ -70,8 +70,10 @@ header .wm svg{display:block;width:100%;height:auto}
 @media (max-width:760px){
  .card{flex-direction:column;gap:10px;padding:14px 16px 12px}
  header .wm{align-self:flex-start;width:min(280px,100%)}
- .hside{flex-direction:row;flex-wrap:wrap;align-items:center;margin-left:0}
- .disc{align-items:flex-start;flex-wrap:nowrap;margin-top:14px}
+ /* Bouton carte et date sur une seule ligne ; date sur deux lignes, à gauche, pour ne pas passer sous le bouton Jeux */
+ .hside{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin-left:0}.hside .map{padding:0 14px 0 10px}
+ .hside .last-update{white-space:normal;font-size:.74rem;line-height:1.35}.hside .last-update time{display:block;white-space:nowrap}
+ .disc{align-items:flex-start;margin-top:14px}
  .disc svg{margin-top:2px}
  .games{right:-8px;bottom:-20px}
  .disc{padding-right:40px}
@@ -429,6 +431,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .go-n{display:block}
  .line,.sit,.grp{grid-template-columns:minmax(0,1fr);gap:8px}.sit>.lab,.grp>p{padding-top:0}.sit>.lab,.sit-q,#spe{grid-column:1;grid-row:auto}#etab .com-field{width:100%;flex:1 1 100%}.sit-q .qbox input{min-height:44px;font-size:.95rem}
  .line>.seg{justify-self:stretch}
+ /* Les trois secteurs sur une seule ligne (dès 360 px de large) */
+ #etab{gap:10px 6px}#etab .ch{padding:0 8px;white-space:nowrap}
  #go-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .panel-go button::after{content:"Voir"}
  .panel.folded .line,.panel.folded .sit,.panel.folded .panel-go,.panel.folded #rs{display:none}
@@ -437,6 +441,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .panel.folded .unfold{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ac);border-radius:999px;background:#fff;color:var(--ac);font-weight:700;cursor:pointer}
  .panel-top{flex-wrap:wrap}
 }
+@media (max-width:340px){.hside{flex-wrap:wrap}.hside .last-update{white-space:nowrap}.hside .last-update time{display:inline}}
+@media (max-width:380px){#etab .ch{padding:0 6px;font-size:.82rem}}
 @media (max-width:560px){
  #tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
  #tabs.end{-webkit-mask-image:none;mask-image:none}
@@ -485,7 +491,7 @@ body.compact header{padding-top:80px}
 <nav aria-label="Liens utiles">
 <a class="map pdf" href="pdf/carte-secteurs.pdf" data-t="Carte des secteurs" data-o="https://www.ch-le-vinatier.fr/documents/Documents/03_le_vinatier/organisation/organisation_polaire/SANTE_MENTALE_RHONE_JANVIER_2021.pdf" data-d="28/12/2026" target="_blank" rel="noopener"><svg class="secmap" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="secmap-a"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/></clipPath></defs><g clip-path="url(#secmap-a)" stroke="none"><path fill="#6d3bbd" d="M2 2h7v20H2z"/><path fill="#58b1be" d="M9 2h6v20H9z"/><path fill="#f39000" d="M15 2h7v20h-7z"/></g><g class="kl" stroke-width="3"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></g><g stroke="currentColor" stroke-width="2"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></g></svg>Carte des secteurs</a>
 </nav>
-<div class="last-update">Dernière mise à jour : <time datetime="2026-12-28">28/12/2026</time></div>
+<div class="last-update">Dernière mise à jour&nbsp;: <time datetime="2026-12-28">28/12/2026</time></div>
 </div>
 <div class="games" id="games">
 <button type="button" class="joy" id="joy" aria-expanded="false" aria-controls="gmenu" aria-label="Jeux" title="Jeux"><span><svg aria-hidden="true" width="25" height="25" viewBox="3 2 58 60"><defs>
@@ -606,6 +612,6 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConnected)from.focus();from=null});
 }
 </script>
-<script src="./app.js?v=20261228-1"></script>
+<script src="./app.js?v=20261228-2"></script>
 </body>
 </html>
