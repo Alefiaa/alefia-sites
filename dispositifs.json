@@ -2888,8 +2888,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "",
-        "libelles": []
+        "codes": "tx",
+        "libelles": [
+          "TS/IS",
+          "Thymique/Anxieux"
+        ]
       },
       "territoire": "",
       "details": "Neuromodulation transcrânienne (tDCS) et stimulation magnétique transcrânienne (rTMS), au sein du service des urgences psychiatriques. Pas de contact propre publié : secrétariat de l'unité psychiatrique de crise 04 72 11 00 75. Pavillon M, Hôpital Edouard Herriot.",
@@ -2900,7 +2903,7 @@
       "types": [
         "Hôpital de jour"
       ],
-      "secteur": "",
+      "secteur": "Hors secteur",
       "liens": [],
       "prise_en_charge_rapide": false
     },
