@@ -29,6 +29,7 @@ main.scene>*:not(.bulle-vue){position:relative;z-index:1}
 .sat strong{font-size:calc(var(--d)*.2);font-weight:800;line-height:1.05;color:#4C1D95;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sat>span{font-size:max(12px,calc(var(--d)*.105));font-weight:600;line-height:1.15}
 .sat>svg{width:calc(var(--d)*.27);height:calc(var(--d)*.27)}
+.attend .sat{animation-play-state:paused}
 @keyframes flotte{from{translate:0 -5px}to{translate:0 5px}}
 @media(prefers-reduced-motion:reduce){.sat{animation:none}}
 

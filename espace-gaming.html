@@ -40,11 +40,16 @@ main{position:fixed;inset:0;overflow:hidden}
 .bientot .nom{background:#5B5B66;cursor:pointer}
 .bientot:hover .nom,.bientot:focus-visible .nom{background:#454550}
 /* La bulle éclate, puis le jeu s'ouvre. */
-.gouttes{position:absolute;inset:-6%;border-radius:50%;border:5px dotted #fff;opacity:0}
+.gouttes{position:absolute;inset:-6%;background:var(--gouttes) center/100% 100%;opacity:.004}
+/* calques prêts avant le premier clic : pas d'à-coup quand la bulle éclate */
+.film,.perso,.nom,.gouttes,.retour{will-change:transform,opacity}
 .bulle.eclate .film{transform:scale(1.32);opacity:0;transition:transform .2s ease-out,opacity .2s ease-out}
 .bulle.eclate .perso{transform:scale(1.25)}
 .bulle.eclate .gouttes{animation:gouttes .42s ease-out}
 @keyframes gouttes{0%{opacity:.95;transform:scale(.92)}100%{opacity:0;transform:scale(1.28)}}
+/* Le jeu, dans un cadre au-dessus du décor ; .01 et non 0 : il est déjà dessiné quand il apparaît, donc sans à-coup */
+.jeu{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:10;opacity:.01;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;background:#9486de}
+.jeu.vu{pointer-events:auto}
 /* Plongée dans la bulle choisie : le reste s'efface. */
 main{transform-origin:0 0;will-change:transform} /* calque prêt d'avance : rien à refaire au moment du clic */
 main.plonge{pointer-events:none}
@@ -59,7 +64,6 @@ main.plonge{pointer-events:none}
 <link rel="prefetch" href="./onlydown.html">
 </head>
 <body>
-<script src="./espace/entree.js"></script>
 <main id="scene">
 <h1 class="sr">Espace gaming</h1>
 <canvas id="ciel" aria-hidden="true"></canvas>
@@ -69,7 +73,7 @@ main.plonge{pointer-events:none}
 <button class="bulle bientot" id="runner" type="button" style="--d:200px"><span class="corps"><img class="perso" src="./espace/runner-gris.webp" alt=""><img class="fumee" src="./espace/fumee.webp" alt=""><img class="fumee" src="./espace/fumee.webp" alt=""><img class="film" src="./espace/bulle-grise.webp" alt=""></span><span class="nom">Craving rex</span></button>
 <p class="sr" id="annonce" role="status"></p>
 </main>
-<script src="./espace/fondu.js"></script>
+<script src="./espace/fondu.js?v=3"></script>
 <noscript><style>.bulle{position:relative;display:inline-block;margin:60vh 1% 0;--d:min(26vw,220px)!important}#ciel{display:none}main{overflow:auto;background:#9486de url(./espace/secours-ordi.webp) center/cover}</style></noscript>
 <script>
 (()=>{
@@ -79,16 +83,23 @@ const SPEED=[14,34],      // vitesse de flottement des bulles, px/s (mini, maxi)
  THROW=1500,              // vitesse maximale d'une bulle lancée, px/s
  CLICK=7,                 // au-delà de ce déplacement (px), c'est un déplacement et non un clic
  POP=240,                 // la bulle éclate, puis le zoom part après ce délai, ms
- DEPART=620,             // le jeu est demandé après ce temps de zoom, ms (le zoom continue ensuite)
+ DEPART=620,              // le jeu apparaît au plus tôt après ce temps de zoom, ms (le zoom continue ensuite)
+ FONDU=700,               // apparition du jeu, ms
+ RETOUR=900,              // retour du jeu dans sa bulle, ms
+ ARRIVEE=1.15,            // instant du zoom d'où part ce retour, s
  SOON=2200,               // durée du message « Coming soon… » d'un jeu pas encore publié, ms
  FUMEE=[.16,-.23],        // rotation des deux couches de fumée de la bulle grise, rad/s
- ECLAT=200,               // appareil lent : le jeu est demandé après ce délai, sans zoom, ms
+ ECLAT=200,               // appareil lent : le jeu apparaît après ce délai, sans zoom, ms
  HOLD=450;                // appui plus long (ms) : la bulle est tenue, le jeu ne s'ouvre pas
 // Départ : centre x, y et diamètre, sur 1440 × 900 (ordinateur) et 390 × 844 (téléphone)
 const START={
  ordi:{w:1440,h:900,snake:[330,690,236],onlydown:[830,690,236],runner:[1085,166,236],petites:[[560,210,74],[655,120,34],[600,800,46],[1010,610,30],[1330,640,96]]},
  tel:{w:390,h:844,snake:[122,408,164],onlydown:[284,545,164],runner:[112,690,164],petites:[[330,370,38],[212,600,22],[335,740,60]]}};
 
+// Ouvert dans le cadre invisible de l'accueil (espace/entree.js) : tout se prépare, puis attend le signal `entre`
+let dedans=false;try{dedans=parent!==window&&!!parent.document.getElementById('joy')}catch(e){}
+let attente=dedans,zoomAccueil=null;
+const va=u=>{(dedans?parent:window).location.href=u};
 const $=id=>document.getElementById(id),scene=$('scene'),RM=matchMedia('(prefers-reduced-motion:reduce)'),TEL=matchMedia('(max-aspect-ratio:3/4)');
 const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let W=innerWidth,H=innerHeight;
@@ -142,53 +153,59 @@ function step(dt){
 
 // ---------- Attraper, déplacer, lancer, ouvrir ----------
 const plain=e=>!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey);
-// Ouverture : la bulle éclate, la vue zoome vers le personnage libéré ; le jeu est demandé en plein mouvement,
-// et sa page poursuit le même zoom pendant le fondu (espace/fondu.js).
-let zoomId=0,fige=false,plongee=null;
-const page=b=>b.el.getAttribute('href').slice(1);
-// Image du décor tel qu'il sera au moment du départ, préparée pendant l'éclatement. Elle est composée et compressée dans un
-// fil à part (relire la carte graphique ici figerait la bulle en plein éclat) ; à défaut, sur place.
-function compose(c,p,I,V,W,H,q){const g=c.getContext('2d');
- g.setTransform(V.s*q,0,0,V.s*q,V.X*q,V.Y*q);g.fillStyle='#9486de';g.fillRect(0,0,W,H);if(I.ciel)g.drawImage(I.ciel,0,0,W,H);
- for(const o of p){g.save();g.translate(o.x,o.y);if(o.sq>.004){g.rotate(o.sa);g.scale(1+o.sq,1-o.sq*.8);g.rotate(-o.sa)}
-  g.globalAlpha=o.o;if(o.i){const D=o.r*2*(o.gris?1:o.vise?.8:.64);g.drawImage(I[o.i],-D/2,-D/2,D,D)}
-  if(o.gris)for(const a of o.fum){g.save();g.rotate(a);g.drawImage(I.fumee,-o.r,-o.r,o.r*2,o.r*2);g.restore()}if(!o.vise)g.drawImage(o.gris?I.gris:I.film,-o.r,-o.r,o.r*2,o.r*2);g.restore()}}
-let fil=null,recu=null;
-async function atelier(){if(fil||!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap)return;
- try{const I={film:await createImageBitmap(await img('./espace/bulle.webp')),gris:await createImageBitmap(await img('./espace/bulle-grise.webp')),fumee:await createImageBitmap(await img('./espace/fumee.webp'))};for(const b of games)I[b.key]=await createImageBitmap(await img(b.el.querySelector('.perso').src));
-  const w=new Worker(URL.createObjectURL(new Blob([compose+`;let I;onmessage=async e=>{const d=e.data;if(d.I){I=d.I;return}
-   try{const c=new OffscreenCanvas(Math.round(d.W*d.q),Math.round(d.H*d.q));compose(c,d.p,{...I,ciel:d.ciel},d.V,d.W,d.H,d.q);
-    postMessage(new FileReaderSync().readAsDataURL(await c.convertToBlob({type:'image/jpeg',quality:.86})))}catch(x){postMessage('')}}`],{type:'text/javascript'})));
-  w.onmessage=e=>recu&&recu(e.data);w.onerror=()=>{fil=null;recu&&recu('')};w.postMessage({I});fil=w}catch(e){}}
-async function shoot(b,z){try{
- const V=alefiaZoom.vue(z,z.ta),q=Math.min(2,Math.sqrt(1.4e6/(W*H))),p=[...small.map(o=>({x:o.x,y:o.y,r:o.r,o:.85})),...[...games.filter(k=>k!==b),b].map(o=>({x:o.x,y:o.y,r:o.r,sq:o.sq,sa:o.sa,i:o.key,gris:o.soon,fum:FUMEE.map(v=>o.t*v),vise:o===b,o:1}))];
- let data='';sky(clock);
- if(fil){const ciel=ready?await createImageBitmap(cv):null;data=await new Promise(r=>{recu=r;fil.postMessage({p,V,W,H,q,ciel},ciel?[ciel]:[])})}
- if(!data){sky(clock);const c=document.createElement('canvas'),I={film:b.el.querySelector('.film'),gris:document.querySelector('.bientot .film'),fumee:document.querySelector('.fumee'),ciel:ready?cv:null};for(const g of games)I[g.key]=g.el.querySelector('.perso');
-  c.width=Math.round(W*q);c.height=Math.round(H*q);compose(c,p,I,V,W,H,q);data=c.toDataURL('image/jpeg',.86)}
- sessionStorage.setItem('alefia-fondu',JSON.stringify({...z,page:page(b),img:data}))}catch(e){}}
+// Le jeu s'ouvre dans un cadre par-dessus l'espace gaming, sans changer de page (le navigateur figerait l'image) :
+// la bulle éclate, la vue zoome vers le personnage libéré, le jeu se charge pendant ce temps puis apparaît en fondu.
+// Retour : le chemin inverse, le jeu rétrécit jusque dans sa bulle. L'adresse suit (histoire), F5 et liens directs marchent.
+let fige=false,jeu=null; // jeu : {b, f cadre, z zoom, an animation du décor, t0, vu, fin}
+const page=b=>b.el.getAttribute('href'),haut=()=>dedans?parent:window,NOM=document.title,titre=t=>{haut().document.title=t};
 // jeu pas encore publié : le nom laisse place au message, puis revient
 function bientot(b){const n=b.el.querySelector('.nom'),nom=n.dataset.nom||(n.dataset.nom=n.textContent),dire=t=>{n.textContent=t;b.half=Math.max(b.r,n.offsetWidth/2+4);keep(b);show()};
  clearTimeout(b.msg);dire('Coming soon…');$('annonce').textContent=nom+' : coming soon…';b.msg=setTimeout(()=>{dire(nom);$('annonce').textContent=''},SOON)}
-function open(b){if(b.soon)return bientot(b);if(games.some(g=>g.gone))return;b.gone=true;
- if(RM.matches){location.href=b.el.href;return}
- // appareil lent : la bulle éclate et le jeu s'ouvre aussitôt, sans zoom ni fondu
- if(lent){fige=true;b.el.classList.add('visee','eclate');const id=++zoomId;setTimeout(()=>{if(id===zoomId)location.href=b.el.href},ECLAT);return}
- // le décor se fige : l'image transmise au jeu est exactement celle de l'écran
- fige=true;b.el.classList.add('visee','eclate');scene.classList.add('plonge');
- const id=++zoomId,z={x:b.x,y:b.y,W,H,t0:alefiaZoom.now()+POP,ta:DEPART/1000};let n=0,left=false,photo=false;
- const frame=()=>{if(id!==zoomId)return;const t=(alefiaZoom.now()-z.t0)/1000;
-  if(++n===3)shoot(b,z).then(()=>photo=true);
-  // la photo est prête bien avant ; au pire on l'attend un peu, le zoom continue
-  if(!left&&t>=z.ta&&(photo||t>z.ta+.5)){left=true;location.href=b.el.href}else if(!left)requestAnimationFrame(frame)};
- plongee=alefiaZoom.jouer(scene,z);requestAnimationFrame(frame)}
-function reset(){zoomId++;fige=false;if(plongee){plongee.cancel();plongee=null}scene.classList.remove('plonge');games.forEach(b=>{b.gone=false;b.held=false;b.slow=1;b.el.classList.remove('eclate','visee')})}
+// cadre du jeu ; préparé d'avance quand la souris s'arrête sur la bulle (amorce), pour que le clic ne coûte rien
+function cadre(b){const f=document.createElement('iframe');f.className='jeu';f.title=b.el.querySelector('.nom').textContent;f.tabIndex=-1;f.src=page(b);
+ f.charge=new Promise(r=>f.onload=r);document.body.appendChild(f);return f}
+let avance=null; // {b, f} : un seul jeu préparé à la fois
+function amorce(b){if(b.soon||jeu||RM.matches||attente||avance&&avance.b===b)return;if(avance)avance.f.remove();avance={b,f:cadre(b)}}
+// souris partie ailleurs : le jeu préparé pour rien est retiré
+function oublie(b){clearTimeout(b.vise);b.vise=setTimeout(()=>{if(avance&&avance.b===b){avance.f.remove();avance=null}},5000)}
+function open(b,dejaAdresse){if(b.soon)return bientot(b);if(jeu)return;
+ if(RM.matches){va(b.el.href);return}
+ fige=true;b.gone=true;b.held=false;b.el.classList.remove('tenue');b.el.classList.add('visee','eclate');scene.classList.add('plonge');
+ let f;if(avance&&avance.b===b)f=avance.f;else{if(avance)avance.f.remove();f=cadre(b)}avance=null;
+ const j=jeu={b,f,z:{x:b.x,y:b.y,W,H},vu:false,t0:performance.now()+(lent?0:POP),an:null};
+ if(!dejaAdresse)haut().history.pushState({hub:1,jeu:b.key},'',page(b));
+ // appareil lent : pas de zoom, le jeu apparaît dès qu'il est prêt
+ if(!lent)j.an=alefiaZoom.jouer(scene,j.z,6000,p=>p*6,undefined,{delay:POP});
+ // jeu impossible à préparer ici : page ordinaire
+ const secours=()=>{if(jeu===j&&!j.fin)haut().location.reload()},garde=setTimeout(secours,6000);
+ (async()=>{await f.charge;const w=f.contentWindow;if(jeu!==j)return;if(!w.alefiaPret)return secours();await w.alefiaPret;clearTimeout(garde);if(jeu===j)w.document.documentElement.classList.remove('attend');
+  await new Promise(r=>setTimeout(r,(lent?ECLAT:DEPART)-(performance.now()-j.t0)));if(jeu!==j||j.fin)return;
+  j.vu=true;f.tabIndex=0;f.classList.add('vu');titre(w.document.title);w.focus();
+  j.fondu=f.animate([{opacity:.01},{opacity:1}],{duration:lent?180:FONDU,easing:'cubic-bezier(.35,0,.5,1)',fill:'both'});
+  j.fondu.onfinish=()=>{if(jeu===j)scene.style.visibility='hidden'}})()} // décor caché : plus rien à dessiner derrière le jeu
+function ferme(){const j=jeu;if(!j||j.fin)return;j.fin=true;const{b,f}=j,ms=lent?180:RETOUR;
+ f.style.pointerEvents='none';scene.style.visibility='';sky(clock);titre(NOM);
+ // le zoom repart de l'endroit où en est la vue (Retour pendant l'ouverture), ou du plein zoom, vers la bulle là où elle est
+ const T=lent?0:j.vu?ARRIVEE:clamp((performance.now()-j.t0)/1000,0,ARRIVEE),z={x:b.x,y:b.y,W,H},doux=p=>T*(1-p*p*(3-2*p));
+ if(j.an)j.an.cancel();if(!lent)j.an=alefiaZoom.jouer(scene,z,ms,doux);
+ const o=+getComputedStyle(f).opacity;if(j.fondu)j.fondu.cancel();
+ if(!lent){f.style.borderRadius='min(12vw,130px)';alefiaZoom.jouer(f,z,ms,doux,alefiaZoom.vue(z,T))}
+ f.animate(lent?[{opacity:o},{opacity:0}]:[{opacity:o},{opacity:o,offset:.18},{opacity:0,offset:.62},{opacity:0}],{duration:ms,fill:'both'});
+ // la bulle se reforme autour du personnage pendant que le jeu s'efface ; ensuite le décor se remet à bouger
+ setTimeout(()=>{if(jeu===j){b.el.classList.remove('eclate')}},ms*.5);
+ setTimeout(()=>{if(jeu!==j)return;ferme.a=performance.now();f.remove();if(j.an)j.an.cancel();jeu=null;reset();wake();rendu=true;b.el.focus({preventScroll:true,focusVisible:false});rendu=false;
+  const v=attendu;attendu=null;if(v)open(v,true)},ms+20)}
+ferme.a=-1e4; // heure de la dernière fermeture
+let attendu=null,rendu=false; // rendu : la bulle reprend le focus après un jeu, sans s'arrêter ni recharger ce jeu
+// l'adresse a changé (Retour, Avancer) : key est le jeu à montrer, ou null
+function montreJeu(key){const b=games.find(g=>g.key===key&&!g.soon);if(jeu&&!(b&&jeu.b===b&&!jeu.fin)){attendu=b||null;ferme()}else if(!jeu&&b)open(b,true)}
+function reset(){if(jeu)return;fige=false;scene.style.visibility='';scene.classList.remove('plonge');games.forEach(b=>{b.gone=false;b.held=false;b.slow=1;b.el.classList.remove('eclate','visee')})}
 for(const b of games){const el=b.el;let sx,sy,ox,oy,t0,moved=false,id=null;
  el.addEventListener('dragstart',e=>e.preventDefault());
  el.addEventListener('contextmenu',e=>{if(b.held)e.preventDefault()});
- el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')b.slow=.25});
- el.addEventListener('pointerleave',()=>b.slow=1);
- el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))b.slow=0});el.addEventListener('blur',()=>b.slow=1);
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){b.slow=.25;clearTimeout(b.vise);if(performance.now()-ferme.a>400)b.vise=setTimeout(()=>amorce(b),90)}}); // pas juste après un jeu, la souris encore posée sur sa bulle
+ el.addEventListener('pointerleave',()=>{b.slow=1;oublie(b)});
+ el.addEventListener('focus',()=>{if(!rendu&&el.matches(':focus-visible')){b.slow=0;amorce(b)}});el.addEventListener('blur',()=>b.slow=1);
  el.addEventListener('pointerdown',e=>{if(e.button||!plain(e)||b.gone||id!==null)return;id=e.pointerId;el.setPointerCapture(id);sx=e.clientX;sy=e.clientY;ox=b.x-sx;oy=b.y-sy;b.tx=b.x;b.ty=b.y;t0=performance.now();moved=false;b.held=true;el.classList.add('tenue');wake()});
  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)>CLICK)moved=true;if(moved){b.tx=e.clientX+ox;b.ty=e.clientY+oy}});
  const drop=e=>{if(e.pointerId!==id)return;id=null;b.held=false;el.classList.remove('tenue');if(e.type==='pointercancel'||performance.now()-t0>HOLD)moved=true;
@@ -196,17 +213,16 @@ for(const b of games){const el=b.el;let sx,sy,ox,oy,t0,moved=false,id=null;
  el.addEventListener('pointerup',drop);el.addEventListener('pointercancel',drop);
  el.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();if(e.detail===0||!moved)open(b);moved=false});
 }
-// retour depuis un jeu : les bulles éclatées se reforment
 addEventListener('pageshow',()=>{reset();wake()});
 
 // ---------- Nébuleuse et texte (WebGL) ----------
 const cv=$('ciel');let gl=null,U,tex=null,loaded='',ready=false,k=1;
 // Appareil trop lent pour le décor animé (voir juge) : image fixe et jeux ouverts sans zoom, retenu jusqu'à la fermeture de l'onglet
 let lent=false;try{lent=sessionStorage.getItem('alefia-lent')==='1'}catch(e){}
-function ralenti(){lent=true;try{sessionStorage.setItem('alefia-lent','1')}catch(e){}fixed(true)}
+function ralenti(fondu=true){lent=true;try{sessionStorage.setItem('alefia-lent','1')}catch(e){}if(fondu)fixed(true)}
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform vec2 R;uniform float T;uniform sampler2D F,X;uniform vec2 FA;uniform vec4 B;uniform float K,A;
+uniform vec2 R;uniform float T;uniform sampler2D F,X;uniform vec2 FA;uniform vec4 B;uniform float K,A,Z;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 // courant sans source ni puits : le gaz tourne sans s'accumuler
@@ -219,7 +235,7 @@ void main(){
  // le fond : la vue dérive lentement dans la nébuleuse (A : le mouvement s'installe à l'arrivée) ;
  // deux copies du gaz emportées par le courant, fondues l'une dans l'autre
  vec2 c=(px/R-.5);float ra=R.x/R.y;vec2 q=ra>FA.x?vec2(c.x,c.y*FA.x/ra):vec2(c.x*ra/FA.x,c.y);
- q=q*(1.-A*(.095+.025*sin(T*.083)))+.5+A*vec2(sin(T*.071)*.030,cos(T*.057)*.028);
+ q=q*(Z-A*.025*sin(T*.083))+.5+A*vec2(sin(T*.071)*.030,cos(T*.057)*.028);
  vec2 sp=vec2(FA.x,1.),v=A*(flow(q*sp*2.6+T*.012)*.6+flow(q*sp*6.+9.-T*.02)*.22);
  float a=fract(T/16.),b=fract(T/16.+.5),m=abs(a*2.-1.);
  vec3 col=mix(fond(q+v*(a-.5)*.085/sp),fond(q+v*(b-.5)*.085/sp),m);
@@ -243,13 +259,13 @@ function fixed(doux){gl=null;ready=false;if(!doux){scene.classList.add('fixe');c
 function init(){if(lent)return fixed();
  // failIfMajorPerformanceCaveat : pas de décor animé si le navigateur devait le calculer sans carte graphique
  try{gl=cv.getContext('webgl',{failIfMajorPerformanceCaveat:true,alpha:false,antialias:false,powerPreference:'low-power'})}catch(e){}
- if(!gl){lent=true;return fixed()}
+ if(!gl){ralenti(false);return fixed()}
  const nom=gl.getExtension('WEBGL_debug_renderer_info');
  if(/llvmpipe|softpipe|swiftshader|software|basic render/i.test(gl.getParameter(nom?nom.UNMASKED_RENDERER_WEBGL:gl.RENDERER)))return ralenti();
  const P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return fixed()}gl.attachShader(P,o)}
  gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return fixed();gl.useProgram(P);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const p=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
- U={};for(const n of['R','T','F','X','FA','B','K','A'])U[n]=gl.getUniformLocation(P,n);gl.uniform1i(U.F,0);gl.uniform1i(U.X,1)}
+ U={};for(const n of['R','T','F','X','FA','B','K','A','Z'])U[n]=gl.getUniformLocation(P,n);gl.uniform1i(U.F,0);gl.uniform1i(U.X,1)}
 const img=s=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=s});
 async function load(){if(!gl)return;const m=TEL.matches?'tel':'ordi';if(loaded===m)return;loaded=m;
  try{const im=await Promise.all([img(`./espace/${m}-fond.webp`),img(`./espace/${m}-texte.webp`)]);if(loaded!==m||!gl)return;
@@ -259,11 +275,18 @@ async function load(){if(!gl)return;const m=TEL.matches?'tel':'ordi';if(loaded==
   tex.m=m;ready=true;cv.classList.add('ok')}catch(e){fixed()}}
 // définition du dessin : au plus 1,5 pixel par point, moins si l'appareil peine
 function size(){const d=Math.min(devicePixelRatio||1,1.5)*k;cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
-function sky(t){if(!gl||!ready)return;const s=cv.width/W,o=tex.m==='ordi',f=o?Math.min(W/1440,H/900*1.15):Math.min(W/390,H/844*1.15);
- gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform1f(U.K,s);gl.uniform1f(U.A,elan*elan*(3-2*elan));gl.uniform2f(U.FA,o?1.6:390/844,0);
- if(o)gl.uniform4f(U.B,W/2*s,H*.5055*s,1440*f*s,410*f*s);else gl.uniform4f(U.B,W/2*s,(H*.03+165*f)*s,390*f*s,340*f*s);
+function sky(t){if(!gl||!ready)return;
+ // ouvert depuis l'accueil, le fond et le titre poursuivent son zoom ; sinon le fond avance seul
+ const A=elan*elan*(3-2*elan),z=zoomAccueil?1/zoomAccueil():1-.095*A,g=zoomAccueil?.905/z:1,s=cv.width/W,o=tex.m==='ordi',f=o?Math.min(W/1440,H/900*1.15):Math.min(W/390,H/844*1.15);
+ gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform1f(U.K,s);gl.uniform1f(U.A,A);gl.uniform1f(U.Z,z);gl.uniform2f(U.FA,o?1.6:390/844,0);
+ if(o)gl.uniform4f(U.B,W/2*s,H*(.5+.0055*g)*s,1440*f*s*g,410*f*s*g);else gl.uniform4f(U.B,W/2*s,(H/2+(H*.03+165*f-H/2)*g)*s,390*f*s*g,340*f*s*g);
  gl.drawArrays(gl.TRIANGLES,0,3)}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fixed()});
+
+// gouttelettes de l'éclatement : un anneau de points dessiné une fois pour toutes (un contour CSS en pointillés, calculé au clic, figeait l'image 0,1 à 0,2 s)
+{const c=document.createElement('canvas'),x=c.getContext('2d'),N=88;c.width=c.height=560;x.fillStyle='#fff';
+ for(let i=0;i<N;i++){const a=i/N*6.2832;x.beginPath();x.arc(280+274*Math.cos(a),280+274*Math.sin(a),5.2,0,7);x.fill()}
+ scene.style.setProperty('--gouttes',`url(${c.toDataURL()})`)}
 
 // ---------- Boucle ----------
 let last=0,raf=0,clock=rand(0,40),elan=0,bride=false;
@@ -280,13 +303,23 @@ function juge(raw){if(!ready||bride||raw>1)return;if(++nb<=4)return; // premièr
   const px=cv.width*cv.height;if(px>1.4e6&&k===1){k=Math.sqrt(1e6/px);size();sky(clock)}else ralenti()}}
 function loop(now){raf=0;const raw=(now-last)/1000;last=now;const dt=clamp(raw,.001,.05);if(fige)return;clock+=dt;if(ready)elan=Math.min(1,elan+dt/5);step(dt);if(phase!==1)sky(clock);juge(raw);
  if(!document.hidden&&(!RM.matches||games.some(b=>b.held)))raf=requestAnimationFrame(loop)}
-function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+function wake(){if(!raf&&!attente){last=performance.now();raf=requestAnimationFrame(loop)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 function resize(){W=innerWidth;H=innerHeight;place(false);if(gl){size();sky(clock);load()}}
 addEventListener('resize',resize);
 function mode(){if(RM.matches)fixed();else{scene.classList.remove('fixe');cv.style.display='';if(!gl){loaded='';tex=null;init();size();load()}}wake()}
 RM.addEventListener('change',mode);
-place(true);mode();setTimeout(atelier,600);document.fonts&&document.fonts.ready.then(()=>place(false));
+place(true);mode();
+// Retour et Avancer, page ouverte seule (dans l'accueil, c'est espace/entree.js qui prévient) : jeu ouvert ou fermé ici ; toute autre adresse est rechargée
+if(!dedans)addEventListener('popstate',e=>{if(e.state&&e.state.jeu)montreJeu(e.state.jeu);else if(/espace-gaming\.html$/.test(location.pathname))montreJeu(null);else location.reload()});
+window.alefiaHub={jeu:montreJeu,retour:()=>haut().history.back()};
+if(dedans){cv.style.transition='none';document.querySelectorAll('a[href]').forEach(a=>a.target='_top');
+ document.querySelector('.retour').addEventListener('click',e=>{if(plain(e)){e.preventDefault();parent.history.back()}});
+ let chaud=false;Object.assign(alefiaHub,{lent:()=>lent,fixe:()=>scene.classList.contains('fixe'),
+  // prêt : image fixe, ou décor déjà dessiné une première fois
+  pret:()=>{if(ready&&!chaud){sky(clock);chaud=true}return chaud||scene.classList.contains('fixe')},
+  entre:z=>{zoomAccueil=z;attente=false;wake()}})}
+document.fonts&&document.fonts.ready.then(()=>place(false));
 })();
 </script>
 </body>
