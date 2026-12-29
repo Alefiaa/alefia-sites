@@ -1,6 +1,6 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
-  "genere_le": "2026-12-28",
+  "genere_le": "2026-12-29",
   "nombre": 63,
   "dispositifs": [
     {
@@ -15,7 +15,8 @@
           "Enfant",
           "Ado",
           "Jeune adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -31,8 +32,9 @@
         ]
       },
       "territoire": "",
-      "details": "3018 tous les jours de 9 h à 23 h. Tchat tous les jours de 9 h à 23 h, sur 3018.fr ou dans l’App 3018.",
+      "details": "Tous les jours, 9h-23h, par téléphone ou par tchat.",
       "telephone": "3018",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://3018.fr",
       "verifie": 1,
@@ -50,12 +52,12 @@
         "libelle": "Association d'utilité publique"
       },
       "ages": {
-        "codes": "EAJ",
+        "codes": "AJ",
         "libelles": [
-          "Enfant",
           "Ado",
           "Jeune adulte"
-        ]
+        ],
+        "precision": "12-25 ans"
       },
       "modalite": {
         "codes": "a",
@@ -71,8 +73,9 @@
         ]
       },
       "territoire": "",
-      "details": "12-25ans, 0800 235 236 tous les jours de 9 h à 23 h., Chat individuel tous les jours de 9 h à 22 h",
+      "details": "Tous les jours, 9h-23h. Tchat 9h-22h.",
       "telephone": "0 800 235 236",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://www.filsantejeunes.com/",
       "verifie": 1,
@@ -93,7 +96,8 @@
         "codes": "J",
         "libelles": [
           "Jeune adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -109,8 +113,9 @@
         ]
       },
       "territoire": "",
-      "details": "Ligne d'écoute de 21h à 2h30. En français : 0 809 104 104. En anglais : 0 809 104 105.",
-      "telephone": "0 809 104 104",
+      "details": "Ligne d’écoute de 21h à 2h30, en français ou en anglais.",
+      "telephone": "Français : 0 809 104 104 / Anglais : 0 809 104 105",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://www.nightline.fr/lyon",
       "verifie": 1,
@@ -135,7 +140,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -151,8 +157,9 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Annuaire des praticiens EMDR accrédités.",
       "telephone": "",
+      "mail": "",
       "adressage": "Non renseigné",
       "lien": "https://www.emdr-france.org/fr/annuaire-therapeutes-emdr",
       "verifie": 1,
@@ -175,11 +182,13 @@
         "libelle": "40 avenue Victor Hugo 69160 Tassin La Demi-Lune"
       },
       "ages": {
-        "codes": "EA",
+        "codes": "EAJ",
         "libelles": [
           "Enfant",
-          "Ado"
-        ]
+          "Ado",
+          "Jeune adulte"
+        ],
+        "precision": "0-25 ans"
       },
       "modalite": {
         "codes": "a",
@@ -196,8 +205,9 @@
         ]
       },
       "territoire": "",
-      "details": "Adressage non obligatoire. Dossier de 20 pages à remplir en ligne.",
+      "details": "Dys, TDAH, refus scolaire anxieux, haut potentiel, anxiété. Adressage non obligatoire, dossier de 20 pages à remplir en ligne. Payant.",
       "telephone": "04 81 09 90 00",
+      "mail": "maison.tassin@halppycare.fr",
       "adressage": "Non renseigné",
       "lien": "https://www.maison-halppy-care.fr/",
       "verifie": 0,
@@ -218,7 +228,8 @@
         "codes": "J",
         "libelles": [
           "Jeune adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -236,8 +247,9 @@
         ]
       },
       "territoire": "",
-      "details": "Adressage non obligatoire. Prise de rdv par le patient en ligne / téléphone.",
+      "details": "Étudiants. Suivi psy sans reste à charge. Adressage non obligatoire, rdv en ligne ou par téléphone.",
       "telephone": "04 82 91 02 20",
+      "mail": "",
       "adressage": "Non renseigné",
       "lien": "https://masante.universite-lyon.fr/sante-mentale/le-102-centre-de-sante/le-102-centre-de-sante-universite-de-lyon-357821.kjsp",
       "verifie": 1,
@@ -262,7 +274,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -278,9 +291,10 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Stress aigu ou stress post-traumatique. Évènement de moins d’un an : thérapie individuelle, 10 séances maximum (adultes et mineurs). Évènement plus ancien : thérapie de groupe (adultes seulement). Parcours dédiés : femmes victimes de violences, majeurs en situation de migration.",
       "telephone": "04 72 11 63 96",
-      "adressage": "Présentation spontanée si évènement < 1mois sinon adressage médical obligatoire",
+      "mail": "HEH.SecretariatCRP@chu-lyon.fr",
+      "adressage": "Appel du patient si évènement < 1 mois sinon demande par un professionnel",
       "lien": "https://www.chu-lyon.fr/centre-regional-du-psychotraumatisme-auvergne-rhone-alpes-crp",
       "verifie": 1,
       "types": [
@@ -302,7 +316,7 @@
         },
         {
           "libelle": "Guide après un évènement traumatique",
-          "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-crp.pdf"
+          "url": "https://www.chu-lyon.fr/sites/default/files/guide-personnes-vecu-evenement-traumatique-hcl.pdf"
         }
       ],
       "prise_en_charge_rapide": true
@@ -314,10 +328,11 @@
         "libelle": "Hôpital Femme Mère Enfant"
       },
       "ages": {
-        "codes": "A",
+        "codes": "E",
         "libelles": [
-          "Ado"
-        ]
+          "Enfant"
+        ],
+        "precision": "6-12 ans"
       },
       "modalite": {
         "codes": "h",
@@ -333,8 +348,9 @@
         ]
       },
       "territoire": "",
-      "details": "Service de psychopathologie de l'enfant et de l'adolescent (HFME) : 04 72 12 95 62 ou 04 72 35 75 94 (pas de numéro propre au secteur bleu sur le site des HCL).",
-      "telephone": "04 72 12 95 62",
+      "details": "Hospitalisation programmée en semaine : dépression, anxiété, TCA, troubles du comportement. Consultation de préadmission. Pas de suivi ambulatoire.",
+      "telephone": "04 72 12 95 62 / 04 72 35 75 94",
+      "mail": "",
       "adressage": "Non renseigné",
       "lien": "https://www.chu-lyon.fr/service-de-psychopathologie-du-developpement-de-lenfant-et-de-ladolescent",
       "verifie": 0,
@@ -356,7 +372,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": "10-15 ans"
       },
       "modalite": {
         "codes": "h",
@@ -375,8 +392,9 @@
         ]
       },
       "territoire": "",
-      "details": "Service de psychopathologie de l'enfant et de l'adolescent (HFME) : 04 72 12 95 62 ou 04 72 35 75 94 (pas de numéro propre au secteur vert sur le site des HCL).",
-      "telephone": "04 72 12 95 62",
+      "details": "Hospitalisation programmée en semaine : dépression, anxiété, TCA, troubles du comportement. Consultation de préadmission. Pas de suivi ambulatoire.",
+      "telephone": "04 72 12 95 62 / 04 72 35 75 94",
+      "mail": "",
       "adressage": "Non renseigné",
       "lien": "https://www.chu-lyon.fr/service-de-psychopathologie-du-developpement-de-lenfant-et-de-ladolescent",
       "verifie": 0,
@@ -399,7 +417,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -415,8 +434,9 @@
         ]
       },
       "territoire": "",
-      "details": "Consultations sans courrier médical, gratuites. 04 72 11 78 52. Autres lieux de consultation dans le flyer.",
+      "details": "Gratuit, sans courrier médical. Autres lieux de consultation dans le flyer.",
       "telephone": "04 72 11 78 52",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://www.chu-lyon.fr/service-universitaire-daddictologie-de-lyon-sual",
       "verifie": 0,
@@ -426,11 +446,11 @@
       "secteur": "Hors secteur",
       "liens": [
         {
-          "libelle": "Service universitaire d'addictologie de Lyon SUAL | Hôpital Edouard Herriot * HCL",
+          "libelle": "Page du service",
           "url": "https://www.chu-lyon.fr/service-universitaire-daddictologie-de-lyon-sual"
         },
         {
-          "libelle": "FLYER",
+          "libelle": "Flyer",
           "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-accompagnement-elsa-croix-rousse.pdf"
         },
         {
@@ -451,7 +471,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -473,6 +494,7 @@
       "territoire": "S",
       "details": "",
       "telephone": "",
+      "mail": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-st-cyr69.fr/annuaires-2/",
       "verifie": 1,
@@ -500,7 +522,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -522,6 +545,7 @@
       "territoire": "S",
       "details": "",
       "telephone": "",
+      "mail": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-st-cyr69.fr/annuaires-2/",
       "verifie": 1,
@@ -549,7 +573,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -571,6 +596,7 @@
       "territoire": "J",
       "details": "",
       "telephone": "",
+      "mail": "",
       "adressage": "Mail souhaitable",
       "lien": "https://sjd.fondationarhm.fr/publics/adultes-et-personnes-agees/",
       "verifie": 1,
@@ -598,7 +624,8 @@
           "Enfant",
           "Ado",
           "Jeune adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -618,6 +645,7 @@
       "territoire": "",
       "details": "Maison des ados (MDA) : Rhône (Lyon 3e), L’Arbresle, Villefranche, Belleville, Vienne, Le Péage-de-Roussillon, Beaurepaire, Bourgoin-Jallieu, Saint-Étienne, Roanne, Bourg-en-Bresse, Oyonnax, Annonay, Mâcon.",
       "telephone": "",
+      "mail": "",
       "adressage": "",
       "lien": "",
       "verifie": 1,
@@ -644,7 +672,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -662,6 +691,7 @@
       "territoire": "V",
       "details": "",
       "telephone": "04 37 91 50 55",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/hc-pep-s-323.html?cHash=9a0eaa2d9ad96abdb938e474f12bb462",
       "verifie": 1,
@@ -679,10 +709,12 @@
         "libelle": "Hors secteur"
       },
       "ages": {
-        "codes": "J",
+        "codes": "AJ",
         "libelles": [
+          "Ado",
           "Jeune adulte"
-        ]
+        ],
+        "precision": "12-25 ans"
       },
       "modalite": {
         "codes": "a",
@@ -698,8 +730,9 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Alcool, cannabis, tabac, jeux vidéo… Gratuit et confidentiel. Parents reçus aussi, avec ou sans le jeune.",
       "telephone": "",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://www.drogues-info-service.fr/Adresses-utiles/(lng)/4.8280831/(lat)/45.7712918/(address)/69000/(country)/FR/(activite)/15",
       "verifie": 1,
@@ -721,7 +754,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": "dès 18 ans"
       },
       "modalite": {
         "codes": "a",
@@ -738,8 +772,9 @@
         ]
       },
       "territoire": "",
-      "details": "Adressage : appel préalable obligatoire du psychiatre au 04 72 65 75 00.",
+      "details": "Crise suicidaire, dépressive ou anxieuse. Rdv sous 24-48 h, suivi intensif jusqu’à 2 mois. Contre-indications : délire, mélancolie, agitation.",
       "telephone": "04 72 65 75 00",
+      "mail": "",
       "adressage": "Appel obligatoire de l’adresseur",
       "lien": "https://www.smc.asso.fr/ALP-accueil-liaison-psychotherapie.php",
       "verifie": 0,
@@ -757,10 +792,12 @@
         "libelle": "Santé Mentale et Communauté"
       },
       "ages": {
-        "codes": "J",
+        "codes": "AJ",
         "libelles": [
+          "Ado",
           "Jeune adulte"
-        ]
+        ],
+        "precision": "16-25 ans"
       },
       "modalite": {
         "codes": "a",
@@ -777,8 +814,9 @@
         ]
       },
       "territoire": "",
-      "details": "Jeunes de 16 à 25 ans en souffrance psychique et leur famille : accueil téléphonique, entretien d'accueil, suivi thérapeutique individuel ou en groupe, pour amener progressivement vers le soin. 136 rue Louis Becker, Villeurbanne. 04 72 65 75 00. Adressage non nécessaire.",
+      "details": "Accueil du jeune et de sa famille, suivi individuel ou en groupe. Adressage non nécessaire.",
       "telephone": "04 72 65 75 00",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://www.smc.asso.fr/PJA-pole-jeunes-adultes.php",
       "verifie": 0,
@@ -809,7 +847,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -827,8 +866,9 @@
         ]
       },
       "territoire": "",
-      "details": "Lieu de soin résidentiel, 7 patients, séjours de 2 mois du lundi matin au samedi midi. 8 rue Florian, Villeurbanne.",
+      "details": "Centre de crise résidentiel, alternative à l’hospitalisation. 7 places, séjour de 2 mois, week-end à domicile.",
       "telephone": "04 78 68 88 23",
+      "mail": "",
       "adressage": "Appel obligatoire de l’adresseur",
       "lien": "https://www.smc.asso.fr/MAP-maison-accueil-psychotherapique.php",
       "verifie": 0,
@@ -850,7 +890,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": "dès 18 ans"
       },
       "modalite": {
         "codes": "h",
@@ -868,8 +909,9 @@
         ]
       },
       "territoire": "",
-      "details": "Accueille 7 patients souffrant de troubles psychotiques ou de troubles de la personnalité graves. 53 rue des Charmettes, Villeurbanne.",
+      "details": "Troubles psychotiques ou de la personnalité graves. 7 places, de quelques mois à quelques années. Autonomie et suivi extérieur nécessaires.",
       "telephone": "04 72 65 75 00",
+      "mail": "",
       "adressage": "Appel obligatoire de l’adresseur",
       "lien": "https://www.smc.asso.fr/Communautes-therapeutiques.php",
       "verifie": 0,
@@ -892,7 +934,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -910,8 +953,9 @@
         ]
       },
       "territoire": "J",
-      "details": "",
+      "details": "Alternative à l’hospitalisation : soins à domicile, équipe mobile et HDJ de crise.",
       "telephone": "",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.fondationarhm.fr/blog/2023/09/18/recrea-un-dispositif-innovant-de-soins-ambulatoires/",
       "verifie": 1,
@@ -935,7 +979,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -953,6 +998,7 @@
       "territoire": "",
       "details": "Fiche vigilans à faire pour toute TS < 1 mois dont abandonnée (avorté) et interrompu. Faire une nouvelle fiche a chaque nouvelle TS. Si doute : faire la fiche.",
       "telephone": "04 37 91 56 99",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/vigilans-288.html?cHash=a2438f987c522e9a835679598999727a",
       "verifie": 1,
@@ -974,7 +1020,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -993,8 +1040,9 @@
         ]
       },
       "territoire": "V",
-      "details": "Standard : 04 37 91 55 55. Service d'urgence du Vinatier : 04 37 91 54 54.",
-      "telephone": "04 37 91 55 55",
+      "details": "",
+      "telephone": "Standard : 04 37 91 55 55",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services-535.html",
       "verifie": 1,
@@ -1017,7 +1065,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1033,8 +1082,9 @@
         ]
       },
       "territoire": "V",
-      "details": "Orientation et maintien en milieu médico-social des patients du territoire du Vinatier. Pour professionnels du Vinatier et du médico-social. 04 37 91 50 74.",
+      "details": "Orientation et maintien en milieu médico-social. Pour les professionnels du Vinatier et du médico-social.",
       "telephone": "04 37 91 50 74",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf",
       "verifie": 0,
@@ -1042,7 +1092,12 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Secteur",
-      "liens": [],
+      "liens": [
+        {
+          "libelle": "Livret Offre de soins",
+          "url": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf"
+        }
+      ],
       "prise_en_charge_rapide": true
     },
     {
@@ -1056,7 +1111,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1075,8 +1131,9 @@
         ]
       },
       "territoire": "V",
-      "details": "Soins intensifs à domicile. Les professionnels de 1re ligne peuvent contacter l'équipe mobile uniquement pour les patients en cours de suivi par l'équipe. Pôle Centre : 04 26 73 86 35 ou 04 26 73 86 33. Pôle Ouest : 04 37 91 50 79.",
-      "telephone": "",
+      "details": "Soins intensifs à domicile. Professionnels de 1re ligne : contact seulement pour les patients déjà suivis par l’équipe.",
+      "telephone": "Pôle Centre : 04 26 73 86 35 ou 04 26 73 86 33 / Pôle Ouest : 04 37 91 50 79",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf",
       "verifie": 1,
@@ -1084,7 +1141,12 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Secteur",
-      "liens": [],
+      "liens": [
+        {
+          "libelle": "Livret Offre de soins",
+          "url": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf"
+        }
+      ],
       "prise_en_charge_rapide": false
     },
     {
@@ -1098,7 +1160,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -1119,6 +1182,7 @@
       "territoire": "S",
       "details": "",
       "telephone": "04 72 42 19 19",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "http://www.ch-st-cyr69.fr",
       "verifie": 1,
@@ -1139,7 +1203,8 @@
         "codes": "S",
         "libelles": [
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1158,8 +1223,9 @@
         ]
       },
       "territoire": "V",
-      "details": "98 rue Boileau, 69006 Lyon. Équipe mobile d'évaluation et d'orientation PsyPA (EMPSYPA) : 04 26 23 76 00. Soin psychiatrique intersectoriel à domicile (SPID) : 04 26 23 76 01. Centre de guidance : 04 26 73 85 45. Hotline professionnelle (personnes âgées) : 04 37 91 52 90.",
-      "telephone": "04 26 23 76 00",
+      "details": "EMPSYPA : évaluation et orientation. SPID : soins à domicile.",
+      "telephone": "EMPSYPA : 04 26 23 76 00 / SPID : 04 26 23 76 01 / Centre de guidance : 04 26 73 85 45 / Hotline pro : 04 37 91 52 90",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf",
       "verifie": 0,
@@ -1167,7 +1233,12 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Secteur",
-      "liens": [],
+      "liens": [
+        {
+          "libelle": "Livret Offre de soins",
+          "url": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf"
+        }
+      ],
       "prise_en_charge_rapide": false
     },
     {
@@ -1181,7 +1252,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -1202,6 +1274,7 @@
       "territoire": "J",
       "details": "",
       "telephone": "04 37 90 10 10",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "http://sjd.arhm.fr",
       "verifie": 1,
@@ -1224,7 +1297,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1240,8 +1314,9 @@
         ]
       },
       "territoire": "",
-      "details": "Tous les usagers en France, 7j/7 24h/24.",
+      "details": "Partout en France, 7j/7, 24h/24.",
       "telephone": "3114",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://3114.fr/",
       "verifie": 1,
@@ -1263,7 +1338,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1282,8 +1358,9 @@
         ]
       },
       "territoire": "V",
-      "details": "HDJ intensifs. Les professionnels de 1re ligne peuvent contacter l'HDJ uniquement pour les patients en cours de suivi. HDJ Quadrille, Pôle Centre rive gauche (Lyon 3/6/8), 30 rue Edouard Nieuport, Lyon 8e : 04 26 73 86 03. HDJ Pôle Ouest (campus du Vinatier, Bron) : 04 37 91 54 10. HDJ Pôle Est (campus du Vinatier, Bron) : 04 37 91 50 38.",
-      "telephone": "",
+      "details": "HDJ intensifs. Professionnels de 1re ligne : contact seulement pour les patients déjà suivis par l’HDJ.",
+      "telephone": "Quadrille (Lyon 3, 6, 8) : 04 26 73 86 03 / Pôle Ouest : 04 37 91 54 10 / Pôle Est : 04 37 91 50 38",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html",
       "verifie": 1,
@@ -1301,12 +1378,15 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "JDS",
+        "codes": "EAJDS",
         "libelles": [
+          "Enfant",
+          "Ado",
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1326,8 +1406,9 @@
         ]
       },
       "territoire": "",
-      "details": "Information et orientation en santé mentale, pas de critère d'âge. Habitants du Rhône, proches, professionnels. 0 805 05 05 69 (gratuit, 7j/7, 8h-20h).",
+      "details": "Écoute et orientation pour les habitants du Rhône, les proches et les professionnels. Gratuit, 7j/7, 8h-20h.",
       "telephone": "0 805 05 05 69",
+      "mail": "contact@livesantementale.fr",
       "adressage": "Appel du patient",
       "lien": "https://www.cptsestlyonnais.fr/sites/default/files/2023-12/AFFICHE%20LIVE%20V7.pdf",
       "verifie": 1,
@@ -1349,7 +1430,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1371,6 +1453,7 @@
       "territoire": "V",
       "details": "",
       "telephone": "",
+      "mail": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html",
       "verifie": 1,
@@ -1398,7 +1481,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1418,8 +1502,9 @@
         ]
       },
       "territoire": "V",
-      "details": "CMP adultes (patients déjà connus ; 1re demande : voir CAdEO) : Villette Lyon 3/6/8 04 26 73 86 10 ; Persoz Villeurbanne 04 26 73 85 56 ; Bron 04 78 26 83 74 ; Décines-Charpieu 04 37 42 33 55 ; Perrache Lyon 1/2/4/5 04 26 73 86 22 ; Les Mercières Rillieux/Caluire/Neuville 04 26 73 85 88 ; Vaulx-en-Velin 04 26 73 86 46.\nCMP personnes âgées (à partir de 65 ans) : Pierres Plantées Lyon 1/2/4/5 04 72 10 12 68 ; Quadrille Lyon 3/6/8 04 26 73 86 04 ; Les Mercières Rillieux/Caluire/Neuville/Vaulx-en-Velin 04 26 73 85 93 ; Persoz Villeurbanne 04 26 73 85 60 ; Décines-Charpieu/Meyzieu 04 37 42 00 14. Hotline professionnelle personnes âgées : 04 37 91 52 90.",
-      "telephone": "",
+      "details": "1re demande : voir CAdEO.",
+      "telephone": "Hotline pro (personnes âgées) : 04 37 91 52 90",
+      "mail": "",
       "adressage": "Mail souhaitable",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html",
       "verifie": 1,
@@ -1446,7 +1531,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1468,6 +1554,7 @@
       "territoire": "J",
       "details": "",
       "telephone": "",
+      "mail": "",
       "adressage": "Mail souhaitable",
       "lien": "https://sjd.fondationarhm.fr/publics/enfants-et-adolescents/",
       "verifie": 1,
@@ -1494,7 +1581,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": "18-35 ans"
       },
       "modalite": {
         "codes": "a",
@@ -1510,8 +1598,9 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "1er épisode psychotique, sans suivi en cours ou depuis moins de 6 mois. Équipe mobile, case manager, suivi de 3 ans. Début des soins sous 2 à 15 jours.",
       "telephone": "04 26 73 86 02",
+      "mail": "Est : _PEPS_EST@ch-le-vinatier.fr / Centre : _PEPS_CENTRE@ch-le-vinatier.fr / Ouest : _PEPS_OUEST@ch-le-vinatier.fr",
       "adressage": "Non renseigné",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/pep-s-ambulatoire-278.html?cHash=d4b50756ec4044422d4643b46c6221ae",
       "verifie": 1,
@@ -1529,12 +1618,14 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "JDS",
+        "codes": "AJDS",
         "libelles": [
+          "Ado",
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": "dès 16 ans"
       },
       "modalite": {
         "codes": "a",
@@ -1550,8 +1641,9 @@
         ]
       },
       "territoire": "",
-      "details": "Permanence d'accès aux soins de santé : patients à partir de 16 ans en situation de précarité sans couverture sociale (totale ou partielle). Sollicitée par les professionnels. 04 37 91 54 78.",
+      "details": "Patients en précarité, sans couverture sociale (totale ou partielle). Sollicitée par les professionnels.",
       "telephone": "04 37 91 54 78",
+      "mail": "",
       "adressage": "Non renseigné",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/pass-permanence-d-acces-aux-soins-et-a-la-sante-185.html?cHash=48beb2cfa4fd548246fc0fd8dfb8c3ab",
       "verifie": 1,
@@ -1573,7 +1665,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": "18-65 ans"
       },
       "modalite": {
         "codes": "a",
@@ -1592,8 +1685,9 @@
         ]
       },
       "territoire": "V",
-      "details": "18-65 ans domiciliés dans le Rhône, non connus en psychiatrie ou en rupture de soins > 1 an. Sollicitée par professionnels ou proches préoccupés. 04 37 91 55 60.",
+      "details": "Habitants du Rhône non connus en psychiatrie ou en rupture de soins > 1 an. Sollicitée par professionnels ou proches. 1 à 2 visites à domicile sous 24-72 h, puis orientation.",
       "telephone": "04 37 91 55 60",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/sas-mobile-elips-287.html?cHash=6e8b88e62d5970b22b535e004b7e5822",
       "verifie": 0,
@@ -1615,7 +1709,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": "18-65 ans"
       },
       "modalite": {
         "codes": "a",
@@ -1634,8 +1729,9 @@
         ]
       },
       "territoire": "V",
-      "details": "1re demande de soins adultes 18-65 ans (ou arrêt des soins > 12 mois) : évaluation clinique puis orientation.",
+      "details": "1re demande de soins, ou arrêt des soins > 12 mois : évaluation puis orientation.",
       "telephone": "",
+      "mail": "",
       "adressage": "Appel du patient / Mail souhaitable",
       "lien": "pdf/cadeo-numeros.pdf",
       "verifie": 1,
@@ -1662,11 +1758,11 @@
         "libelle": "Saint-Jean-de-Dieu"
       },
       "ages": {
-        "codes": "EA",
+        "codes": "A",
         "libelles": [
-          "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": "12-18 ans"
       },
       "modalite": {
         "codes": "h",
@@ -1684,16 +1780,17 @@
           "Thymique/Anxieux"
         ]
       },
-      "territoire": "J",
-      "details": "",
+      "territoire": "",
+      "details": "10 lits et 4 places d’HDJ. Tous les ados du Rhône, avec l’unité Flavigny.",
       "telephone": "",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://sjd.fondationarhm.fr/notre-organisation/",
       "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
-      "secteur": "Secteur",
+      "secteur": "Hors secteur",
       "liens": [],
       "prise_en_charge_rapide": true
     },
@@ -1704,11 +1801,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "EA",
+        "codes": "A",
         "libelles": [
-          "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": "13-18 ans"
       },
       "modalite": {
         "codes": "a",
@@ -1727,8 +1824,9 @@
         ]
       },
       "territoire": "V",
-      "details": "Équipe mobile ados 13-18 ans (pôle PEA) : intervention à domicile pendant 8 semaines pour jeunes en rupture scolaire, sociale ou familiale. Alternative ou relais de l'hospitalisation, en lien avec le CMP.",
+      "details": "Rupture scolaire, sociale ou familiale. À domicile pendant 8 semaines, en alternative ou relais de l’hospitalisation. Demande via la POP.",
       "telephone": "0 800 71 51 50",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/actualites-23/mouvados-une-premiere-equipe-mobile-pour-adolescent-au-vinatier-1391.html?no_cache=1&cHash=f2bc9c9262fee6a3bd7ad213a2eb6c7f",
       "verifie": 0,
@@ -1750,7 +1848,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": "0-18 ans"
       },
       "modalite": {
         "codes": "a",
@@ -1770,8 +1869,9 @@
         ]
       },
       "territoire": "V",
-      "details": "0-18 ans, territoire du Vinatier : 1res demandes de soins, évaluation rapide et orientation.",
+      "details": "Premières demandes de soins, évaluation rapide et orientation.",
       "telephone": "0 800 71 51 50",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "https://www.ch-le-vinatier.fr/documents/Actualites/Plaquete_POP_-_Nlle_charte_-_juin_2024.pdf",
       "verifie": 1,
@@ -1793,7 +1893,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -1809,8 +1910,9 @@
         ]
       },
       "territoire": "",
-      "details": "Pour jeunes en foyer (Dr Séverine LEJEUNE). Secrétariat (Mme TURCAT Sophie) resilude@ch-st-cyr69.fr",
+      "details": "Pour jeunes en foyer (Dr Séverine LEJEUNE, secrétariat Mme TURCAT).",
       "telephone": "04 74 42 19 70",
+      "mail": "resilude@ch-st-cyr69.fr",
       "adressage": "Adressage médical obligatoire",
       "lien": "",
       "verifie": 1,
@@ -1831,7 +1933,8 @@
         "codes": "A",
         "libelles": [
           "Ado"
-        ]
+        ],
+        "precision": "12-18 ans"
       },
       "modalite": {
         "codes": "a",
@@ -1850,8 +1953,9 @@
         ]
       },
       "territoire": "S",
-      "details": "",
+      "details": "Crise : idées suicidaires, TS, anxiété, dépression, déscolarisation. Alternative à l’hospitalisation, 1 à 6 semaines. Reçu sous 48 h (évaluation) ou 7 jours (passerelle).",
       "telephone": "04 72 19 58 80",
+      "mail": "la.vague.i14@ch-st-cyr69.fr",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://moodle.univ-lyon1.fr/pluginfile.php/2692801/mod_folder/content/0/Plaquette%20LA%20VAGUE.pdf?forcedownload=1",
       "verifie": 1,
@@ -1874,7 +1978,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -1893,8 +1998,9 @@
         ]
       },
       "territoire": "",
-      "details": "Demande sur ViaTrajectoire.\nExpertises: TCA: Clinique Saint Vincent de Paul - Lyon 8; TOC: Clinique Lyon Lumière - Meyzieu",
+      "details": "Demande sur ViaTrajectoire. TCA : Clinique Saint Vincent de Paul (Lyon 8e). TOC : Clinique Lyon Lumière (Meyzieu).",
       "telephone": "",
+      "mail": "",
       "adressage": "Présentation spontanée / Adressage médical",
       "lien": "",
       "verifie": 1,
@@ -1918,11 +2024,12 @@
         "libelle": "Hors secteur"
       },
       "ages": {
-        "codes": "EA",
+        "codes": "AJ",
         "libelles": [
-          "Enfant",
-          "Ado"
-        ]
+          "Ado",
+          "Jeune adulte"
+        ],
+        "precision": "12-25 ans"
       },
       "modalite": {
         "codes": "h",
@@ -1940,9 +2047,10 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Soins-études. Hospitalisation complète, de jour ou de nuit, consultations. Formulaire d’admission à remplir par le médecin.",
       "telephone": "",
-      "adressage": "Présentation spontanée / Adressage médical",
+      "mail": "",
+      "adressage": "Adressage médical",
       "lien": "https://ieaja-lyon.fr/",
       "verifie": 1,
       "types": [
@@ -1964,7 +2072,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -1983,8 +2092,9 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "Hospitalisation brève, 8 lits.",
       "telephone": "04 37 31 54 45",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/unite-dhospitalisation-breve-pour-adolescents-uhba-343.html?cHash=b0e10489a87ca604d742b342a809b2eb",
       "verifie": 1,
@@ -2002,11 +2112,11 @@
         "libelle": "Saint-Jean-de-Dieu"
       },
       "ages": {
-        "codes": "EA",
+        "codes": "A",
         "libelles": [
-          "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": "12-18 ans"
       },
       "modalite": {
         "codes": "a",
@@ -2024,8 +2134,9 @@
         ]
       },
       "territoire": "J",
-      "details": "",
+      "details": "Crise : idées suicidaires, anxiété ou dépression sévère, déscolarisation récente. HDJ et équipe mobile, avec les parents.",
       "telephone": "04 87 34 38 20",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/10/CEMADO-Plaquette-familles-V2024.pdf",
       "verifie": 1,
@@ -2048,7 +2159,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -2066,8 +2178,9 @@
         ]
       },
       "territoire": "",
-      "details": "Secrétariat de l'unité psychiatrique de crise : 04 72 11 00 75. Urgences psychiatriques (Edouard Herriot) : 04 72 11 00 09.",
-      "telephone": "04 72 11 00 75",
+      "details": "11 lits, séjour de 3-4 jours : gestion de la crise puis orientation.",
+      "telephone": "Secrétariat : 04 72 11 00 75",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.chu-lyon.fr/service-urgences-psychiatriques-edouard-herriot",
       "verifie": 1,
@@ -2085,11 +2198,11 @@
         "libelle": "Vinatier"
       },
       "ages": {
-        "codes": "EA",
+        "codes": "A",
         "libelles": [
-          "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": "12-18 ans"
       },
       "modalite": {
         "codes": "h",
@@ -2107,16 +2220,17 @@
           "Thymique/Anxieux"
         ]
       },
-      "territoire": "V",
-      "details": "Secrétariat (Dr Thierry Rochet) : 04 37 91 54 48 (9h-17h). Unité de soins Hubert Flavigny : 04 37 91 52 25.",
-      "telephone": "04 37 91 54 48",
+      "territoire": "",
+      "details": "Décompensation aiguë. Hospitalisation programmée ou depuis les urgences. Tous les ados du Rhône, avec l’unité Ulysse. Contre-indication : pathologie gravement déficitaire.",
+      "telephone": "Secrétariat : 04 37 91 54 48 / Unité : 04 37 91 52 25",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/unite-flavigny-78.html?cHash=afac0efbfde807579e913483ae20f54e",
       "verifie": 1,
       "types": [
         "Intra-hospitalier"
       ],
-      "secteur": "Secteur",
+      "secteur": "Hors secteur",
       "liens": [],
       "prise_en_charge_rapide": true
     },
@@ -2131,7 +2245,8 @@
         "libelles": [
           "Enfant",
           "Ado"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2150,8 +2265,9 @@
         ]
       },
       "territoire": "V",
-      "details": "",
+      "details": "Post-urgence ou alternative à l’hospitalisation. Évaluation sur 5 jours, puis groupe de transition sur 4 semaines.",
       "telephone": "",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/services-536/departement-13-18-ans-adolescents-et-transition-345.html?cHash=43444468555ed090d0556b987cab68d1",
       "verifie": 1,
@@ -2173,7 +2289,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "h",
@@ -2191,8 +2308,9 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Hospitalisation de 3 à 5 jours après les urgences, puis relais ambulatoire.",
       "telephone": "",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.ch-le-vinatier.fr/annuaires/poles-et-services/unites-657/uco-341.html?cHash=e883129127feaef1a22fc0d4118948ed",
       "verifie": 1,
@@ -2217,7 +2335,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": "dès 3 ans"
       },
       "modalite": {
         "codes": "a",
@@ -2235,8 +2354,9 @@
         ]
       },
       "territoire": "",
-      "details": "Programme national de prise en charge psychologique. Remboursement de 12 séances chez un.e psychologue partenaire.",
+      "details": "12 séances par an chez un.e psychologue partenaire : 50 € la séance, remboursée à 60 %. Souffrance légère à modérée. Pas si risque suicidaire, trouble sévère, dépendance ou suivi psychiatrique.",
       "telephone": "",
+      "mail": "",
       "adressage": "Non renseigné",
       "lien": "https://www.info.gouv.fr/actualite/mon-soutien-psy-12-seances-remboursees-par-an",
       "verifie": 1,
@@ -2266,7 +2386,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2287,8 +2408,9 @@
         ]
       },
       "territoire": "",
-      "details": "",
+      "details": "Trouver un psychiatre libéral par ville et par secteur (1 ou 2).",
       "telephone": "",
+      "mail": "",
       "adressage": "Non renseigné",
       "lien": "https://annuairesante.ameli.fr/",
       "verifie": 0,
@@ -2306,12 +2428,14 @@
         "libelle": "Saint-Jean-de-Dieu"
       },
       "ages": {
-        "codes": "JDS",
+        "codes": "AJDS",
         "libelles": [
+          "Ado",
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": "dès 16 ans"
       },
       "modalite": {
         "codes": "a",
@@ -2330,8 +2454,9 @@
         ]
       },
       "territoire": "J",
-      "details": "Le Centre d’accueil psychothérapique de crise (CAPC) est un lieu d’accueil, de soin et d’orientation.\nC’est un dispositif de soins qui accueille les personnes à partir de 16 ans en état de crise psychique.\nLa prise en charge proposée est personnalisée, soutenue et limitée dans le temps. Elle favorise l’articulation entre le soin individuel, en groupe et avec les proches.\nLe CAPC reçoit sur rendez-vous les personnes résidant sur les communes rattachées au pôle sectoriel G27 : Vénissieux, Saint Fons, Saint Priest, Chaponnay, Communay, Corbas, Feyzin, Marennes, Mions, Ternay, Saint Pierre de Chandieu, Saint Symphorien d’Ozon, Sérézin du Rhône, Solaize, Simandres et Toussieu.",
+      "details": "Accueil de crise sur rendez-vous : soins individuels, en groupe et avec les proches, limités dans le temps. Pôle G27 (Vénissieux, Saint-Priest et alentours).",
       "telephone": "04 87 34 04 90",
+      "mail": "",
       "adressage": "Mail souhaitable",
       "lien": "https://sjd.fondationarhm.fr/structures/centre-daccueil-psychotherapique-de-crise-g27/",
       "verifie": 0,
@@ -2359,7 +2484,8 @@
           "Ado",
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": "16-35 ans"
       },
       "modalite": {
         "codes": "a",
@@ -2375,8 +2501,9 @@
         ]
       },
       "territoire": "J",
-      "details": "Dispositif d’intervention précoce pour les personnes de 16 à 35 ans résidant sur le pôle sectoriel G27, ayant vécu ou vivant un premier épisode psychotique. Accompagnement intensif et personnalisé sur 3 ans. Ouvert du lundi au vendredi de 9h à 17h. 21 rue Jules Ferry, 69200 Vénissieux. Tél. : 04 87 34 38 30. Contact téléphonique, puis rencontre avec une infirmière-case manager après acceptation de la demande. Secteur: Vénissieux - Saint Fons - Saint Priest - Chaponnay - Communay - Corbas - Feyzin - Marennes - Mions - Ternay Saint Pierre de Chandieu - Saint Symphorien d’Ozon - Sérezin du Rhône - Solaize - Simandres - Toussieu",
+      "details": "Suivi intensif sur 3 ans avec un case manager. Pôle G27 (Vénissieux, Saint-Priest et alentours).",
       "telephone": "04 87 34 38 30",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://sjd.fondationarhm.fr/structures/centre-pep/",
       "verifie": 1,
@@ -2402,7 +2529,8 @@
         "codes": "J",
         "libelles": [
           "Jeune adulte"
-        ]
+        ],
+        "precision": "18-25 ans"
       },
       "modalite": {
         "codes": "a",
@@ -2419,8 +2547,9 @@
         ]
       },
       "territoire": "",
-      "details": "Hébergement, écoute 7j/7 de 08h à minuit au 09 39 03 63 03 et accompagnement pour les jeunes LGBTI+ chassés de chez eux. Jeunes LGBT+ de 18 à 25 ans rejetés par leur famille : hébergement temporaire, accompagnement social et psychologique. Délégation Rhône : 29 rue de la Claire, Lyon 9e (métro Valmy). Ligne d'urgence 24h/24, 7j/7 (appel ou SMS) : 06 31 59 69 50. lyon@le-refuge.org.",
-      "telephone": "06 31 59 69 50",
+      "details": "Jeunes LGBT+ rejetés par leur famille : hébergement temporaire, accompagnement social et psychologique.",
+      "telephone": "Urgence 24h/24 : 06 31 59 69 50 / Écoute 8h-minuit : 09 39 03 63 03",
+      "mail": "lyon@le-refuge.org",
       "adressage": "Appel du patient",
       "lien": "https://le-refuge.org/",
       "verifie": 0,
@@ -2441,7 +2570,8 @@
         "codes": "J",
         "libelles": [
           "Jeune adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2457,8 +2587,9 @@
         ]
       },
       "territoire": "",
-      "details": "Happsy Hours : Consultations individuelles gratuites avec un psychologue pour les étudiants, sur place dans les établissements et résidences partenaires (Crous de Lyon). Happsy Line : consultations en ligne. Rendez-vous : rdv.apsytude@gmail.com, 06 27 86 91 83.",
+      "details": "Étudiants : consultations gratuites avec un psychologue, sur place (résidences et établissements partenaires) ou en ligne.",
       "telephone": "06 27 86 91 83",
+      "mail": "rdv.apsytude@gmail.com",
       "adressage": "Appel du patient",
       "lien": "https://www.apsytude.com/",
       "verifie": 0,
@@ -2479,7 +2610,8 @@
         "codes": "J",
         "libelles": [
           "Jeune adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2496,8 +2628,9 @@
         ]
       },
       "territoire": "",
-      "details": "Lyon 1 : consultations de médecine et de psychologie, gratuites. Rendez-vous au 04 27 46 57 57 (lundi-vendredi, 8h30-12h). Sites : La Doua (Villeurbanne), Rockefeller (Lyon 8e), Lyon Sud (Oullins).\nLyon 2 : SSE Lyon 2 (Porte des Alpes et Berges du Rhône), sur rendez-vous.",
+      "details": "Médecine et psychologie, sur rendez-vous. Lyon 1 (gratuit) : La Doua, Rockefeller, Lyon Sud. Lyon 2 : Porte des Alpes, Berges du Rhône.",
       "telephone": "04 27 46 57 57",
+      "mail": "",
       "adressage": "Appel du patient",
       "lien": "",
       "verifie": 0,
@@ -2507,8 +2640,8 @@
       "secteur": "Hors secteur",
       "liens": [
         {
-          "libelle": "Brochure SSE Lyon 1",
-          "url": "https://sse.univ-lyon1.fr/files/2025/03/BROCHURE_SSE_LYON1_2025_WEB.pdf"
+          "libelle": "SSE Lyon 1",
+          "url": "https://www.univ-lyon1.fr/universite/organisation/sse-service-de-sante-etudiante"
         },
         {
           "libelle": "SSE Lyon 2",
@@ -2529,7 +2662,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2547,8 +2681,9 @@
         ]
       },
       "territoire": "",
-      "details": "Hôpital de jour privé (addictologie et psychiatrie générale) pour adultes, Lyon 7e. Tous types d’addiction (avec ou sans produit), troubles de l’humeur et anxieux, TCA. Préadmission par formulaire rempli par le médecin traitant ou le psychiatre, à envoyer à accueil@addipsy.com. Filière TDAH de l’adulte (contact-tdah@addipsy.com ; adressage possible aussi par un psychologue ou neuropsychologue) et filière EPSYLIA, trouble borderline, 18 ans et plus (contact-epsylia@addipsy.com) : 09 86 87 55 20. Pas de dépassement d’honoraires.",
-      "telephone": "04 72 94 34 03",
+      "details": "Addictions, troubles de l’humeur et anxieux, TCA. Filières TDAH adulte et borderline (EPSYLIA). Formulaire rempli par le médecin. Sans dépassement d’honoraires.",
+      "telephone": "04 72 94 34 03 / TDAH et borderline : 09 86 87 55 20",
+      "mail": "accueil@addipsy.com / TDAH : contact-tdah@addipsy.com / Borderline : contact-epsylia@addipsy.com",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://addipsy.com/",
       "verifie": 0,
@@ -2577,10 +2712,6 @@
         {
           "libelle": "Dépliant EPSYLIA (borderline)",
           "url": "https://addipsy.com/wp-content/uploads/2026/07/Leaflet-EPSYLIA-4INE.pdf"
-        },
-        {
-          "libelle": "Livret d’accueil",
-          "url": "https://addipsy.com/wp-content/uploads/2026/12/ADDIPSY_LivretAccueil_261013_BD.pdf"
         }
       ],
       "prise_en_charge_rapide": false
@@ -2597,7 +2728,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2615,8 +2747,9 @@
         ]
       },
       "territoire": "",
-      "details": "Hôpital de jour privé conventionné spécialisé en psychopathologie du travail (burn-out, dépression réactionnelle, stress post-traumatique), Villeurbanne. Formulaire rempli par le médecin traitant ou le psychiatre, à retourner par messagerie sécurisée ou en main propre ; admission après accord d’un psychiatre de la structure. 1 à 2 demi-journées par semaine, 12 mois en moyenne. Accueil téléphonique 04 72 43 33 00 ; rendez-vous (patients déjà suivis) 04 72 43 33 10.",
-      "telephone": "04 72 43 33 00",
+      "details": "Souffrance au travail : burn-out, dépression réactionnelle, stress post-traumatique. 1 à 2 demi-journées par semaine, 12 mois en moyenne. Formulaire rempli par le médecin.",
+      "telephone": "04 72 43 33 00 / Patients suivis : 04 72 43 33 10",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://psypro-lyon.fr/",
       "verifie": 0,
@@ -2629,14 +2762,6 @@
         {
           "libelle": "Formulaire de demande d’admission",
           "url": "https://ykoe.fr/app/uploads/sites/28/2026/07/fiche-demande-dadmission-psy-pro-lyon.pdf"
-        },
-        {
-          "libelle": "Messagerie sécurisée",
-          "url": "https://bluefiles.com/gie-santea/secretariat-medical-psypro-lyon"
-        },
-        {
-          "libelle": "Livret d’accueil",
-          "url": "https://ykoe.fr/app/uploads/sites/28/2026/10/b11-pec-ann-001-e-livret-accueil-patient-1.pdf"
         }
       ],
       "prise_en_charge_rapide": false
@@ -2653,7 +2778,8 @@
           "Jeune adulte",
           "Adulte",
           "Personne âgée"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2669,8 +2795,9 @@
         ]
       },
       "territoire": "V",
-      "details": "Trouble de la personnalité borderline diagnostiqué, chez tout adulte orienté par un médecin et résidant sur le territoire du Vinatier. Consultations médicales, groupes de psychoéducation, groupes de thérapie comportementale dialectique (TCD), suivi psychothérapeutique individuel en TCD. Prise en charge de 6 mois à 1 an, en complément du suivi habituel. Du lundi au vendredi, 9h-17h. cedre@ch-le-vinatier.fr. CMP Villette, 57 rue Étienne Richerand, 69003 Lyon.",
+      "details": "Trouble borderline diagnostiqué. Groupes et suivi individuel (TCD), 6 mois à 1 an, en plus du suivi habituel.",
       "telephone": "04 26 73 86 13",
+      "mail": "cedre@ch-le-vinatier.fr",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://centre-ressource-rehabilitation.org/trouver-une-structure/auvergne-rhone-alpes/pole-centre-rive-gauche/services-ambulatoires/article/cedre",
       "verifie": 0,
@@ -2697,7 +2824,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2714,8 +2842,9 @@
         ]
       },
       "territoire": "",
-      "details": "Neuromodulation transcrânienne (tDCS) et stimulation magnétique transcrânienne (rTMS), au sein du service des urgences psychiatriques. Pas de contact propre publié : secrétariat de l'unité psychiatrique de crise. Pavillon M, Hôpital Edouard Herriot.",
+      "details": "Neuromodulation (tDCS, rTMS), au sein des urgences psychiatriques.",
       "telephone": "04 72 11 00 75",
+      "mail": "",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.chu-lyon.fr/service-urgences-psychiatriques-edouard-herriot",
       "verifie": 0,
@@ -2737,7 +2866,8 @@
         "libelles": [
           "Jeune adulte",
           "Adulte"
-        ]
+        ],
+        "precision": ""
       },
       "modalite": {
         "codes": "a",
@@ -2753,8 +2883,9 @@
         ]
       },
       "territoire": "",
-      "details": "Trouble borderline diagnostiqué ou suspecté, avec mises en danger répétées. Groupes de thérapie comportementale dialectique (TCD) : 4 modules sur 2 à 6 mois, 1 séance de 2 h par semaine, après un HDJ d'admission. Adressage par le psychiatre traitant ou un psychiatre des urgences, par mail (heh.care@chu-lyon.fr) ou téléphone (secrétariat : 04 72 11 00 75). Pas de suivi individuel sur place : suivi extérieur exigé pour les modules d'approfondissement. Délai : 1 mois et demi maximum. Pavillon M, 1er étage, Hôpital Edouard Herriot.",
+      "details": "Trouble borderline diagnostiqué ou suspecté, avec mises en danger répétées. Groupes de TCD, 2 à 6 mois, après un HDJ d’admission. Pas de suivi individuel sur place. Délai : 1 mois et demi maximum.",
       "telephone": "04 72 11 00 75",
+      "mail": "heh.care@chu-lyon.fr",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.chu-lyon.fr/programme-care-centre-aide-regulation-emotionnelle",
       "verifie": 0,
@@ -2766,6 +2897,96 @@
         {
           "libelle": "Plaquette",
           "url": "https://www.chu-lyon.fr/sites/default/files/plaquette_care_heh_11-25_web.pdf"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "AAME",
+      "etablissement": {
+        "code": "L",
+        "libelle": "Association loi 1901"
+      },
+      "ages": {
+        "codes": "EAJ",
+        "libelles": [
+          "Enfant",
+          "Ado",
+          "Jeune adulte"
+        ],
+        "precision": ""
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "s",
+        "libelles": [
+          "Refus scolaire anxieux"
+        ]
+      },
+      "territoire": "",
+      "details": "Cours gratuits et individuels par des bénévoles, à l’hôpital, à domicile ou dans leurs locaux (Lyon 6e). Scolarité interrompue par la maladie ou une phobie scolaire. Suivi médical nécessaire. Permanence en semaine, 9h-12h.",
+      "telephone": "06 50 58 28 86",
+      "mail": "a.a.m.e@wanadoo.fr",
+      "adressage": "Non renseigné",
+      "lien": "https://www.aame.asso.fr/fr/index.php",
+      "verifie": 0,
+      "types": [],
+      "secteur": "Hors secteur",
+      "liens": [],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "CMPP Bossuet (PEP 69)",
+      "etablissement": {
+        "code": "H",
+        "libelle": "Hors secteur"
+      },
+      "ages": {
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ],
+        "precision": "0-18 ans à la demande"
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "n",
+        "libelles": [
+          "TND"
+        ]
+      },
+      "territoire": "",
+      "details": "Lyon 6e. Difficultés psychiques, scolaires, de langage, TND. Gratuit, sans courrier médical. Pas d’urgences. Délai : 2 mois si prioritaire, sinon environ 2 ans.",
+      "telephone": "04 78 52 72 16",
+      "mail": "cmpp-bossuet@lespep69.org",
+      "adressage": "Appel du patient / Présentation spontanée",
+      "lien": "https://www.cmpp-bossuet.lespep69.org/",
+      "verifie": 0,
+      "types": [
+        "Extra-hospitalier ambulatoire"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Page du service",
+          "url": "https://www.cmpp-bossuet.lespep69.org/"
+        },
+        {
+          "libelle": "Site des PEP 69",
+          "url": "https://www.lespep69.org/"
         }
       ],
       "prise_en_charge_rapide": false

@@ -15,9 +15,9 @@ var AGES=[["E","Enfant","0-11 ans"],["A","Ado","12-17 ans"],["J","Jeune adulte",
 var MODES=[["a","Ambulatoire","Ambulatoire, hôpital de jour, équipes mobiles"],["h","Hospitalisation","Hospitalisation temps plein"]];
 var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["b","Border","Trouble de la personnalité borderline"],["w","Travail",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Etudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true],["l","LGBT+",null,true],["v","VIF","Violences intrafamiliales",true]];
 /* Données Notion : [nom, établissement, âges, modalité, objectif inutilisé, caractéristiques, territoire PDF ou proximité MDA, détail, téléphone, lien, vérifié ignoré, type, secteur Notion, liens multiples facultatifs, urgence]. */
-/* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 prise en charge rapide, 15 adressage. */
+/* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 prise en charge rapide, 15 adressage, 16 précision de l’âge (« 13-18 ans »), 17 mail. */
 var D=[];
-function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url]}):null,d.prise_en_charge_rapide?1:0,d.adressage||""]}
+function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url]}):null,d.prise_en_charge_rapide?1:0,d.adressage||"",(d.ages&&d.ages.precision)||"",d.mail||""]}
 var S={age:null,etab:null,zone:null,mode:[],spe:[]};
 /* Regroupement d’affichage des caractéristiques (interface seulement, pas une donnée Notion). */
 var SPE_GROUP={t:"r",p:"c",y:"c",x:"c",b:"c",w:"x",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x",l:"x",v:"x"};
@@ -246,17 +246,25 @@ var PDF_COPY={
  "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/11/Plaquette-CAPC-octobre-2020.pdf":"pdf/capc-plaquette.pdf",
  "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2026/11/Depliant-3-volets-Centre-PEP-Venissieux_11_2026.pdf":"pdf/pep-venissieux-depliant.pdf",
  "https://www.ch-le-vinatier.fr/documents/Actualites/Plaquete_POP_-_Nlle_charte_-_juin_2024.pdf":"pdf/pop-plaquette.pdf",
- "https://www.smc.asso.fr/Telechargements/Plaquette-PJA.pdf":"pdf/smc-pja-plaquette.pdf"
+ "https://www.smc.asso.fr/Telechargements/Plaquette-PJA.pdf":"pdf/smc-pja-plaquette.pdf",
+ "https://www.chu-lyon.fr/sites/default/files/guide-personnes-vecu-evenement-traumatique-hcl.pdf":"pdf/crp-guide.pdf",
+ "https://addipsy.com/wp-content/uploads/2026/02/ADDIPSY_Leaflet_15-26_260210.pdf":"pdf/addipsy-depliant.pdf",
+ "https://addipsy.com/wp-content/uploads/2026/12/Addipsy-Leaflet-TAHDA-30112026.pdf":"pdf/addipsy-tdah.pdf",
+ "https://addipsy.com/wp-content/uploads/2026/07/Leaflet-EPSYLIA-4INE.pdf":"pdf/addipsy-epsylia.pdf",
+ "https://centre-ressource-rehabilitation.org/IMG/pdf/pcrg_cedre.pdf":"pdf/cedre-plaquette.pdf",
+ "https://www.chu-lyon.fr/sites/default/files/plaquette_care_heh_11-25_web.pdf":"pdf/care-plaquette.pdf"
 };
+/* Date de la copie, si ce n’est pas le 27/12/2026 */
+var PDF_DATE={"pdf/crp-guide.pdf":"29/12/2026","pdf/addipsy-depliant.pdf":"29/12/2026","pdf/addipsy-tdah.pdf":"29/12/2026","pdf/addipsy-epsylia.pdf":"29/12/2026","pdf/cedre-plaquette.pdf":"29/12/2026","pdf/care-plaquette.pdf":"29/12/2026"};
 function pdfUrl(u){return PDF_COPY[u]||u}
-/* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026.
+/* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026, sauf dates de PDF_DATE.
    Les PDF faits pour le site ne sont pas des copies : la note le dit (page extraite, flyer généré par IA). */
 var PDF_SRC={
  "pdf/cadeo-numeros.pdf":["https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf","26/12/2026","Page 10 du livret « Offre de soins » du Vinatier, extraite le"],
  "pdf/flyer-mda-rhone.pdf":["https://mda69.fr/","26/12/2026","Flyer non officiel, généré par IA à partir du site de la MDA, le"],
  "pdf/flyer-mda-arbresle.pdf":["https://www.instagram.com/p/DeRhrQcCPnC/","28/12/2026","Flyer non officiel, généré par IA à partir de la publication Instagram d’Info Jeunes Pays de L’Arbresle, le"]
 };
-Object.keys(PDF_COPY).forEach(function(o){PDF_SRC[PDF_COPY[o]]=[o,"27/12/2026",""]});
+Object.keys(PDF_COPY).forEach(function(o){PDF_SRC[PDF_COPY[o]]=[o,PDF_DATE[PDF_COPY[o]]||"27/12/2026",""]});
 /* Attributs du lien vers un PDF du site : classe « pdf » (visionneuse), titre, original, date, note. */
 function pdfAttrs(u,t){var s=PDF_SRC[u]||[];return' data-t="'+esc(t)+'"'+(s[0]?' data-o="'+esc(s[0])+'" data-d="'+esc(s[1])+'"'+(s[2]?' data-n="'+esc(s[2])+'"':''):'')}
 function linkLabel(url){return /^data:application\/pdf/i.test(url)||/\.pdf(?:$|[?#])/i.test(url)?"Flyer":"Page du service"}
@@ -277,6 +285,9 @@ var ICO_TEL='<svg width="16" height="16" viewBox="0 0 24 24"'+SV+'><path d="M22 
 var ICO_ADR='<svg width="20" height="20" viewBox="0 0 24 24"'+SV+'><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>';
 /* Nom en deux temps (maquette K8e) : sigle ou nom court en gras, puis le nom développé en gris, coupés au premier « - » ou « – » suivi d’une espace, seulement si la première partie est un sigle ou un nom court (chaque mot commence par une majuscule, un chiffre ou une parenthèse) et ne coupe pas une parenthèse ; sinon tout le nom en gras. */
 function nameHtml(n){var m=/^(.+?)\s*[-–]\s+(.+)$/.exec(n),a=m&&m[1];if(!m||(a.split("(").length!==a.split(")").length)||!a.split(/\s+/).every(function(w){return/^[(\dA-ZÀ-ÖØ-Þ]/.test(w)}))return'<strong>'+esc(n)+'</strong>';return'<strong>'+esc(a)+'</strong> <span class="full">'+esc(m[2])+'</span>'}
+/* Téléphones et mails à droite du pied de fiche, un par ligne, en colonnes : icône, valeur, libellé. Lignes séparées par « / » dans les données, avec un libellé facultatif (« Pôle Est : 04 … ») ; deux numéros d’une même ligne séparés par « ou ». */
+var ICO_MAIL='<svg width="16" height="16" viewBox="0 0 24 24"'+SV+'><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>';
+function contacts(t,k){return t?t.split(" / ").map(function(p){var i=p.lastIndexOf(" : "),l=i<0?"":p.slice(0,i),v=i<0?p:p.slice(i+3);return'<div class="ct">'+(k==="mail"?ICO_MAIL:ICO_TEL)+'<span class="tl">'+(l?esc(l)+'<span class="sr"> : </span>':'')+'</span><span class="cv">'+v.split(" ou ").map(function(n){return'<a class="'+(k==="mail"?"ml":"nu")+'" href="'+(k==="mail"?'mailto:'+esc(n):'tel:'+esc(n.replace(/[^\d+]/g,"")))+'">'+esc(n)+'</a>'}).join(' <span class="or">ou</span> ')+'</span></div>'}).join(""):""}
 function item(x){
  var id=D.indexOf(x),cat=primaryCategory(x),open=OPEN===id;
  /* Colonne : établissement seul. Couleur (point) réservée aux trois secteurs ; les autres en texte gris. */
@@ -288,10 +299,11 @@ function item(x){
  var actions="";
  deviceLinks(x).forEach(function(l){var pdf=isLocalPdf(l.url);actions+='<a class="lk'+(pdf?' pdf"'+pdfAttrs(l.url,x[0]+" · "+l.label):'"')+' href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+(pdf?'<span class="sr"> (PDF)</span>'+ICO_DOC:ICO_OUT)+'</a>'});
  /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
- if(x[8])actions+='<a class="tel" href="tel:'+esc(x[8].replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(x[8])+'</a>';
+ if(actions)actions='<div class="lks">'+actions+'</div>';
+ if(x[8]||x[17])actions+='<div class="ctc">'+contacts(x[8],"tel")+contacts(x[17],"mail")+'</div>';
  var adr=x[15]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[15]==="Non renseigné"?' unk':'')+'">'+esc(x[15])+'</span></span></p>':'';
  var cmp=cmpList(x).length||(isHouse(x)&&MDAS.length);
- var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+(cmp?'<div class="cmp" data-id="'+id+'"></div>':'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>')+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
+ var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+(cmp?'<div class="cmp" data-id="'+id+'"></div>':'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+(x[16]?' <span class="nb">('+esc(x[16])+')</span>':'')+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>')+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
  return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><span class="nt">'+nameHtml(x[0])+'</span></span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
 }
 
@@ -518,10 +530,10 @@ if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unf
 document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render();var v=document.querySelector("#etab .ch");if(v)v.focus({preventScroll:true})};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
 /* cmp.json : sans lui, les fiches CMP gardent leur affichage simple. */
-var CMP_LOAD=fetch("./cmp.json?v=20261228-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
+var CMP_LOAD=fetch("./cmp.json?v=20261229-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
 /* mda.json : sans lui, la fiche « Maison des adolescents » garde l’affichage simple. */
 var MDA_LOAD=fetch("./mda.json?v=20261229-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MDAS=j.mda||[];MDA_POS=j.villes||{};MDA_SECT=j.secteurs||{}}).catch(function(){});
-fetch("./dispositifs.json?v=20261229-6").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261229-18").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */
