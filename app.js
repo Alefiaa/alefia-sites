@@ -108,16 +108,17 @@ document.getElementById("speq").addEventListener("keydown",function(e){
 });
 /* Communes hors du Rhône (29/12/2026) : communes-france.json, chargé quand on entre dans un champ ville. Reconnues seulement par leur nom exact (« Paris », « Paris 11e »), jamais proposées dans la liste ; zone « FR », donc « Hors secteur ».
    Un nom qui commence aussi un mot d’une commune du Rhône (« Fons » et Saint-Fons, « Saint-Laurent ») n’est pas reconnu d’office : mieux vaut choisir dans la liste, ou cliquer « Hors secteur ». Exception : Saint-Étienne. */
-var FR=null,FR_LOAD=null;
+var FR=null,FR_LOAD=null,FR_KO=false;
 function frLoad(){
  if(FR_LOAD)return;
- FR_LOAD=fetch("./communes-france.json?v=20261229").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
-  var m=Object.create(null);j.communes.split("|").forEach(function(n){m[comKey(n)]=n});FR=m;
+ FR_LOAD=fetch("./communes-france.json?v=20261229-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+  var m=Object.create(null);j.communes.split("|").forEach(function(n){m[comKey(n)]=n});FR=m;FR_KO=false;frGeo(j);
   var c=document.getElementById("com"),i=document.getElementById("cmp-com");
   if(c.value&&!S.cl)setCom();
   if(i&&i.value&&W&&!W.city)cmpType(i);
+  var mf=document.querySelector("#res .item.open .cmp");if(mf&&W&&isHouse(D[W.id]))mdaFill(mf);
   if(document.activeElement===c||document.activeElement===i)document.activeElement.dispatchEvent(new CustomEvent("com-fr",{bubbles:true}));
- }).catch(function(){FR_LOAD=null});
+ }).catch(function(){FR_LOAD=null;FR_KO=true;var el=document.querySelector("#res .item.open .cmp");if(el&&W)cmpFill(el)});
 }
 function frFind(k){
  var m=k.match(/^(paris|marseille) (\d{1,2}) ?(?:er|e|eme)?(?: arrondissement)?$/);
@@ -199,24 +200,7 @@ function comFind(t){
  window.addEventListener("resize",place);
 })();
 function ageLab(a){if(!a)return"";if(a.length>=5)return"Tout âge";return a.split("").map(function(c){var x=AGES.filter(function(y){return y[0]===c})[0];return x?x[1]:c}).join(" · ")}
-function zoneMatches(a,b){
- if(a===b)return true;
- var aliases={ARBRESLE:["MA"],MA:["ARBRESLE"],VF:["NO"],NO:["VF"],VIENNE:["SE"],SE:["VIENNE"]};
- return (aliases[a]||[]).indexOf(b)>=0;
-}
-function inZ(x,z){
- if(!z)return false;
- var zones=x[6]?x[6].split(" "):[];
- if(zones.indexOf("RHONE")>=0)return true;
- return zones.some(function(zone){return zoneMatches(zone,z)});
-}
 function zoneLabel(z){if(!z)return"";if(z.indexOf("RHONE")>=0)return"Territoire du Rhône";return z.split(" ").map(function(k){return ZONE_NAMES[k]||k}).join(" · ")}
-// Territoires déduits du PDF : les communes sont rattachées à un établissement sectoriel.
-var EST_ZONES={V:"L1 L2 L3 L4 L5 L6 L8 VI BR DM VX RC EL",S:"L9 MA NO VF ARBRESLE CALUIRE ECULLY LIMONEST",J:"L7 OU SE VIENNE"};
-function zonesOverlap(x,allowed){
- var zones=x[6]?x[6].split(" "):[];
- return zones.some(function(z){return allowed.some(function(a){return zoneMatches(z,a)})});
-}
 function isHouse(x){return typesOf(x).indexOf("Maison des adolescents")>=0}
 function isHorsSector(x){return x[12]==="Hors secteur"}
 var G27=["Vénissieux","Saint-Fons","Saint-Priest","Chaponnay","Communay","Corbas","Feyzin","Marennes","Mions","Ternay","Saint-Pierre-de-Chandieu","Saint-Symphorien-d’Ozon","Sérézin-du-Rhône","Solaize","Simandres","Toussieu"].map(function(c){return nz(c).replace(/-/g," ")});
@@ -230,19 +214,8 @@ function selectedTerritory(){
 }
 function matchesGeography(x){
  if(!S.zone&&!S.etab)return true;
- /* Hors secteur (29/12/2026) : seulement les dispositifs « Hors secteur » dans Notion. Maisons des Ados : celle de la ville si elle est connue, sinon celles qui ne dépendent pas d’une commune du Rhône. */
- if(S.etab==="H"){
-  if(!isHorsSector(x))return false;
-  if(!isHouse(x)||!x[6]||x[6].indexOf("RHONE")>=0)return true;
-  return S.zone?inZ(x,S.zone):zonesOverlap(x,["ROANNE"])||x[6]==="VIENNE";
- }
- if(isHouse(x)){
-  if(!x[6]||x[6].indexOf("RHONE")>=0)return true;
-  if(S.zone==="V"||S.zone==="S"||S.zone==="J")return zonesOverlap(x,(EST_ZONES[S.zone]||"").split(" "));
-  if(S.zone)return inZ(x,S.zone);
-  if(x[1]===S.etab)return true;
-  return zonesOverlap(x,(EST_ZONES[S.etab]||"").split(" "));
- }
+ /* Hors secteur (29/12/2026) : seulement les dispositifs « Hors secteur » dans Notion. */
+ if(S.etab==="H")return isHorsSector(x);
  // Secteur Notion « SJDD G27 » : communes du pôle G27 de Saint-Jean-de-Dieu (liste de la fiche Notion).
  if(isG27(x)&&S.cl&&G27.indexOf(nz(S.cl).replace(/-/g," "))<0)return false;
  // Hors secteur, ou territoire non identifiable dans le PDF : affichage pour tous.
@@ -317,7 +290,7 @@ function item(x){
  /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
  if(x[8])actions+='<a class="tel" href="tel:'+esc(x[8].replace(/[^\d+]/g,""))+'">'+ICO_TEL+esc(x[8])+'</a>';
  var adr=x[15]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[15]==="Non renseigné"?' unk':'')+'">'+esc(x[15])+'</span></span></p>':'';
- var cmp=cmpList(x).length;
+ var cmp=cmpList(x).length||(isHouse(x)&&MDAS.length);
  var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+(cmp?'<div class="cmp" data-id="'+id+'"></div>':'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'<p class="none">Pas de détail dans la base Notion.</p>')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>')+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
  return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><span class="nt">'+nameHtml(x[0])+'</span></span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
 }
@@ -346,7 +319,9 @@ function cmpMount(old,act){
  else W={id:id,askA:false,askC:false,txt:"",city:null,all:false,built:""};
  cmpFill(el);
 }
+var CMP_ASK='<div class="cmp-f"><label class="cmp-l" for="cmp-com">Où habite le patient ?</label><div class="com-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="cmp-com" placeholder="Lyon 3e, Bron…" autocomplete="off"><button type="button" class="cmp-x" aria-label="Effacer la ville">✕</button></div></div>';
 function cmpFill(el){
+ if(isHouse(D[W.id])){mdaFill(el);return}
  var x=D[W.id],list=cmpList(x),et=ETAB_LABEL[x[1]],age=S.age&&x[2].indexOf(S.age)>=0?S.age:null;
  var differ=list.some(function(c){return x[2].split("").some(function(a){return c.ages.indexOf(a)<0})});
  if(!age&&differ)W.askA=true;
@@ -354,7 +329,7 @@ function cmpFill(el){
  if(S.cl&&(!W.city||W.city.l!==S.cl)){W.city={l:S.cl,e:ZE[S.zone]};W.txt=S.cl}
  var key=(W.askC?"c":"")+(W.askA?"a":"");
  if(W.built!==key||!el.firstChild){W.built=key;
-  el.innerHTML=(key?'<div class="cmp-ask">'+(W.askC?'<div class="cmp-f"><label class="cmp-l" for="cmp-com">Où habite le patient ?</label><div class="com-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="cmp-com" placeholder="Lyon 3e, Bron…" autocomplete="off"><button type="button" class="cmp-x" aria-label="Effacer la ville">✕</button></div></div>':'')
+  el.innerHTML=(key?'<div class="cmp-ask">'+(W.askC?CMP_ASK:'')
    +(W.askA?'<div class="cmp-f"><span class="cmp-l" id="cmp-al">Quel âge a le patient ?</span><div class="seg" role="group" aria-labelledby="cmp-al">'+AGES.filter(function(a){return x[2].indexOf(a[0])>=0}).map(function(a){return'<button type="button" class="ch" data-age="'+a[0]+'" data-tip="'+a[2]+'" aria-pressed="false">'+a[1]+'</button>'}).join("")+'</div></div>':'')+'</div>':'')+'<div class="cmp-out"></div>'}
  var inp=el.querySelector("#cmp-com"),seg=el.querySelector(".seg");
  if(inp){if(document.activeElement!==inp&&inp.value!==W.txt)inp.value=W.txt;el.querySelector(".cmp-x").hidden=!inp.value}
@@ -376,7 +351,7 @@ function cmpFill(el){
   html+='<p class="cmp-m" role="status"><b>'+esc(city.l)+'</b> dépend '+(city.e==="V"?'du ':'de ')+esc(ETAB_LABEL[city.e])+', pas '+(x[1]==="V"?'du ':'de ')+esc(et)+'.</p><button type="button" class="lk cmp-go">Ouvrir la fiche CMP '+esc(ETAB_LABEL[city.e])+'</button>';
  }else if(city){
   html+='<p class="cmp-m" role="status">CMP non précisé pour <b>'+esc(city.l)+'</b>'+(age&&!noage?' à cet âge':'')+' dans l’annuaire ('+esc(et)+'). À confirmer par téléphone.</p>';
- }else if(W.txt.trim().length>=3){var r=lookup(W.txt);html+='<p class="cmp-m" role="status">'+(r&&r.many?"Plusieurs villes correspondent : précisez le nom.":comFind(W.txt).l.length?"Choisissez la ville dans la liste proposée.":"Ville non reconnue.")+'</p>'}
+ }else if(W.txt.trim().length>=3){var r=lookup(W.txt);html+='<p class="cmp-m" role="status">'+(r&&r.many?"Plusieurs villes correspondent : précisez le nom.":comFind(W.txt).l.length?"Choisissez la ville dans la liste proposée.":FR_KO&&!FR?"Communes hors du Rhône indisponibles : rechargez la page.":"Ville non reconnue.")+'</p>'}
  var shown=hit.length?hit.map(function(h){return h[1]}):pool;
  if(hit.length||(W.all&&!city)||(city&&(city.e===x[1]||city.e==="?")))CMP_NOTES.forEach(function(n){if(n.etablissement===x[1]&&(!age||n.ages.indexOf(age)>=0)&&shown.some(function(c){return cmpAge(c,n.ages)}))html+='<p class="cmp-m">'+esc(n.texte)+'</p>'});
  if(rest.length){
@@ -386,13 +361,63 @@ function cmpFill(el){
  }
  el.querySelector(".cmp-out").innerHTML=html;
 }
+/* Fiche « Maison des adolescents » (29/12/2026) : une seule fiche pour toutes les MDA, même affichage que les fiches CMP. Données : mda.json (copie de la base Notion « MDA JSON » ; positions des MDA et des communes du Rhône).
+   Pas de communes desservies : la MDA la plus proche de la ville, puis les autres par distance croissante. Distance à vol d’oiseau depuis le centre de la commune. Secteur seul : les MDA du secteur, sans distance. Aucun choix : seulement le bouton « Voir les N MDA ». */
+var MDAS=[],MDA_POS={},MDA_SECT={},FR_GEO=null,FR_DUP={};
+/* communes-france.json : « geo » donne 4 caractères par commune, dans l’ordre des noms (2 pour la latitude, 2 pour la longitude, base 64 ; espaces : hors métropole ou inconnue). « homonymes » : département de la commune retenue, la plus proche de Lyon, quand plusieurs portent ce nom. */
+function frGeo(j){var g=j.geo||"",A="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",n=function(i){return A.indexOf(g[i])*64+A.indexOf(g[i+1])};FR_GEO=Object.create(null);j.communes.split("|").forEach(function(c,i){i*=4;if(g[i]&&g[i]!==" ")FR_GEO[comKey(c)]=[n(i)/400+41,n(i+2)/250-5.5]});FR_DUP=j.homonymes||{}}
+function mdaPos(city){var k=comKey(city);return MDA_POS[k]||(FR_GEO&&FR_GEO[k.replace(/^(paris|marseille) \d.*$/,"$1")])||null}
+function mdaKm(a,b){var r=Math.PI/180,u=Math.sin((b[0]-a[0])*r/2),v=Math.sin((b[1]-a[1])*r/2);return 12742*Math.asin(Math.sqrt(u*u+Math.cos(a[0]*r)*Math.cos(b[0]*r)*v*v))}
+function mdaKmTxt(d){return d<1?"moins de 1 km":Math.round(d)+" km"}
+function mdaLinks(m){return m.liens.map(function(l){var pdf=isLocalPdf(l.url);return'<a class="lk'+(pdf?' pdf"'+pdfAttrs(l.url,m.nom+" · "+l.libelle):'"')+' href="'+esc(l.url)+'" target="_blank" rel="noopener" aria-label="'+esc(l.libelle+", "+m.nom+(pdf?" (PDF)":""))+'"><span>'+esc(l.libelle).replace(/ (\([^)]*\))$/,' <span class="nb">$1</span>')+'</span>'+(pdf?ICO_DOC:ICO_OUT)+'</a>'}).join("")}
+function mdaAdr(c){return c.adressage?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(c.adressage==="Non renseigné"?' unk':'')+'">'+esc(c.adressage)+'</span></span></p>':''}
+/* Ordre dans chaque MDA (choix du 29/12/2026) : adressage, adresse, horaires, puis ce qui reste à confirmer. */
+function mdaInfo(c){return mdaAdr(c)+'<p>'+esc(c.adresse)+'</p>'+(c.horaires?'<p class="cmp-h">'+esc(c.horaires)+'</p>':'')+(c.note?'<p class="cmp-n">'+esc(c.note)+'</p>':'')}
+function mdaCard(o){var c=o.m;return'<div class="cmp-v"><div class="cmp-b"><h4>'+esc(c.nom)+(o.d===null?'':' <span class="km">'+mdaKmTxt(o.d)+'</span>')+'</h4>'+(c.age_precise?'<p class="cmp-w">'+esc(c.age_precise)+'</p>':'')+mdaInfo(c)+'</div><div class="cmp-p">'+cmpTel(c.telephone)+'</div><div class="mda-l">'+mdaLinks(c)+'</div></div>'}
+function mdaRows(l){return'<ul class="cmp-r mda-r'+(l[0].d===null?'':' dist')+'">'+l.map(function(o){var c=o.m;return'<li><div class="mda-n"><b>'+esc(c.nom)+'</b>'+(c.age_precise?'<span>'+esc(c.age_precise)+'</span>':'')+'</div>'+(o.d===null?'':'<span class="km">'+mdaKmTxt(o.d)+'</span>')+'<div class="mda-i">'+mdaInfo(c)+'</div><div class="cmp-p">'+cmpTel(c.telephone)+'</div><div class="mda-l">'+mdaLinks(c)+'</div></li>'}).join("")+'</ul>'}
+/* Recherche par nom : « MDA Annonay », « maison des ados Lyon »… : tous les mots tapés doivent être dans la fiche ou dans les noms et adresses des MDA. */
+function mdaHay(h,q){h+=" "+nz(MDAS.map(function(m){return m.nom+" "+m.adresse}).join(" "));return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
+var MDA_FAR=60,MDA_NEAR=10;
+function mdaDir(far){var l=(D[W.id][13]||[])[0],u=l&&(l.url||l[1]);return'<p class="cmp-m">'+(far?"Ville éloignée : chercher d’abord dans l’":"Une autre MDA peut être plus proche : voir l’")+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">annuaire national des MDA</a>':"annuaire national des MDA")+'.</p>'}
+function mdaFill(el){
+ /* Ville du haut, y compris celle dont le secteur est incertain (Brignais) : la distance, elle, est connue. */
+ var up=cmpCity(document.getElementById("com").value);
+ if(up&&(S.cl||up.e==="?")){if(!W.city||W.city.l!==up.l){W.city=up;W.txt=up.l}W.top=true}
+ else if(W.top){W.top=false;if(W.city){W.city=null;W.txt=""}}
+ if(!W.city)W.askC=true;
+ var key=W.askC?"c":"-";
+ if(W.built!==key||!el.firstChild){W.built=key;el.innerHTML=(W.askC?'<div class="cmp-ask">'+CMP_ASK+'</div>':'')+'<div class="cmp-out"></div>'}
+ var inp=el.querySelector("#cmp-com");if(inp){if(document.activeElement!==inp&&inp.value!==W.txt)inp.value=W.txt;el.querySelector(".cmp-x").hidden=!inp.value}
+ var city=W.city,pos=city&&mdaPos(city.l),html="",list=MDAS.map(function(m){return{m:m,d:pos?mdaKm(pos,m.position):null}}),top=[],title="",note="",dir="";
+ if(pos){
+  list.sort(function(a,b){return a.d-b.d});top=list.splice(0,1);var dep=!MDA_POS[comKey(city.l)]&&FR_DUP[comKey(city.l)];
+  var out=city.e==="H"&&top[0].d>MDA_NEAR;title=(out?"La plus proche parmi nos "+MDAS.length+" MDA · ":"MDA la plus proche · ")+city.l+(dep?" ("+dep+")":"");
+  /* Hors du Rhône et à plus de MDA_NEAR km, une autre MDA peut être plus proche : annuaire national, en premier au-delà de MDA_FAR km. */
+  if(out){dir=mdaDir(top[0].d>MDA_FAR);if(top[0].d>MDA_FAR){html+=dir;dir=""}}
+  note="Distances à vol d’oiseau, depuis le centre de la commune."+(dep?" Plusieurs communes portent ce nom : celle du "+dep+", la plus proche de Lyon, est utilisée.":"");
+ }else if(city){
+  if(!FR_GEO&&!FR_KO)frLoad();
+  html+='<p class="cmp-m" role="status">'+(FR_GEO?'Distance inconnue pour <b>'+esc(city.l)+'</b>.':FR_KO?'Distances indisponibles : rechargez la page.':'Calcul des distances…')+'</p>';
+ }else if(W.txt.trim().length>=3){var r=lookup(W.txt);html+='<p class="cmp-m" role="status">'+(r&&r.many?"Plusieurs villes correspondent : précisez le nom.":comFind(W.txt).l.length?"Choisissez la ville dans la liste proposée.":FR_KO&&!FR?"Communes hors du Rhône indisponibles : rechargez la page.":"Ville non reconnue.")+'</p>'}
+ else if(S.etab&&MDA_SECT[S.etab]){
+  /* Secteur seul : ses MDA (« secteurs » de mda.json), dans l’ordre du fichier, sans distance. */
+  var sect=MDA_SECT[S.etab];top=sect.map(function(n){return list.filter(function(o){return o.m.nom===n})[0]}).filter(Boolean);list=list.filter(function(o){return top.indexOf(o)<0});
+  title=S.etab==="H"?"MDA hors du Rhône":"MDA du secteur "+ETAB_LABEL[S.etab];
+ }
+ if(top.length){
+  html+='<p class="cmp-t" role="status">'+esc(title)+'</p>'+(top.length>1?mdaRows(top):'<div class="cmp-g one">'+mdaCard(top[0])+'</div>')+dir+(note?'<p class="cmp-m mda-d">'+esc(note)+'</p>':'');
+ }
+ if(list.length)html+='<button type="button" class="cmp-all" aria-expanded="'+W.all+'">'+(W.all?"Masquer":"Voir")+' les '+list.length+(top.length?' autres':'')+' MDA</button>';
+ if(list.length&&W.all)html+=mdaRows(list);
+ el.querySelector(".cmp-out").innerHTML=html;
+}
 /* Met à jour toute la page sans que la fiche bouge sous le doigt. */
 function cmpKeep(fn){var el=document.querySelector("#res .item.open .cmp"),y=el&&el.getBoundingClientRect().top;fn();el=document.querySelector("#res .item.open .cmp");if(!el)return;var d=el.getBoundingClientRect().top-y;if(Math.abs(d)>1){room(window.scrollY+d);window.scrollBy(0,d)}if(W&&W.city)reveal(el.closest(".item"))}
 function cmpType(inp){
  W.txt=inp.value;var c=cmpCity(W.txt),x=D[W.id],el=inp.closest(".cmp"),com=document.getElementById("com");
  if(c&&W.city&&W.city.l===c.l){cmpFill(el);return}
  W.city=c;
- if(c&&c.e===x[1])cmpKeep(function(){com.value=c.l;setCom()});
+ if(c&&(isHouse(x)||c.e===x[1]))cmpKeep(function(){com.value=c.l;setCom()});
  else if(S.cl)cmpKeep(function(){var k=S.etab==="H"?null:S.etab;com.value="";S.zone=S.cl=S.bad=null;S.etab=k;render()});
  else cmpFill(el);
 }
@@ -428,7 +453,7 @@ function tabPlace(prev){var t=document.getElementById("tabs"),on=t.querySelector
 function animateRows(){var o=document.getElementById("res"),now={},k=0;Array.prototype.forEach.call(o.querySelectorAll(".item,.cat-head"),function(el){var key=el.classList.contains("item")?"i"+el.querySelector("button.row").getAttribute("data-id"):"h"+el.getAttribute("data-cat");now[key]=1;if(!CALM&&SEEN&&!SEEN[key]){el.classList.add("in");el.style.setProperty("--i",Math.min(k++,12))}});SEEN=now}
 window.addEventListener("resize",function(){tabPlace(null)});
 document.getElementById("tabs").addEventListener("scroll",function(){this.classList.toggle("end",this.scrollLeft+this.clientWidth>=this.scrollWidth-4)});
-function render(){document.querySelector(".work").style.minHeight="";segs();fsum();var q=nz(document.getElementById("q").value),sp=q?[]:S.spe,r;if(q){r=D.filter(function(x){return !isReflex(x)&&nz(x[0]+" "+ETAB_LABEL[x[1]]+" "+x[7]+" "+typesOf(x).join(" ")).indexOf(q)>=0})}else{r=D.filter(function(x){if(isReflex(x))return false;if(S.age&&x[2].indexOf(S.age)<0)return false;if(!matchesGeography(x))return false;if(S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;if(sp.length&&!sp.some(function(s){return x[5].indexOf(s)>=0}))return false;return true})}
+function render(){document.querySelector(".work").style.minHeight="";segs();fsum();var q=nz(document.getElementById("q").value),sp=q?[]:S.spe,r;if(q){r=D.filter(function(x){var h=nz(x[0]+" "+ETAB_LABEL[x[1]]+" "+x[7]+" "+typesOf(x).join(" "));return !isReflex(x)&&(h.indexOf(q)>=0||isHouse(x)&&mdaHay(h,q))})}else{r=D.filter(function(x){if(isReflex(x))return false;if(S.age&&x[2].indexOf(S.age)<0)return false;if(!matchesGeography(x))return false;if(S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;if(sp.length&&!sp.some(function(s){return x[5].indexOf(s)>=0}))return false;return true})}
 var sm=function(x){
  if(q)return 0;
  if(S.zone){
@@ -475,7 +500,10 @@ function reveal(it){requestAnimationFrame(function(){var r=it.getBoundingClientR
 function ready(){return!!((S.etab||S.cl)&&S.age&&S.mode.length&&S.spe.length)}
 /* Pied du panneau : critères cochés et nombre de dispositifs sur le bouton. */
 function goFill(n){var ok={sect:!!(S.etab||S.cl),age:!!S.age,mode:S.mode.length>0,spe:S.spe.length>0};Array.prototype.forEach.call(document.querySelectorAll("#panel [data-k]"),function(r){var k=r.getAttribute("data-k"),on=ok[k];r.classList.toggle("ok",on);r.querySelector(".st").textContent=on?" : choisi":" : à choisir"});
- document.getElementById("go-n").textContent=n;document.getElementById("go-w").textContent=n>1?"dispositifs":"dispositif";document.getElementById("go-l").textContent=n===0?"Aucun dispositif":n===1?"Voir le dispositif":"Voir les "+n+" dispositifs"}
+ document.getElementById("go-n").textContent=n;document.getElementById("go-w").textContent=n>1?"dispositifs":"dispositif";document.getElementById("go-l").textContent=n===0?"Aucun dispositif":n===1?"Voir le dispositif":"Voir les dispositifs";var gc=document.getElementById("go-c");gc.textContent=n;gc.hidden=n===0;document.getElementById("fold").classList.toggle("zero",n===0);rsShow()}
+/* « Réinitialiser » : visible seulement s’il y a quelque chose à effacer (filtre, ville ou recherche) */
+function rsShow(){document.getElementById("rs").hidden=!(S.etab||S.cl||S.age||S.mode.length||S.spe.length||["com","speq","q"].some(function(i){return document.getElementById(i).value.trim()}))}
+document.addEventListener("input",rsShow);
 function flabels(){var p=[];if(S.etab==="H")p.push(S.cl?S.cl+" (hors secteur)":"Hors secteur");else if(S.cl)p.push(S.cl);else if(S.etab&&EN[S.etab])p.push(EN[S.etab][0]);if(S.age)p.push(AGES.filter(function(a){return a[0]===S.age})[0][1]);S.mode.forEach(function(m){p.push(MODES.filter(function(x){return x[0]===m})[0][1])});S.spe.forEach(function(k){var x=SPE.filter(function(y){return y[0]===k})[0];if(x)p.push(x[1])});return p}
 function fsum(){var p=flabels(),e=document.getElementById("fsum");e.innerHTML=p.length?p.map(function(t){return'<span>'+esc(t)+'</span>'}).join(""):'<span class="none">Aucun filtre</span>'}
 /* Garde assez de hauteur sous la liste pour que la page puisse rester (ou aller) à la position y. */
@@ -487,11 +515,13 @@ function toResults(){var t=document.querySelector(".ts-inline");room(t.getBoundi
 function fold(on){var pn=document.getElementById("panel");pn.classList.toggle("folded",on);document.getElementById("fold").setAttribute("aria-expanded",String(!on));document.getElementById("unfold").setAttribute("aria-expanded",String(!on));if(on){toResults();document.getElementById("unfold").focus({preventScroll:true})}else{pn.scrollIntoView({behavior:CALM?"auto":"smooth",block:"start"});document.getElementById("fold").focus({preventScroll:true})}}
 document.getElementById("fold").onclick=function(){if(!ready()){toResults();document.getElementById("res-title").focus({preventScroll:true});return}compact(true,"go")};document.getElementById("unfold").onclick=function(){compact(false)};
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
-document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render()};
+document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render();var v=document.querySelector("#etab .ch");if(v)v.focus({preventScroll:true})};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
 /* cmp.json : sans lui, les fiches CMP gardent leur affichage simple. */
 var CMP_LOAD=fetch("./cmp.json?v=20261228-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
-fetch("./dispositifs.json?v=20261229-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return CMP_LOAD.then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+/* mda.json : sans lui, la fiche « Maison des adolescents » garde l’affichage simple. */
+var MDA_LOAD=fetch("./mda.json?v=20261229-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MDAS=j.mda||[];MDA_POS=j.villes||{};MDA_SECT=j.secteurs||{}}).catch(function(){});
+fetch("./dispositifs.json?v=20261229-6").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */

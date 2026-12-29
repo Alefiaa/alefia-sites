@@ -1,7 +1,7 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
   "genere_le": "2026-12-28",
-  "nombre": 67,
+  "nombre": 63,
   "dispositifs": [
     {
       "dispositif": "3018 e-enfance",
@@ -587,7 +587,7 @@
       "prise_en_charge_rapide": false
     },
     {
-      "dispositif": "Maison des Ados - Roanne",
+      "dispositif": "Maison des adolescents",
       "etablissement": {
         "code": "H",
         "libelle": "Hors secteur"
@@ -615,53 +615,11 @@
           "Thymique/Anxieux"
         ]
       },
-      "territoire": "ROANNE",
-      "details": "Téléphone : 09 83 78 78 05. Mobile : 07 61 07 01 03.",
-      "telephone": "09 83 78 78 05",
-      "adressage": "Présentation spontanée",
-      "lien": "https://mda-roanne.fr/",
-      "verifie": 1,
-      "types": [
-        "Maison des adolescents"
-      ],
-      "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
-    },
-    {
-      "dispositif": "Maison des Ados - L’Arbresle",
-      "etablissement": {
-        "code": "S",
-        "libelle": "Saint-Cyr"
-      },
-      "ages": {
-        "codes": "EAJ",
-        "libelles": [
-          "Enfant",
-          "Ado",
-          "Jeune adulte"
-        ]
-      },
-      "modalite": {
-        "codes": "a",
-        "libelles": [
-          "Ambulatoire"
-        ]
-      },
-      "objectif": "",
-      "caracteristiques": {
-        "codes": "tyx",
-        "libelles": [
-          "TS/IS",
-          "Psychotique",
-          "Thymique/Anxieux"
-        ]
-      },
-      "territoire": "ARBRESLE",
-      "details": "04 74 60 59 00",
-      "telephone": "04 74 60 59 00",
-      "adressage": "Présentation spontanée",
-      "lien": "https://www.instagram.com/p/DeRhrQcCPnC/?img_index=1",
+      "territoire": "",
+      "details": "Maison des ados (MDA) : Rhône (Lyon 3e), L’Arbresle, Villefranche, Belleville, Vienne, Le Péage-de-Roussillon, Beaurepaire, Bourgoin-Jallieu, Saint-Étienne, Roanne, Bourg-en-Bresse, Oyonnax, Annonay, Mâcon.",
+      "telephone": "",
+      "adressage": "",
+      "lien": "",
       "verifie": 1,
       "types": [
         "Maison des adolescents"
@@ -669,12 +627,8 @@
       "secteur": "Hors secteur",
       "liens": [
         {
-          "libelle": "Page du service",
-          "url": "https://www.instagram.com/p/DeRhrQcCPnC/?img_index=1"
-        },
-        {
-          "libelle": "Flyer non officiel (généré par IA)",
-          "url": "pdf/flyer-mda-arbresle.pdf"
+          "libelle": "Annuaire général (ANMDA)",
+          "url": "https://anmda.fr/index.php/fr/annuaire-mda"
         }
       ],
       "prise_en_charge_rapide": true
@@ -1744,57 +1698,6 @@
       "prise_en_charge_rapide": true
     },
     {
-      "dispositif": "Maison des Ados du Rhône (69003)",
-      "etablissement": {
-        "code": "H",
-        "libelle": "Hors secteur"
-      },
-      "ages": {
-        "codes": "EAJ",
-        "libelles": [
-          "Enfant",
-          "Ado",
-          "Jeune adulte"
-        ]
-      },
-      "modalite": {
-        "codes": "a",
-        "libelles": [
-          "Ambulatoire"
-        ]
-      },
-      "objectif": "",
-      "caracteristiques": {
-        "codes": "tyx",
-        "libelles": [
-          "TS/IS",
-          "Psychotique",
-          "Thymique/Anxieux"
-        ]
-      },
-      "territoire": "RHONE",
-      "details": "Adressage non nécessaire",
-      "telephone": "04 37 23 65 03",
-      "adressage": "Présentation spontanée",
-      "lien": "https://mda69.fr/",
-      "verifie": 1,
-      "types": [
-        "Maison des adolescents"
-      ],
-      "secteur": "Hors secteur",
-      "liens": [
-        {
-          "libelle": "Page du service",
-          "url": "https://mda69.fr/"
-        },
-        {
-          "libelle": "Flyer non officiel (généré par IA)",
-          "url": "pdf/flyer-mda-rhone.pdf"
-        }
-      ],
-      "prise_en_charge_rapide": true
-    },
-    {
       "dispositif": "Mouv'Ado",
       "etablissement": {
         "code": "V",
@@ -1956,48 +1859,6 @@
         "Hôpital de jour"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
-    },
-    {
-      "dispositif": "Maison des Ados - Villefranche",
-      "etablissement": {
-        "code": "S",
-        "libelle": "Saint-Cyr"
-      },
-      "ages": {
-        "codes": "EAJ",
-        "libelles": [
-          "Enfant",
-          "Ado",
-          "Jeune adulte"
-        ]
-      },
-      "modalite": {
-        "codes": "a",
-        "libelles": [
-          "Ambulatoire"
-        ]
-      },
-      "objectif": "",
-      "caracteristiques": {
-        "codes": "tyx",
-        "libelles": [
-          "TS/IS",
-          "Psychotique",
-          "Thymique/Anxieux"
-        ]
-      },
-      "territoire": "VF",
-      "details": "",
-      "telephone": "",
-      "adressage": "Présentation spontanée",
-      "lien": "https://anmda.fr/fr/maison-des-adolescents-de-villefranche",
-      "verifie": 1,
-      "types": [
-        "Maison des adolescents"
-      ],
-      "secteur": "Hors secteur",
       "liens": [],
       "prise_en_charge_rapide": true
     },
@@ -2298,48 +2159,6 @@
         "Hôpital de jour"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
-    },
-    {
-      "dispositif": "Maison des Ados - Vienne",
-      "etablissement": {
-        "code": "H",
-        "libelle": "Hors secteur"
-      },
-      "ages": {
-        "codes": "EAJ",
-        "libelles": [
-          "Enfant",
-          "Ado",
-          "Jeune adulte"
-        ]
-      },
-      "modalite": {
-        "codes": "a",
-        "libelles": [
-          "Ambulatoire"
-        ]
-      },
-      "objectif": "",
-      "caracteristiques": {
-        "codes": "tyx",
-        "libelles": [
-          "TS/IS",
-          "Psychotique",
-          "Thymique/Anxieux"
-        ]
-      },
-      "territoire": "VIENNE",
-      "details": "",
-      "telephone": "",
-      "adressage": "Présentation spontanée",
-      "lien": "https://www.auvergne-rhone-alpes.ars.sante.fr/maisons-des-adolescents-mda-en-auvergne-rhone-alpes",
-      "verifie": 1,
-      "types": [
-        "Maison des adolescents"
-      ],
-      "secteur": "Hors secteur",
       "liens": [],
       "prise_en_charge_rapide": true
     },
@@ -2767,7 +2586,7 @@
       "prise_en_charge_rapide": false
     },
     {
-      "dispositif": "Psypro",
+      "dispositif": "PSYPRO",
       "etablissement": {
         "code": "H",
         "libelle": "Hors secteur"
@@ -2895,8 +2714,8 @@
         ]
       },
       "territoire": "",
-      "details": "Neuromodulation transcrânienne (tDCS) et stimulation magnétique transcrânienne (rTMS), au sein du service des urgences psychiatriques. Pas de contact propre publié : secrétariat de l'unité psychiatrique de crise 04 72 11 00 75. Pavillon M, Hôpital Edouard Herriot.",
-      "telephone": "",
+      "details": "Neuromodulation transcrânienne (tDCS) et stimulation magnétique transcrânienne (rTMS), au sein du service des urgences psychiatriques. Pas de contact propre publié : secrétariat de l'unité psychiatrique de crise. Pavillon M, Hôpital Edouard Herriot.",
+      "telephone": "04 72 11 00 75",
       "adressage": "Adressage médical obligatoire",
       "lien": "https://www.chu-lyon.fr/service-urgences-psychiatriques-edouard-herriot",
       "verifie": 0,

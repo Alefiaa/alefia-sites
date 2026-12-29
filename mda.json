@@ -1,0 +1,259 @@
+{
+ "source": "Base Notion « MDA JSON » (copie statique) ; positions : api-adresse.data.gouv.fr et geo.api.gouv.fr",
+ "genere_le": "2026-12-29",
+ "mda": [
+  {
+   "nom": "MDA du Rhône (Lyon 3e)",
+   "nom_notion": "Maison des Ados du Rhône (69003)",
+   "position": [45.75308, 4.84997],
+   "adresse": "1 bis cours Gambetta, 69003 Lyon",
+   "age_precise": "11 à 21 ans et/ou leur famille",
+   "telephone": "04 37 23 65 03",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "Accueil sans rendez-vous : lundi, mercredi, jeudi et vendredi 14h30-16h30",
+   "note": "",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://mda69.fr/"
+    },
+    {
+     "libelle": "Flyer non officiel (généré par IA)",
+     "url": "pdf/flyer-mda-rhone.pdf"
+    }
+   ]
+  },
+  {
+   "nom": "MDA L’Arbresle",
+   "nom_notion": "Maison des Ados - L’Arbresle",
+   "position": [45.82781, 4.61022],
+   "adresse": "L’Arborescence, 117 rue Pierre-Passemard, 69210 L’Arbresle",
+   "age_precise": "11 à 25 ans et leur famille",
+   "telephone": "04 74 60 59 00",
+   "adressage": "Sur rendez-vous",
+   "horaires": "Mardi et mercredi 14h-18h",
+   "note": "",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://www.instagram.com/p/DeRhrQcCPnC/?img_index=1"
+    },
+    {
+     "libelle": "Flyer non officiel (généré par IA)",
+     "url": "pdf/flyer-mda-arbresle.pdf"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Villefranche",
+   "nom_notion": "Maison des Ados - Villefranche",
+   "position": [45.9907, 4.72069],
+   "adresse": "22 rue Dessaigne, 69400 Villefranche-sur-Saône",
+   "age_precise": "11 à 25 ans",
+   "telephone": "04 74 60 59 00",
+   "adressage": "Présentation spontanée",
+   "horaires": "Lundi, mardi et jeudi 14h-18h, mercredi 14h-19h, vendredi dès 14h",
+   "note": "Âge maximum et horaires du vendredi à confirmer par téléphone",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "http://mda-villefranche.fr"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Belleville",
+   "nom_notion": "Maison des Ados - Belleville-en-Beaujolais (antenne de Villefranche)",
+   "position": [46.10577, 4.73812],
+   "adresse": "17 rue du 14 juillet, 69220 Belleville-en-Beaujolais",
+   "age_precise": "",
+   "telephone": "04 74 60 59 00",
+   "adressage": "Sur rendez-vous",
+   "horaires": "Mardi et jeudi 13h-18h",
+   "note": "Adresse et heures à confirmer par téléphone",
+   "liens": [
+    {
+     "libelle": "Mission locale Beaujolais",
+     "url": "https://www.mlbeaujolais.org/sante-handicap"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Vienne",
+   "nom_notion": "Maison des Ados - Vienne",
+   "position": [45.5211, 4.87255],
+   "adresse": "4 rue Emile Romanet, 38200 Vienne",
+   "age_precise": "12 à 21 ans ou 11 à 25 ans",
+   "telephone": "04 74 53 89 21",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "Lundi au vendredi 9h-17h, mercredi jusqu’à 18h. Sans rendez-vous : vendredi 12h-15h seulement",
+   "note": "Âge à confirmer par téléphone",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://www.maisondesadolescents-isere.fr/mda-bassin-isere-rhodanienne/#antennes"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Le Péage-de-Roussillon",
+   "nom_notion": "Maison des Ados - Le Péage-de-Roussillon (antenne de Vienne)",
+   "position": [45.37384, 4.79899],
+   "adresse": "4 rue des Ayencins, 38550 Le Péage-de-Roussillon",
+   "age_precise": "11 à 25 ans",
+   "telephone": "04 74 53 89 21",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "Sans rendez-vous : jeudi 12h30-15h seulement (hors vacances scolaires)",
+   "note": "",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://www.maisondesadolescents-isere.fr/mda-bassin-isere-rhodanienne/"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Beaurepaire",
+   "nom_notion": "Maison des Ados - Beaurepaire (antenne de Vienne)",
+   "position": [45.33768, 5.05813],
+   "adresse": "214 avenue du Général de Gaulle, 38270 Beaurepaire",
+   "age_precise": "11 à 25 ans",
+   "telephone": "04 74 53 89 21",
+   "adressage": "Sur rendez-vous",
+   "horaires": "",
+   "note": "Horaires à confirmer par téléphone",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://www.maisondesadolescents-isere.fr/mda-bassin-isere-rhodanienne/"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Bourgoin-Jallieu",
+   "nom_notion": "Maison des Ados - Bourgoin-Jallieu (Nord Isère)",
+   "position": [45.58485, 5.27723],
+   "adresse": "13 allée des Marettes, 4e étage, 38300 Bourgoin-Jallieu",
+   "age_precise": "12 à 21 ans et leur famille",
+   "telephone": "04 76 84 23 93",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "Lundi au vendredi 9h-12h et 13h30-18h (17h le jeudi) ; vacances scolaires 9h-12h et 13h-17h",
+   "note": "",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://www.maisondesadolescents-isere.fr/mda-bassin-nord-isere/"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Saint-Étienne",
+   "nom_notion": "Maison des Ados - Saint-Étienne",
+   "position": [45.438, 4.38449],
+   "adresse": "20 rue Michel Rondet, 42000 Saint-Étienne",
+   "age_precise": "11 à 25 ans",
+   "telephone": "04 82 77 76 46 / 07 56 36 06 61",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "Accueil libre : lundi au vendredi 13h-18h. Sur rendez-vous : aussi lundi, mardi, jeudi et vendredi 9h-12h",
+   "note": "",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://mda-saint-etienne.fr/"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Roanne",
+   "nom_notion": "Maison des Ados - Roanne",
+   "position": [46.0404, 4.07478],
+   "adresse": "27 impasse Chassain de la Plasse, 42300 Roanne",
+   "age_precise": "11 à 25 ans",
+   "telephone": "09 83 78 78 05 / 07 61 07 01 03",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "Lundi au vendredi 13h-18h. Sur rendez-vous seulement : mardi 9h-12h et 18h-19h, jeudi 9h-12h",
+   "note": "",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://mda-roanne.fr/"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Bourg-en-Bresse",
+   "nom_notion": "Maison des Ados - Bourg-en-Bresse (Ain)",
+   "position": [46.20586, 5.22378],
+   "adresse": "7 rue Général Debeney, 01000 Bourg-en-Bresse",
+   "age_precise": "11 à 21 ans environ",
+   "telephone": "04 37 62 15 60",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "",
+   "note": "Horaires à confirmer par téléphone",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://maisondesados01.fr/"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Oyonnax",
+   "nom_notion": "Maison des Ados - Oyonnax (antenne de l’Ain)",
+   "position": [46.258, 5.64547],
+   "adresse": "116 cours de Verdun, 01100 Oyonnax",
+   "age_precise": "11 à 21 ans environ",
+   "telephone": "04 37 62 15 60",
+   "adressage": "Présentation spontanée / Sur rendez-vous",
+   "horaires": "",
+   "note": "Horaires à confirmer par téléphone",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://maisondesados01.fr/"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Annonay",
+   "nom_notion": "Maison des Ados - Annonay (Ardèche)",
+   "position": [45.24306, 4.66973],
+   "adresse": "35 avenue de l’Europe, 07100 Annonay",
+   "age_precise": "12 à 20 ans",
+   "telephone": "04 81 52 00 80",
+   "adressage": "Non renseigné",
+   "horaires": "Mardi, mercredi et jeudi 10h-18h, vendredi 15h-19h",
+   "note": "Âge à confirmer par téléphone",
+   "liens": [
+    {
+     "libelle": "Fiche ANMDA",
+     "url": "https://anmda.fr/fr/maison-des-adolescents-dannonay"
+    }
+   ]
+  },
+  {
+   "nom": "MDA Mâcon",
+   "nom_notion": "Maison des Ados - Mâcon (Saône-et-Loire)",
+   "position": [46.30949, 4.82859],
+   "adresse": "22 rue de l’Héritan, 71000 Mâcon",
+   "age_precise": "11 à 25 ans",
+   "telephone": "03 85 20 56 80",
+   "adressage": "Non renseigné",
+   "horaires": "Lundi au jeudi 9h-12h et 13h-18h30, vendredi 9h-12h",
+   "note": "",
+   "liens": [
+    {
+     "libelle": "Page du service",
+     "url": "https://www.maisondesados71.fr/maison-des-adolescents-macon-siege-social"
+    }
+   ]
+  }
+ ],
+ "secteurs": {
+  "V": ["MDA du Rhône (Lyon 3e)"],
+  "S": ["MDA L’Arbresle", "MDA Villefranche", "MDA Belleville", "MDA du Rhône (Lyon 3e)", "MDA Roanne"],
+  "J": ["MDA du Rhône (Lyon 3e)", "MDA Vienne", "MDA L’Arbresle", "MDA Saint-Étienne"],
+  "H": ["MDA Vienne", "MDA Le Péage-de-Roussillon", "MDA Beaurepaire", "MDA Bourgoin-Jallieu", "MDA Saint-Étienne", "MDA Roanne", "MDA Bourg-en-Bresse", "MDA Oyonnax", "MDA Annonay", "MDA Mâcon"]
+ },
+ "villes": {"lyon 1er":[45.7701,4.8264],"lyon 2e":[45.7464,4.8265],"lyon 3e":[45.7514,4.8685],"lyon 4e":[45.7805,4.826],"lyon 5e":[45.756,4.8012],"lyon 6e":[45.7753,4.8548],"lyon 7e":[45.7321,4.8393],"lyon 8e":[45.7342,4.8695],"lyon 9e":[45.7836,4.8128],"villeurbanne":[45.7719,4.8898],"bron":[45.7355,4.9116],"decines charpieu":[45.7759,4.9589],"meyzieu":[45.7785,5.0114],"vaulx en velin":[45.7776,4.925],"rillieux la pape":[45.8265,4.895],"caluire et cuire":[45.7986,4.8494],"neuville sur saone":[45.8821,4.8404],"chassieu":[45.7366,4.9638],"genas":[45.7286,5.0172],"saint cyr au mont d or":[45.8216,4.8162],"l arbresle":[45.8347,4.6102],"villefranche sur saone":[45.9837,4.726],"tarare":[45.9071,4.4302],"belleville en beaujolais":[46.1145,4.7291],"anse":[45.9451,4.7049],"beaujeu":[46.1585,4.5802],"thizy les bourgs":[46.0505,4.3109],"amplepuis":[45.966,4.317],"gleize":[45.9915,4.6883],"lamure sur azergues":[46.053,4.5088],"le bois d oingt":[45.9184,4.5756],"monsols":[46.2222,4.5149],"tassin la demi lune":[45.7637,4.7521],"brindas":[45.7183,4.703],"sainte foy les lyon":[45.7362,4.7926],"oullins":[45.714,4.8009],"saint genis laval":[45.6922,4.7929],"irigny":[45.6747,4.8143],"mornant":[45.6162,4.6747],"yzeron":[45.7115,4.6038],"saint symphorien sur coise":[45.6314,4.4456],"saint laurent de chamousset":[45.7402,4.4688],"grigny":[45.6104,4.7858],"givors":[45.5845,4.7561],"condrieu":[45.4748,4.7516],"feyzin":[45.6736,4.8589],"saint priest":[45.7014,4.9474],"saint symphorien d ozon":[45.6386,4.8666],"saint fons":[45.6997,4.8514],"venissieux":[45.7012,4.8805],"ecully":[45.7822,4.7737],"limonest":[45.8267,4.7682],"roanne":[46.0443,4.0797],"vienne":[45.5221,4.8803],"cailloux sur fontaines":[45.8592,4.8817],"colombier saugnieu":[45.7174,5.1084],"fleurieu sur saone":[45.8582,4.8566],"fontaines saint martin":[45.8445,4.8521],"fontaines sur saone":[45.8268,4.8537],"genay":[45.8989,4.8389],"jonage":[45.7886,5.0377],"jons":[45.7978,5.0798],"montanay":[45.8793,4.8657],"pusignan":[45.7571,5.0659],"rochetaillee sur saone":[45.8427,4.8396],"saint bonnet de mure":[45.6975,5.0241],"saint laurent de mure":[45.6842,5.0597],"sathonay camp":[45.8255,4.8792],"sathonay village":[45.8394,4.8858],"affoux":[45.8448,4.4116],"aigueperse":[46.2822,4.4268],"albigny sur saone":[45.8666,4.8284],"alix":[45.9162,4.6534],"amberieux":[45.9264,4.7427],"ancy":[45.8362,4.5098],"arnas":[46.0194,4.7102],"avenas":[46.2005,4.598],"azolette":[46.1917,4.4146],"bagnols":[45.9104,4.6205],"belleville":[46.0987,4.731],"belmont d azergues":[45.8673,4.6685],"bessenay":[45.7712,4.5484],"bibost":[45.7976,4.5494],"blace":[46.0364,4.6308],"bourg de thizy":[46.0404,4.2839],"brullioles":[45.7617,4.49],"brussieu":[45.745,4.5201],"bully":[45.8595,4.5786],"cenves":[46.2801,4.6632],"cercie":[46.1251,4.6702],"chambost allieres":[46.017,4.509],"chamelet":[45.9829,4.4973],"champagne au mont d or":[45.8006,4.7864],"charentay":[46.0814,4.6926],"charnay":[45.8876,4.6602],"chasselay":[45.8733,4.7699],"chatillon":[45.872,4.6487],"chazay d azergues":[45.8743,4.71],"chenas":[46.2142,4.7069],"chenelette":[46.1707,4.4895],"chessy":[45.8914,4.6168],"chevinay":[45.7767,4.5988],"chiroubles":[46.1853,4.6495],"civrieux d azergues":[45.8573,4.7121],"claveisolles":[46.0966,4.5095],"cogny":[45.9885,4.6012],"collonges au mont d or":[45.8188,4.8425],"corcelles en beaujolais":[46.1538,4.7254],"cours":[46.0968,4.3445],"cours la ville":[46.1101,4.3378],"couzon au mont d or":[45.8479,4.8214],"cublize":[46.0244,4.3921],"curis au mont d or":[45.8682,4.8201],"dardilly":[45.8133,4.7466],"denice":[46.0051,4.6503],"deux grosnes":[46.2379,4.5631],"dieme":[45.9615,4.4584],"dommartin":[45.8372,4.7122],"drace":[46.154,4.773],"emeringes":[46.224,4.6754],"eveux":[45.8256,4.6223],"fleurie":[46.1953,4.6942],"fleurieux sur l arbresle":[45.8406,4.6484],"frontenas":[45.9186,4.632],"grandris":[46.034,4.4599],"jarnioux":[45.9681,4.6331],"joux":[45.8895,4.368],"julienas":[46.2473,4.7052],"jullie":[46.244,4.6632],"la chapelle de mardore":[46.0514,4.355],"la mulatiere":[45.7338,4.8118],"lacenas":[45.9867,4.6447],"lachassagne":[45.9264,4.6779],"lancie":[46.1739,4.7295],"lantignie":[46.1584,4.6174],"le breuil":[45.8909,4.5889],"le perreon":[46.0691,4.587],"legny":[45.905,4.5742],"lentilly":[45.8166,4.6691],"les ardillats":[46.1885,4.5293],"les cheres":[45.8948,4.7454],"les olmes":[45.8849,4.5215],"les sauvages":[45.9245,4.3695],"letra":[45.9767,4.518],"liergues":[45.9643,4.6653],"limas":[45.9717,4.7196],"lissieu":[45.8582,4.7496],"lozanne":[45.853,4.6846],"lucenay":[45.9138,4.7095],"marchampt":[46.1086,4.5614],"marcilly d azergues":[45.8685,4.7301],"marcy":[45.9141,4.6755],"marcy l etoile":[45.7855,4.7129],"mardore":[46.068,4.3424],"marnand":[46.0304,4.3312],"meaux la montagne":[46.0444,4.4219],"moire":[45.9262,4.6034],"montmelas saint sorlin":[46.0201,4.6035],"morance":[45.8938,4.7016],"nuelles":[45.8497,4.6268],"odenas":[46.0935,4.6417],"oingt":[45.9503,4.5848],"ouroux":[46.2247,4.5818],"poleymieux au mont d or":[45.856,4.7927],"pommiers":[45.9581,4.6928],"pont trambouze":[46.0687,4.3114],"pontcharra sur turdine":[45.8755,4.4939],"porte des pierres dorees":[45.9628,4.6509],"pouilly le monial":[45.9554,4.6449],"poule les echarmeaux":[46.1458,4.4698],"propieres":[46.1909,4.4503],"quincie en beaujolais":[46.1118,4.614],"quincieux":[45.9168,4.7724],"ranchal":[46.125,4.3974],"regnie durette":[46.1531,4.6449],"rivolet":[46.0084,4.5829],"ronno":[45.9845,4.3902],"sain bel":[45.8115,4.6017],"saint appolinaire":[45.9772,4.4275],"saint bonnet des bruyeres":[46.2669,4.4721],"saint bonnet le troncy":[46.0781,4.4172],"saint christophe":[46.2538,4.5321],"saint clement de vers":[46.2272,4.4157],"saint clement sur valsonne":[45.926,4.4585],"saint cyr le chatoux":[46.0335,4.5382],"saint didier au mont d or":[45.8159,4.8003],"saint didier sur beaujeu":[46.1453,4.5341],"saint etienne des oullieres":[46.0645,4.6557],"saint etienne la varenne":[46.0765,4.6188],"saint forgeux":[45.8522,4.4583],"saint georges de reneins":[46.0587,4.7164],"saint germain au mont d or":[45.8842,4.8036],"saint germain nuelles":[45.8604,4.6167],"saint germain sur l arbresle":[45.8611,4.6122],"saint igny de vers":[46.2368,4.4381],"saint jacques des arrets":[46.257,4.6133],"saint jean d ardieres":[46.1287,4.723],"saint jean des vignes":[45.8746,4.683],"saint jean la bussiere":[46.0038,4.3341],"saint julien":[46.0252,4.648],"saint julien sur bibost":[45.7984,4.5087],"saint just d avray":[45.9994,4.4576],"saint lager":[46.1129,4.6728],"saint laurent d oingt":[45.9467,4.5617],"saint loup":[45.8936,4.4927],"saint mamert":[46.2472,4.5701],"saint marcel l eclaire":[45.8712,4.4279],"saint nizier d azergues":[46.083,4.4613],"saint pierre la palud":[45.7833,4.6163],"saint romain au mont d or":[45.8355,4.8224],"saint romain de popey":[45.855,4.5291],"saint verand":[45.9234,4.5208],"saint vincent de reins":[46.0715,4.3937],"sainte paule":[45.9722,4.5634],"salles arbuissonnas en beaujolais":[46.0449,4.6317],"sarcey":[45.8839,4.5572],"savigny":[45.8174,4.5599],"sourcieux les mines":[45.7979,4.6311],"taponas":[46.1238,4.7648],"ternand":[45.9508,4.5181],"theize":[45.9418,4.6277],"thel":[46.115,4.3681],"thizy":[46.0303,4.3135],"trades":[46.2745,4.5662],"val d oingt":[45.9386,4.5668],"valsonne":[45.9463,4.4264],"vaux en beaujolais":[46.0459,4.5801],"vauxrenard":[46.2207,4.6415],"vernay":[46.1639,4.5279],"ville sur jarnioux":[45.9693,4.5942],"villie morgon":[46.1612,4.6621],"ampuis":[45.5034,4.8079],"aveize":[45.6799,4.4744],"beauvallon":[45.5898,4.7041],"chabaniere":[45.5853,4.6187],"chambost longessaigne":[45.778,4.3784],"chaponnay":[45.6315,4.9584],"chaponost":[45.7089,4.7452],"charbonnieres les bains":[45.7792,4.743],"charly":[45.6527,4.7871],"chassagny":[45.6058,4.7305],"chaussan":[45.6387,4.6332],"coise":[45.6133,4.4665],"communay":[45.5977,4.8359],"corbas":[45.6654,4.9104],"courzieu":[45.7451,4.5695],"craponne":[45.7456,4.7294],"dareize":[45.9058,4.4881],"duerne":[45.677,4.5273],"echalas":[45.5501,4.7294],"francheville":[45.7386,4.7537],"grezieu la varenne":[45.7469,4.6799],"grezieu le marche":[45.661,4.4243],"grigny sur rhone":[45.6104,4.7858],"haute rivoire":[45.7172,4.4053],"la chapelle sur coise":[45.6513,4.4959],"la tour de salvagny":[45.8086,4.7129],"larajasse":[45.6073,4.5128],"les haies":[45.5122,4.7401],"les halles":[45.7175,4.4345],"loire sur rhone":[45.5482,4.7847],"longes":[45.5083,4.6861],"longessaigne":[45.7833,4.4277],"marennes":[45.6248,4.9097],"messimy":[45.6978,4.6748],"meys":[45.6813,4.4071],"millery":[45.6307,4.781],"mions":[45.6628,4.9467],"montagny":[45.6296,4.752],"montromant":[45.7111,4.541],"montrottier":[45.8014,4.4654],"orlienas":[45.6609,4.7207],"oullins pierre benite":[45.708,4.8112],"pierre benite":[45.703,4.8246],"pollionnay":[45.7707,4.6585],"pomeys":[45.6466,4.4452],"riverie":[45.5985,4.5883],"rontalon":[45.6554,4.6204],"saint andeol le chateau":[45.5886,4.6929],"saint andre la cote":[45.6313,4.5935],"saint clement les places":[45.7561,4.4207],"saint cyr sur le rhone":[45.5154,4.8242],"saint didier sous riverie":[45.5935,4.6069],"saint genis l argentiere":[45.7145,4.4926],"saint genis les ollieres":[45.7614,4.7248],"saint jean de touslas":[45.5733,4.6736],"saint laurent d agny":[45.6406,4.6828],"saint laurent de vaux":[45.73,4.6502],"saint martin en haut":[45.6583,4.5561],"saint maurice sur dargoire":[45.575,4.6393],"saint pierre de chandieu":[45.6471,5.0085],"saint romain en gal":[45.5402,4.8307],"saint romain en gier":[45.5637,4.7065],"saint sorlin":[45.6205,4.6282],"sainte catherine":[45.6036,4.5734],"sainte colombe":[45.5247,4.8582],"sainte consorce":[45.7765,4.6959],"sainte foy l argentiere":[45.7044,4.4705],"serezin du rhone":[45.6285,4.8248],"simandres":[45.6111,4.8718],"solaize":[45.6462,4.8331],"soucieu en jarrest":[45.677,4.6907],"souzy":[45.7027,4.4505],"taluyers":[45.6343,4.7265],"ternay":[45.6083,4.803],"thurins":[45.6809,4.6252],"toussieu":[45.6585,4.9819],"treves":[45.5358,4.6918],"tupin et semons":[45.4941,4.7776],"vaugneray":[45.73,4.6502],"vernaison":[45.6464,4.8121],"villecheneve":[45.8144,4.4082],"vourles":[45.6569,4.7691],"brignais":[45.6751,4.7527],"vindry sur turdine":[45.8886,4.4948]}
+}

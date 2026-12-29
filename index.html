@@ -105,7 +105,7 @@ main{padding-block:22px 48px}
    Téléphone (choix « V5 ») : barre collée en bas de l’écran tant que le panneau est visible, avec le nombre et « Voir ». */
 .panel-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 24px;padding-top:10px;border-top:1px solid var(--line)}
 /* Bouton « Voir les N dispositifs » : bouton « quiet » de la skill design-taste-frontend (button.mjs, dashboard, #6D28D9 : contour, rempli au survol), coins arrondis et non pastille
-   (la pastille est réservée aux filtres), sans flèche. Ordinateur : pleine largeur en bas du panneau, sous la situation ; téléphone : barre collée (choix du 25/12/2026). */
+   (la pastille est réservée aux filtres), sans flèche. Ordinateur (choix « C » du 29/12/2026) : petit, plein violet, en bas à droite, nombre dans une case blanche ; téléphone : barre collée (choix du 25/12/2026). */
 .ts-button {
   --ts-fill: #6d28d9;
   --ts-label: #ffffff;
@@ -225,12 +225,16 @@ main{padding-block:22px 48px}
   }
 }
 .panel-go .ts-button{font-weight:700}
-@media (min-width:761px){.panel-go{padding-top:2px;border-top:0}.panel-go .ts-button{flex:1 1 100%;min-block-size:36px;padding-block:.3em}}
-@media (hover:hover) and (pointer:fine){.panel-go .ts-button:hover{color:#fff}.panel-go .ts-button:hover::after{opacity:1;background:var(--ac)}}
+@media (min-width:761px){.panel-go{padding-top:0;border-top:0}.panel-go .ts-button{display:inline-flex;align-items:center;gap:12px;min-block-size:36px;padding:5px 5px 5px 16px;border-radius:10px;font-size:.92rem;line-height:1.25}.panel-go .ts-button.zero{padding-right:16px}}
+@media screen and (min-width:761px) and (forced-colors:none){#fold{color:#fff}#fold::before{background:var(--ac);box-shadow:none}#fold:active::after{opacity:.13}}
+@media screen and (min-width:761px) and (hover:hover) and (forced-colors:none){#fold:hover::before{background:var(--ac-d)}}
+.go-c{display:grid;place-items:center;min-width:28px;height:26px;padding:0 8px;border-radius:6px;background:#fff;color:var(--ac-d);font-weight:800;font-variant-numeric:tabular-nums}
 /* Téléphone : dans la barre collée, le bouton reste plein */
 @media (max-width:760px){.panel-go .ts-button{color:#fff}.panel-go .ts-button::before{background:var(--ac)}.panel-go .ts-button::after{content:"Voir";position:static;inset:auto;background:none;opacity:1;z-index:auto}}
 .go-n{display:none;margin:0;font-size:.9rem;color:var(--mu)}.go-n b{color:var(--tx)}
-button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ac);font-weight:600;text-decoration:underline;cursor:pointer}
+button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mu);font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}button.rs:hover{color:var(--ac-d)}
+/* Rien à effacer : caché, mais garde sa place (la page ne saute pas) */
+#rs[hidden]{display:block!important;visibility:hidden}
 /* Formulaire « Votre patient » (choix « L1e » du 25/12/2026, page « Votre patient : mise en page » du canevas) : une colonne d’étiquettes,
    chacune précédée d’une coche remplie quand le critère est choisi (fonction goFill) ; la situation en trois sous-lignes. */
 .line,.sit{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:16px}
@@ -436,7 +440,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  .line>.seg{justify-self:stretch}
  /* Les trois secteurs sur une seule ligne (dès 360 px de large) */
  #etab{gap:10px 6px}#etab .ch{padding:0 8px;white-space:nowrap}.trio{width:100%;gap:2px}.trio .ch{flex:1 1 auto}#etab .etab-filter-H{width:100%}
- #go-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ #go-l,.go-c{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .panel-go button::after{content:"Voir"}
  .panel.folded .line,.panel.folded .sit,.panel.folded .panel-go,.panel.folded #rs{display:none}
  .panel.folded .fsum{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex-basis:100%;order:3}
@@ -512,13 +516,29 @@ body.compact header{padding-top:80px}
 .cmp-p{display:flex;flex-wrap:wrap;gap:0 18px}.det .cmp .tel{margin-left:0}
 .cmp-g.one .tel{font-size:1.25rem}
 .det .cmp-m{font-size:.95rem}
+.km{color:var(--ac);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.cmp-v .km{margin-left:8px}
+.det .mda-d{font-size:.88rem;color:var(--mu)}
+.det .cmp-v .adr{margin:4px 0;font-size:1.09rem}.cmp .adr span{font-size:inherit}
+.mda-l{display:flex;flex-wrap:wrap;gap:8px 10px}
+.cmp-g.one:has(.mda-l) .cmp-v{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"b p" "b l";grid-template-rows:auto 1fr;align-items:start;gap:0 24px}.cmp-g.one:has(.mda-l) .cmp-b{grid-area:b}.cmp-g.one:has(.mda-l) .cmp-p{grid-area:p;margin-top:calc((26px - var(--rh))/2)}.cmp-v .mda-l{grid-area:l}.cmp-g.one:has(.mda-l) .cmp-p,.mda-r .cmp-p{flex-direction:column;align-items:flex-start}
+.cmp-r.mda-r li{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 16.4rem;grid-template-areas:"n i p" "n i l";grid-template-rows:auto 1fr;align-items:start;gap:0 24px;padding:14px 0}
+.cmp-r.mda-r.dist li{grid-template-columns:minmax(0,1fr) 4.6rem minmax(0,1.9fr) 16.4rem;grid-template-areas:"n k i p" "n k i l"}
+.mda-l .lk svg{flex:none}.mda-n{grid-area:n}.mda-r .km{grid-area:k;text-align:right;font-size:.98rem;line-height:1.35;color:var(--ac)}.mda-i{grid-area:i}.mda-r .mda-l{grid-area:l}.mda-r .cmp-p{grid-area:p;margin-top:calc((21px - var(--rh))/2)}
+/* Numéro (sans icône), page du service, flyer : textes alignés à gauche, icône des liens à droite comme sur tout le site, même pas entre les lignes. */
+.mda-r,.cmp-g.one{--rh:32px}.mda-r .mda-l,.cmp-v .mda-l{flex-direction:column;align-items:flex-start;gap:0}
+.det .mda-l .lk,.det .cmp:has(.mda-l) .cmp-p .tel{display:inline-flex;flex:none;justify-content:flex-start;gap:7px;min-height:var(--rh);padding:0;border:0;background:none;text-align:left}
+.det .mda-l .lk{font-size:.92rem;text-decoration:underline;text-underline-offset:4px}.cmp:has(.mda-l) .tel svg{display:none}.nb{white-space:nowrap}.cmp-m a{padding:12px 0}
+@media (pointer:coarse){.mda-r,.cmp-g.one{--rh:44px}}
+.det .mda-r .adr{margin:0 0 4px;font-size:.95rem}.det .mda-r .adr svg{width:18px;height:18px;margin-top:1px}.det .mda-r .cmp-n{color:#8A4B08;font-weight:600}
 .cmp-go{cursor:pointer;font-family:inherit}
 .cmp-all{min-height:44px;padding:0;border:0;background:none;color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.cmp-all:hover{color:var(--ac-d)}
 .cmp-r{width:100%;margin:0;padding:0;list-style:none}
 .cmp-r li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;align-items:center;gap:4px 24px;padding:8px 0;border-top:1px solid var(--line)}
-.cmp-r b{display:block;font-size:.98rem;line-height:1.35;color:#3B2A63}.cmp-r span{font-size:.88rem;color:var(--mu)}.det .cmp-r p{font-size:.88rem;line-height:1.45;color:var(--mu)}
+.cmp-r b{display:block;font-size:.98rem;line-height:1.35;color:#3B2A63}.cmp-r span{font-size:.88rem;color:var(--mu)}.mda-r .mda-n span{display:block;line-height:1.45}.mda-r .lk span{font-size:inherit;color:inherit}.det .cmp-r p{font-size:.88rem;line-height:1.45;color:var(--mu)}
 .item.open.still .det{animation:none}
-@media (max-width:760px){.cmp-f,.cmp .com-field{width:100%}.cmp .seg{align-self:stretch}.cmp-r li{grid-template-columns:minmax(0,1fr);padding:12px 0 4px}.cmp-g.one .cmp-v{align-items:flex-start;flex-direction:column;padding-bottom:12px}}
+@media (min-width:761px) and (max-width:1000px){.mda-r .lk.pdf>span{max-width:7.6rem}.cmp-r.mda-r li{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 10.4rem;gap:0 18px}.cmp-r.mda-r.dist li{grid-template-columns:minmax(0,1fr) 4.2rem minmax(0,1.7fr) 10.4rem}}
+@media (max-width:760px){.cmp-f,.cmp .com-field{width:100%}.cmp .seg{align-self:stretch}.cmp-r li{grid-template-columns:minmax(0,1fr);padding:12px 0 4px}.cmp-g.one .cmp-v{align-items:flex-start;flex-direction:column;padding-bottom:12px}.cmp-g.one:has(.mda-l) .cmp-v{display:flex}.cmp-g.one:has(.mda-l) .cmp-b{width:100%}.cmp-g.one:has(.mda-l) .cmp-p{margin-top:8px}.cmp-v h4:has(.km){display:flex;align-items:baseline;font-size:1.15rem}.cmp-v h4 .km{margin-left:auto;padding-left:10px}.cmp-g.one .mda-l{width:100%;padding-bottom:6px}
+.cmp-r.mda-r li,.cmp-r.mda-r.dist li{display:flex;flex-wrap:wrap;gap:0 18px;padding:14px 0 4px}.mda-n{flex:1 1 0;min-width:0}.mda-i{flex:1 0 100%;margin-top:8px}.mda-r .cmp-p,.mda-r .mda-l{display:contents}}
 </style>
 </head>
 <body>
@@ -563,7 +583,7 @@ body.compact header{padding-top:80px}
 <main class="w">
 
 <section class="panel" id="panel" aria-labelledby="f-title">
-<div class="panel-top"><h2 id="f-title" class="ts-title">Votre patient :</h2><button type="button" class="rs" id="rs">Réinitialiser</button><button type="button" class="unfold" id="unfold" aria-controls="panel" aria-expanded="true">Modifier</button><p class="fsum" id="fsum" aria-live="polite"></p></div>
+<div class="panel-top"><h2 id="f-title" class="ts-title">Votre patient :</h2><button type="button" class="rs" id="rs" hidden>Réinitialiser</button><button type="button" class="unfold" id="unfold" aria-controls="panel" aria-expanded="true">Modifier</button><p class="fsum" id="fsum" aria-live="polite"></p></div>
 <div class="line" data-k="sect"><span class="lab"><i class="ck" aria-hidden="true"></i>Secteur<span class="sr st"> : à choisir</span></span>
 <div id="etab"><div class="trio"></div><label class="com-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="com" placeholder="Ville du patient (Lyon 3e, Bron…)" autocomplete="off" aria-label="Ville, arrondissement ou code postal du patient"></label></div>
 </div>
@@ -577,7 +597,7 @@ body.compact header{padding-top:80px}
 <div class="grp grp-x" role="group" aria-label="Contexte de vie"><p>Contexte de vie</p><div class="chips-row" id="spe-x"></div></div>
 </div>
 </div>
-<div class="panel-go"><p class="go-n" aria-hidden="true"><b id="go-n">0</b> <span id="go-w">dispositif</span></p><button type="button" class="ts-button" id="fold" aria-controls="panel" aria-expanded="true"><span id="go-l">Voir les dispositifs</span></button></div>
+<div class="panel-go"><p class="go-n" aria-hidden="true"><b id="go-n">0</b> <span id="go-w">dispositif</span></p><button type="button" class="ts-button" id="fold" aria-controls="panel" aria-expanded="true"><span id="go-l">Voir les dispositifs</span> <span class="go-c" id="go-c">0</span></button></div>
 </section>
 
 <section class="ts-inline" aria-labelledby="res-title">
@@ -650,6 +670,6 @@ dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConn
 }
 </script>
 <div id="coml" role="listbox" aria-label="Villes proposées" hidden></div>
-<script src="./app.js?v=20261229-2"></script>
+<script src="./app.js?v=20261229-7"></script>
 </body>
 </html>
