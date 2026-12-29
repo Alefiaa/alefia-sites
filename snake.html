@@ -7,89 +7,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snake · Alèfia</title>
 <link rel="stylesheet" href="./fonts/public-sans.css">
+<link rel="stylesheet" href="./espace/bulle.css">
 <style>
-/* Design « S3 » (26/12/2026) : plateau + carnet de visite ; plateau vertical sur téléphone. */
-:root{--v:#6D28D9;--vd:#4C1D95;--ink:#2D2340;--mut:#5B4B75;--line:#E4DCF5;--lav:#F3EEFD;--bg:#FAF8FE}
+/* « Dans la bulle » (29/12/2026) : plateau au centre, compteurs en petites bulles ; styles communs dans espace/bulle.css. */
+:root{--v:#6D28D9;--vd:#4C1D95;--mut:#5B4B75;--line:#E4DCF5;--lav:#F3EEFD;--r:22px;
+ --l:clamp(260px,min(100vw - 420px,(100vh - 258px)*15/13),680px)}
+@supports(height:1dvh){:root{--l:clamp(260px,min(100vw - 420px,(100dvh - 258px)*15/13),680px)}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:980px;margin:0 auto;padding:32px 20px 8px}
-header{display:flex;align-items:center;gap:16px;margin:0 0 20px}
-h1{margin:0;font-size:36px;font-weight:800;color:var(--vd);letter-spacing:-.02em;line-height:1.1}
-h1 span{font-size:22px;font-weight:600;color:var(--mut);letter-spacing:0}
-.back{order:2;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--v);font-weight:700;font-size:14px;text-decoration:none;border-radius:10px}
-.back:hover{color:var(--vd);text-decoration:underline}
-.game{display:flex;gap:28px;align-items:flex-start;justify-content:center}
-.board-wrap{position:relative;flex:1 1 600px;max-width:600px;min-width:0}
-canvas{display:block;width:100%;height:auto;touch-action:none}
-.overlay{position:absolute;inset:var(--m,0) 0 0 0;display:flex;align-items:center;justify-content:center;padding:16px;background:#FAF8FED9;border-radius:16px}
+.jeu{display:grid;grid-template-columns:auto var(--l) auto;align-items:center;gap:0 34px}
+.sats{display:flex;flex-direction:column;align-items:center;gap:26px;width:136px}
+.sats .sat:first-child{margin-right:18px}.sats.d .sat:first-child{margin:0 0 0 14px}
+.board-wrap{position:relative;width:var(--l)}
+.board-wrap .verre{top:var(--m,0)}
+.hit .verre{box-shadow:0 0 0 3px #DC2626,0 0 0 7px rgba(255,255,255,.5),0 18px 50px rgba(76,29,149,.2)}
+canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:none}
+.overlay{position:absolute;inset:var(--m,0) 0 0 0;display:flex;align-items:center;justify-content:center;padding:16px;background:#FAF8FED9;border-radius:var(--r)}
 .dialog{width:100%;max-width:360px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:center;box-shadow:0 12px 32px #2E106520}
 .dialog h2{margin:0 0 8px;font-size:22px;font-weight:800;color:var(--vd);text-wrap:balance}
 .dialog p{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:pretty}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--v);border-radius:12px;background:#fff;color:var(--vd);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,transform .15s}
-.btn:hover{background:var(--lav)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid var(--v);border-radius:12px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.primary{width:100%;background:var(--v);color:#fff}
 .btn.primary:hover{background:var(--vd)}
-.btn:focus-visible,.back:focus-visible{outline:3px solid var(--v);outline-offset:2px}
-.carnet{flex:0 1 312px;min-width:270px;display:flex;flex-direction:column;gap:14px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}
-.carnet h2{margin:0;font-size:20px;font-weight:800;color:var(--vd)}
-.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.row span{flex:1;font-size:15px;font-weight:600}
-.row strong{font-size:22px;font-weight:800;color:var(--vd);font-variant-numeric:tabular-nums}
-.rec{display:flex;justify-content:space-between;padding-top:10px;font-size:14px;color:var(--mut)}
-.rec strong{color:var(--ink);font-variant-numeric:tabular-nums}
-.prog{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}
-.segs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
-.segs i{height:8px;border-radius:4px;background:var(--line);transition:background .2s}
-.segs i.on{background:#16A34A}
-.keys{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
-.keys div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;background:#fff;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;color:var(--vd);font:700 12px/1 "Public Sans",system-ui,sans-serif}
-.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
-.btn svg{flex:none}
-.bar,.m-only{display:none}
-.bar{flex-direction:column;gap:10px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.bar .tot{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
-.bar .tot strong{color:var(--vd);font-size:18px;font-variant-numeric:tabular-nums}
-.bar small{font-size:12px;color:var(--mut)}
-.bar .segs i{height:6px}
-.swipe{margin:0;text-align:center;font-size:13px;color:var(--mut)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-footer{margin:24px 0;text-align:center;font-size:12px}
-footer a{color:var(--v)}
+.btn:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.infos{width:var(--l);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+#barText{margin:0;white-space:nowrap;font-size:14px;font-weight:700;color:#3B2A63}
+.swipe{display:none}
+/* tablette tenue verticalement : compteurs en ligne sous le plateau */
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){
+ :root{--l:min(100vw - 140px,680px)}
+ .jeu{grid-template-columns:auto auto;justify-content:center;gap:26px}
+ .board-wrap{grid-row:1;grid-column:1/3}
+ .sats{flex-direction:row;width:auto;justify-content:flex-end}.sats.d{justify-content:flex-start}
+ .sats .sat{margin:0!important}
+}
 @media(max-width:760px){
  html,body{overscroll-behavior:none}
- main{padding:12px 16px 4px}
- header{gap:8px;margin-bottom:12px}
- .back{order:0;margin:0;width:44px;justify-content:center}
- .back .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
- h1{font-size:26px}
- h1 span{display:none}
- .pause-m{margin-left:auto;width:44px;padding:0}
- .game{flex-direction:column;gap:12px}
- .carnet{display:none}
- .bar,.m-only{display:flex}
- .board-wrap{flex:none;width:100%;max-width:440px;margin:0 auto}
- .restart-m{width:100%}
+ :root{--r:20px;--l:clamp(220px,min(100vw - 44px,(100vh - 262px)*13/15),440px)}
+ @supports(height:1dvh){:root{--l:clamp(220px,min(100vw - 44px,(100dvh - 262px)*13/15),440px)}}
+ .tete{width:calc(100vw - 44px);max-width:440px}
+ .jeu{grid-template-columns:auto auto;justify-content:center;gap:14px 8px}
+ .board-wrap{grid-row:1;grid-column:1/3;justify-self:center}
+ .sats{flex-direction:row;width:auto;gap:8px;justify-content:flex-end}.sats.d{justify-content:flex-start}
+ .sats .sat,.sats.d .sat{--d:min(80px,(100vw - 68px)/4)!important;margin:0!important}
+ .infos{width:auto;flex-direction:column;gap:2px;margin:0;text-align:center}
+ .swipe{display:block;margin:0;font-size:13px;color:#3B2A63}
 }
 </style>
+<script src="./espace/fondu.js"></script>
 </head>
 <body>
-<main>
-<header>
-<a class="back" href="./index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Retour au site</span></a>
-<h1>Snake <span>· la visite professorale</span></h1>
-<button type="button" class="btn pause-m m-only js-pause" aria-label="Pause"></button>
+<main class="scene">
+<script src="./espace/bulle.js"></script>
+<header class="tete">
+<a class="retour" href="./espace-gaming.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">Espace gaming</span></a>
+<h1>Snake</h1>
+<div class="outils"><button type="button" class="rond pause-m js-pause" aria-label="Pause" title="Pause"></button><button type="button" class="rond js-restart" aria-label="Recommencer" title="Recommencer"></button></div>
 </header>
-
-<section class="bar" aria-label="Carnet de visite">
-<div class="tot"><span><strong data-v="students">0</strong> externes · <strong data-v="plants">0</strong> plante</span><span><strong data-v="score">0</strong> pts</span></div>
-<div class="segs" aria-hidden="true"></div>
-<small id="barText">Plante verte dans 10 externes · record 0</small>
-</section>
-
-<div class="game">
+<div class="jeu">
+<div class="sats">
+<div class="sat" style="--d:128px"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -18 32 32"><rect x="-9" y="-1" width="18" height="14" rx="5" fill="#fff" stroke="#C9B6EE" stroke-width="1.4"/><path d="M-3 0l3 5 3-5z" fill="#6D28D9"/><circle cy="-8" r="7.5" fill="#d99a6c"/><path d="M-8-8a8 8 0 0 1 16 0q-4-4-8-2.5q-4-1.5-8 2.5z" fill="#4a342a"/><circle cx="-2.8" cy="-7" r="1.1" fill="#3b302b"/><circle cx="2.8" cy="-7" r="1.1" fill="#3b302b"/></svg><strong data-v="students">0</strong><span>externes</span></div>
+<div class="sat" style="--d:136px"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -17 32 32"><path d="M-7 2h14l-2 10q-5 3-10 0z" fill="#C2410C"/><rect x="-8" y="0" width="16" height="3.5" rx="1" fill="#EA8A5B"/><path d="M0 1v-13M0-3l-7-7M0-6l7-7" stroke="#15803D" stroke-width="2" fill="none"/><g fill="#22C55E" stroke="#15803D" stroke-width=".8"><ellipse cx="-7" cy="-10" rx="5.5" ry="3.2" transform="rotate(-28 -7 -10)"/><ellipse cx="7" cy="-13" rx="5.5" ry="3.2" transform="rotate(28 7 -13)"/><ellipse cx="0" cy="-14" rx="3.6" ry="5.2"/></g></svg><strong data-v="plants">0</strong><span>plantes</span></div>
+</div>
 <div class="board-wrap" id="wrap">
+<span class="verre"></span>
 <canvas id="game" width="480" height="416" aria-label="Plateau de jeu Snake : le cortège du Pr Alèfia"></canvas>
 <div class="overlay" id="overlay">
 <div class="dialog">
@@ -99,29 +80,19 @@ footer a{color:var(--v)}
 </div>
 </div>
 </div>
-
-<section class="carnet" aria-label="Carnet de visite">
-<h2>Carnet de visite</h2>
-<div>
-<div class="row"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -18 32 32"><rect x="-9" y="-1" width="18" height="14" rx="5" fill="#fff" stroke="#C9B6EE" stroke-width="1.4"/><path d="M-3 0l3 5 3-5z" fill="#6D28D9"/><circle cy="-8" r="7.5" fill="#d99a6c"/><path d="M-8-8a8 8 0 0 1 16 0q-4-4-8-2.5q-4-1.5-8 2.5z" fill="#4a342a"/><circle cx="-2.8" cy="-7" r="1.1" fill="#3b302b"/><circle cx="2.8" cy="-7" r="1.1" fill="#3b302b"/></svg><span>Externes</span><strong data-v="students">0</strong></div>
-<div class="row"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -17 32 32"><path d="M-7 2h14l-2 10q-5 3-10 0z" fill="#C2410C"/><rect x="-8" y="0" width="16" height="3.5" rx="1" fill="#EA8A5B"/><path d="M0 1v-13M0-3l-7-7M0-6l7-7" stroke="#15803D" stroke-width="2" fill="none"/><g fill="#22C55E" stroke="#15803D" stroke-width=".8"><ellipse cx="-7" cy="-10" rx="5.5" ry="3.2" transform="rotate(-28 -7 -10)"/><ellipse cx="7" cy="-13" rx="5.5" ry="3.2" transform="rotate(28 7 -13)"/><ellipse cx="0" cy="-14" rx="3.6" ry="5.2"/></g></svg><span>Plantes vertes</span><strong data-v="plants">0</strong></div>
-<div class="row"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -17 32 32"><path d="M-12 15q0-12 12-12t12 12z" fill="#fff" stroke="#C9B6EE" stroke-width="1.4"/><path d="M-4 3h8L0 13z" fill="#EDE4FB"/><path d="M-1.4 3.5h2.8l.7 6L0 12l-2.1-2.5z" fill="#6D28D9"/><circle cy="-5" r="8" fill="#F0BD92"/><g fill="#D6D3DE"><circle cx="-7.4" cy="-8" r="3.1"/><circle cx="7.4" cy="-8" r="3.1"/><circle cx="-7" cy="-4.6" r="2.3"/><circle cx="7" cy="-4.6" r="2.3"/></g><path d="M-6.2-8.4l4.8.8M1.4-7.6l4.8-.8" stroke="#8E8A9C" stroke-width="1.8"/><g fill="none" stroke="#4C1D95" stroke-width="1.3"><circle cx="-3.4" cy="-4.6" r="2.7"/><circle cx="3.4" cy="-4.6" r="2.7"/></g><circle cx="-3.4" cy="-4.6" r=".95" fill="#3b302b"/><circle cx="3.4" cy="-4.6" r=".95" fill="#3b302b"/><g fill="#A8A3B5"><ellipse cx="-2.1" cy="-.9" rx="2.7" ry="1.3" transform="rotate(14 -2.1 -.9)"/><ellipse cx="2.1" cy="-.9" rx="2.7" ry="1.3" transform="rotate(-14 2.1 -.9)"/></g></svg><span>Score</span><strong data-v="score">0</strong></div>
-<div class="rec"><span>Record</span><strong data-v="best">0</strong></div>
+<div class="sats d">
+<div class="sat" style="--d:136px"><svg aria-hidden="true" width="32" height="32" viewBox="-16 -17 32 32"><path d="M-12 15q0-12 12-12t12 12z" fill="#fff" stroke="#C9B6EE" stroke-width="1.4"/><path d="M-4 3h8L0 13z" fill="#EDE4FB"/><path d="M-1.4 3.5h2.8l.7 6L0 12l-2.1-2.5z" fill="#6D28D9"/><circle cy="-5" r="8" fill="#F0BD92"/><g fill="#D6D3DE"><circle cx="-7.4" cy="-8" r="3.1"/><circle cx="7.4" cy="-8" r="3.1"/><circle cx="-7" cy="-4.6" r="2.3"/><circle cx="7" cy="-4.6" r="2.3"/></g><path d="M-6.2-8.4l4.8.8M1.4-7.6l4.8-.8" stroke="#8E8A9C" stroke-width="1.8"/><g fill="none" stroke="#4C1D95" stroke-width="1.3"><circle cx="-3.4" cy="-4.6" r="2.7"/><circle cx="3.4" cy="-4.6" r="2.7"/></g><circle cx="-3.4" cy="-4.6" r=".95" fill="#3b302b"/><circle cx="3.4" cy="-4.6" r=".95" fill="#3b302b"/><g fill="#A8A3B5"><ellipse cx="-2.1" cy="-.9" rx="2.7" ry="1.3" transform="rotate(14 -2.1 -.9)"/><ellipse cx="2.1" cy="-.9" rx="2.7" ry="1.3" transform="rotate(-14 2.1 -.9)"/></g></svg><strong data-v="score">0</strong><span>points</span></div>
+<div class="sat" style="--d:108px"><strong data-v="best">0</strong><span>record</span></div>
 </div>
-<div class="prog"><span id="progText">Prochaine plante verte : 0 / 10</span><div class="segs" aria-hidden="true"></div></div>
-<div class="keys">
-<div><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>ou Z Q S D pour tourner</span></div>
-<div><kbd>Espace</kbd><span>pause</span></div>
 </div>
-<div class="duo"><button type="button" class="btn js-pause"></button><button type="button" class="btn js-restart"></button></div>
-</section>
-
-<p class="swipe m-only">Balayez le plateau pour tourner</p>
-<button type="button" class="btn restart-m m-only js-restart"></button>
+<div class="infos">
+<p id="barText">Plante verte dans 10 externes</p>
+<div class="touches"><div><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>tourner</div><div><kbd>Espace</kbd>pause</div></div>
+<p class="swipe">Balayez le plateau pour tourner</p>
 </div>
 <p class="sr" id="status" aria-live="polite">En attente de la visite</p>
+<footer class="pied"><a href="./mentions-legales.html">Mentions légales</a></footer>
 </main>
-<footer><a href="./mentions-legales.html">Mentions légales</a></footer>
 <script>
 (() => {
  'use strict';
@@ -129,7 +100,7 @@ footer a{color:var(--v)}
  const ctx=canvas.getContext('2d');
  const S=32,M=36,CRASH=1100;
  const wrap=document.getElementById('wrap');
- let W=15,H=13,scale=1,floor=null;
+ let W=15,H=13,scale=1,rad=18,floor=null;
  const NARROW=matchMedia('(max-width:760px)');
  const RM=matchMedia('(prefers-reduced-motion: reduce)');
  const el=id=>document.getElementById(id);
@@ -146,14 +117,13 @@ footer a{color:var(--v)}
  let crashing=false,crash=null,effects=[],raf=0,lastTick=0,alpha=1,facing=1,steps=0;
  try{best=Number(localStorage.getItem('alefia-snake-best'))||0}catch(e){}
 
- /* Barres de progression (10 cases) et libellés des boutons. */
- document.querySelectorAll('.segs').forEach(s=>{s.innerHTML='<i></i>'.repeat(10)});
- document.querySelectorAll('.js-restart').forEach(b=>{b.innerHTML=I_AGAIN+'<span>Recommencer</span>'});
+ /* Libellés des boutons. */
+ document.querySelectorAll('.js-restart').forEach(b=>{b.innerHTML=I_AGAIN});
  function pauseLabel(paused){
   document.querySelectorAll('.js-pause').forEach(b=>{
    const mobile=b.classList.contains('pause-m');
    b.innerHTML=(paused?I_PLAY:I_PAUSE)+(mobile?'':'<span>'+(paused?'Reprendre':'Pause')+'</span>');
-   b.setAttribute('aria-label',paused?'Reprendre':'Pause');
+   b.setAttribute('aria-label',paused?'Reprendre':'Pause');b.title=paused?'Reprendre':'Pause';
   });
  }
 
@@ -172,6 +142,7 @@ footer a{color:var(--v)}
   canvas.style.aspectRatio=W*S+' / '+(H*S+M);
   canvas.width=Math.round(W*S*scale);canvas.height=Math.round((H*S+M)*scale);
   const m=shown*M/(W*S);wrap.style.marginTop=-m+'px';wrap.style.setProperty('--m',m+'px');
+  rad=(NARROW.matches?20:22)*W*S/shown; // même arrondi que le verre (--r)
   floor=document.createElement('canvas');floor.width=Math.round(W*S*scale);floor.height=Math.round(H*S*scale);
   const f=floor.getContext('2d');f.setTransform(scale,0,0,scale,0,0);
   f.fillStyle='#F8F5FE';f.fillRect(0,0,W*S,H*S);f.fillStyle='#EEE7FA';
@@ -325,11 +296,11 @@ footer a{color:var(--v)}
   ctx.clearRect(0,0,W*S,H*S+M);
   ctx.save();
   ctx.translate(0,M);
-  if(cs)ctx.translate(dir.x*cs.shake,dir.y*cs.shake);
-  /* Damier : un carré par case, pré-dessiné, dans un cadre arrondi (rouge pendant le choc). */
-  ctx.save();ctx.beginPath();if(ctx.roundRect)ctx.roundRect(1,1,W*S-2,H*S-2,14);else ctx.rect(1,1,W*S-2,H*S-2);
+  /* Damier : un carré par case, pré-dessiné, aux coins arrondis ; le cadre est le « verre » de la page (rouge pendant le choc). */
+  ctx.save();ctx.beginPath();if(ctx.roundRect)ctx.roundRect(0,0,W*S,H*S,rad);else ctx.rect(0,0,W*S,H*S);
   ctx.clip();ctx.drawImage(floor,0,0,W*S,H*S);ctx.restore();
-  ctx.lineWidth=2;ctx.strokeStyle=crashing?'#DC2626':'#D9CCF3';ctx.stroke();
+  /* Le choc secoue les personnages, pas le plateau : il reste calé dans son cadre. */
+  if(cs)ctx.translate(dir.x*cs.shake,dir.y*cs.shake);
   /* Ruban qui relie le cortège : il passe par le centre des cases, les virages restent nets. */
   const n=snake.length;
   if(n>1){
@@ -416,10 +387,8 @@ footer a{color:var(--v)}
  function update(){
   const v={students,plants,score,best};
   document.querySelectorAll('[data-v]').forEach(n=>{n.textContent=v[n.dataset.v]});
-  const plantOn=foodType==='plant',n=students%10,filled=plantOn?10:n;
-  document.querySelectorAll('.segs').forEach(s=>[...s.children].forEach((c,i)=>c.classList.toggle('on',i<filled)));
-  el('progText').textContent=plantOn?'Plante verte sur le plateau !':`Prochaine plante verte : ${n} / 10`;
-  el('barText').textContent=(plantOn?'Plante verte sur le plateau !':`Plante verte dans ${10-n} externe${10-n>1?'s':''}`)+` · record ${best}`;
+  const plantOn=foodType==='plant',n=students%10;
+  el('barText').textContent=(plantOn?'Plante verte sur le plateau !':`Plante verte dans ${10-n} externe${10-n>1?'s':''}`);
  }
  function reset(){
   if(raf){cancelAnimationFrame(raf);raf=0}

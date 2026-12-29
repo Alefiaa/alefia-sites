@@ -5,17 +5,27 @@
 <title>Only Down — Alèfia</title>
 <link rel="icon" href="./favicon.svg?v=2" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./fonts/public-sans.css">
+<link rel="stylesheet" href="./espace/bulle.css">
 <style>
 :root{--ink:#2e1a4f;--violet:#6d3fc0;--paper:#f7f4fd}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 20%,#f4effd,#e2d7f6);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-body{display:grid;place-items:center}.shell{width:min(100vw,520px);height:100dvh;max-height:940px;position:relative;background:var(--paper);overflow:hidden;box-shadow:0 24px 80px #2b165033}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 16px 0;pointer-events:none}
-.chip{background:#fffffff0;border:1px solid #e1d6f3;border-radius:16px;padding:8px 12px;box-shadow:0 6px 20px #2f1b5512}
-.brand{font-weight:900;letter-spacing:.14em;font-size:10px;color:#7a62a8}.brand b{display:block;font-size:21px;letter-spacing:-.05em;color:#321b5c;line-height:1.05}
-.score{text-align:right;font-size:10px;font-weight:800;letter-spacing:.12em;color:#7a62a8}.score strong{display:block;font-size:24px;color:#321b5c;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.tension{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin-top:6px;font-size:9px;letter-spacing:.12em}.tension span{margin-right:3px}
-.tension i{width:15px;height:8px;border-radius:4px;background:#ece5f8;border:1px solid #d3c3ee;transition:background .2s,border-color .2s}
+*{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+/* la colonne de jeu, dans son verre ; à gauche le titre, à droite les compteurs */
+:root{--r:40px}
+main.scene{height:100vh;height:100dvh;flex-direction:row;gap:44px;padding:0;touch-action:none}
+.colonne{position:relative;flex:none;width:min(520px,100vw - 460px);height:min(100% - 76px,900px)}
+.shell{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;background:var(--paper);transform:translateZ(0)}
+#game{display:block;width:100%;height:100%;touch-action:none}
+.cote{flex:0 0 170px;display:flex;flex-direction:column;gap:22px}
+.cote.g{align-items:flex-end;text-align:right}.cote.d{align-items:flex-start}
+.cote .titre{margin:0;font-size:44px;font-weight:800;line-height:.95;letter-spacing:-.03em;color:#4C1D95}
+body:has(#start:not(.hidden)) .cote .titre{visibility:hidden}
+.cote .touches{flex-direction:column;align-items:flex-end;gap:10px}
+.cote.d .sat:nth-child(2){margin-left:26px}
+.cote.d .rond{margin-left:44px}
+.dans{display:none}
+.tension{display:flex;gap:4px;align-items:center;justify-content:center;margin-bottom:5px}
+.tension i{width:20px;height:11px;border-radius:6px;background:#D6C8F3;border:1px solid #A78BDB;transition:background .2s,border-color .2s}
 .tension i.on{background:#f59e0b;border-color:#b45309}.tension.t2 i.on{background:#f97316;border-color:#c2410c}.tension.t3 i.on{background:#dc2626;border-color:#991b1b}
 .tension.bump{animation:bump .4s}@keyframes bump{30%{transform:scale(1.18)}}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(#f5f0fdd9,#e6dbf8e6);text-align:center;backdrop-filter:blur(2px)}
@@ -23,25 +33,46 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .eyebrow{font-size:10px;font-weight:900;letter-spacing:.2em;color:#8b6cc0}
 .panel h1{font-size:52px;line-height:.92;letter-spacing:-.07em;margin:4px 0 0;color:#321b5c}.panel h1 em{font-style:normal;color:var(--violet)}
 .panel p{font-size:15px;line-height:1.55;color:#5c4a78;margin:16px 0 22px}.panel p strong{color:#321b5c}
-button{border:0;border-radius:14px;background:var(--violet);color:white;font-weight:850;font-size:14px;letter-spacing:.03em;padding:14px 22px;cursor:pointer;box-shadow:0 5px 0 #4a2787;touch-action:manipulation;font-family:inherit}button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2787}
+button:not(.rond){border:0;border-radius:14px;background:var(--violet);color:white;font-weight:850;font-size:14px;letter-spacing:.03em;padding:14px 22px;cursor:pointer;box-shadow:0 5px 0 #4a2787;touch-action:manipulation;font-family:inherit}button:not(.rond):active{transform:translateY(3px);box-shadow:0 2px 0 #4a2787}
 button:focus-visible{outline:3px solid #321b5c;outline-offset:3px}
 .legend{display:flex;justify-content:center;gap:14px;margin:18px 0 0;font-size:12px;color:#6b5a88;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}
 .legend svg{flex:none}
 .hint{font-size:11px!important;color:#9383ad!important;margin:14px 0 0!important;line-height:1.5!important}.hidden{display:none}
 .best{font-size:12px;font-weight:800;color:#8b6cc0;margin-top:12px;letter-spacing:.04em}
-.controls{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:flex-end;padding:0 16px;pointer-events:none}
-.pause{pointer-events:auto;width:48px;height:48px;padding:0;border-radius:18px;background:#fbf8fff0;color:#4f2c8c;border:1px solid #d5c6ee;box-shadow:0 4px 0 #c3afe4;font-size:22px}
-.pause{font-size:13px;font-weight:900}
-@media(min-width:600px){.shell{height:min(100dvh,900px);border-radius:26px}}
-</style></head>
-<body><main class="shell"><canvas id="game"></canvas>
-<div class="hud"><div class="brand chip">ALÈFIA<b>ONLY DOWN ↓</b></div><div class="score chip">PROFONDEUR<strong id="score">0 m</strong><div class="tension" id="tension" role="img" aria-label="Tension 0 sur 3"><span>TENSION</span><i></i><i></i><i></i></div></div></div>
+@media(min-width:761px) and (max-width:980px){main.scene{gap:18px}.colonne{width:calc(100vw - 420px)}}
+@media(max-width:760px){
+ /* téléphone : la colonne remplit la bulle, les compteurs flottent en haut du jeu */
+ :root{--r:42px}
+ main.scene{gap:0;justify-content:center}
+ .bulle-vue{border-radius:56px}
+ .colonne{width:min(100vw - 32px,520px);height:calc(100% - 32px)}
+ .cote.g{display:none}
+ body:has(#start:not(.hidden)) .cote.d{visibility:hidden}
+ .cote.d{position:absolute!important;inset:26px 0 26px;margin:auto;width:min(100vw - 52px,500px);display:block;pointer-events:none}
+ .cote.d .sat{position:absolute;top:0;left:0;--d:86px!important;margin:0;background-color:rgba(252,250,255,.86)}
+ .cote.d .sat:nth-child(2){left:auto;right:0;margin:0}
+ .cote.d .rond{position:absolute;right:4px;bottom:4px;margin:0;width:48px;height:48px;pointer-events:auto}
+ .tension i{width:15px;height:9px}
+ .panel{padding:22px 20px 16px}.panel h1{font-size:46px}.panel p{margin:12px 0 16px}.panel button{padding:14px 16px;white-space:nowrap}.legend{margin-top:14px;gap:8px 14px}
+ .dans{display:inline-flex;margin-top:4px;min-height:44px;align-items:center;color:#4C1D95;font-weight:700;font-size:14px}
+}
+</style>
+<script src="./espace/fondu.js"></script></head>
+<body><main class="scene">
+<script src="./espace/bulle.js"></script>
+<div class="cote g"><a class="retour" href="./espace-gaming.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">Espace gaming</span></a><p class="titre">Only<br>Down</p><div class="touches"><div><kbd>←</kbd><kbd>→</kbd>bouger</div><div><kbd>Espace</kbd>pause</div></div></div>
+<div class="colonne"><span class="verre"></span><div class="shell"><canvas id="game"></canvas>
 <div class="overlay" id="start"><div class="panel"><h1>ONLY<br><em>DOWN</em></h1><p>Le <strong>Pr Alèfia</strong> prend en soin un patient très décompensé. Aide-le à pratiquer l’art de la <strong>désescalade</strong> pour éviter la contention&nbsp;!</p><button id="play">COMMENCER LA DESCENTE</button>
 <div class="legend"><span><svg width="22" height="18" viewBox="-14 -11 28 22"><path d="M-5 8l-4 7 9-7" fill="#fff" stroke="#6d3fc0" stroke-width="2" stroke-linejoin="round"/><rect x="-13" y="-10" width="26" height="18" rx="8" fill="#fff" stroke="#6d3fc0" stroke-width="2"/><circle cx="-6" cy="-1" r="2" fill="#6d3fc0"/><circle cy="-1" r="2" fill="#6d3fc0"/><circle cx="6" cy="-1" r="2" fill="#6d3fc0"/></svg>Bulle d’écoute : tension −1</span><span><svg width="34" height="10" viewBox="0 0 34 10"><rect x=".5" y=".5" width="9" height="8" rx="3" fill="#f59e0b" stroke="#b45309"/><rect x="12.5" y=".5" width="9" height="8" rx="3" fill="#f97316" stroke="#c2410c"/><rect x="24.5" y=".5" width="9" height="8" rx="3" fill="#dc2626" stroke="#991b1b"/></svg>3 heurts = contention</span></div>
-<p class="hint">← → ou Q / D pour bouger · Espace pour la pause<br>Sur téléphone : garde le doigt à gauche ou à droite de l’écran.</p><div class="best" id="bestStart"></div></div></div>
+<p class="hint">← → ou Q / D pour bouger · Espace pour la pause<br>Sur téléphone : garde le doigt à gauche ou à droite de l’écran.</p><div class="best" id="bestStart"></div><a class="dans" href="./espace-gaming.html">Retour à l’espace gaming</a></div></div>
 <div class="overlay hidden" id="end"><div class="panel"><div class="eyebrow">FIN DE LA DESCENTE</div><h1 style="font-size:34px;letter-spacing:-.04em;line-height:1.05;margin-top:8px">Échec de la désescalade</h1><p id="result"></p><button id="again">RECOMMENCER</button></div></div>
-<div class="overlay hidden" id="paused"><div class="panel"><div class="eyebrow">PAUSE</div><h1 style="font-size:40px">On souffle.</h1><p>Le patient attend le Pr Alèfia.</p><button id="resume">REPRENDRE</button></div></div>
-<div class="controls"><button class="pause" id="pause" aria-label="Pause">Ⅱ</button></div>
+<div class="overlay hidden" id="paused"><div class="panel"><div class="eyebrow">PAUSE</div><h1 style="font-size:40px">On souffle.</h1><p>Le patient attend le Pr Alèfia.</p><button id="resume">REPRENDRE</button><br><a class="dans" href="./espace-gaming.html">Retour à l’espace gaming</a></div></div>
+</div></div>
+<div class="cote d">
+<div class="sat" style="--d:150px" data-calme><strong id="score">0 m</strong><span>profondeur</span></div>
+<div class="sat" style="--d:122px"><div class="tension" id="tension" role="img" aria-label="Tension 0 sur 3"><i></i><i></i><i></i></div><span>tension</span></div>
+<button class="rond" id="pause" aria-label="Pause" title="Pause"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+</div>
 </main>
 <script>
 (()=>{
@@ -203,7 +234,7 @@ function drawBackground(){const d=depth/10,k=Math.min(1,d/1500),z=zoneAt(d);
  const off=(camera*.3)%28;ctx.save();ctx.translate(0,-off);ctx.fillStyle=DOTS;ctx.fillRect(0,0,W,H+28);ctx.restore();
  // réglette de profondeur à gauche
  ctx.strokeStyle='rgba(109,63,192,.28)';ctx.fillStyle='rgba(109,63,192,.45)';ctx.lineWidth=1.5;ctx.font='700 9px system-ui';ctx.textAlign='left';
- for(let y=190+Math.floor((camera-190)/100)*100;y<camera+H;y+=100){const sy=y-camera,m=(y-190)/10,big=m%50===0;ctx.beginPath();ctx.moveTo(0,sy);ctx.lineTo(big?14:7,sy);ctx.stroke();if(big&&m>0&&sy>90)ctx.fillText(m+' m',4,sy-4)}}
+ for(let y=190+Math.floor((camera-190)/100)*100;y<camera+H;y+=100){const sy=y-camera,m=(y-190)/10,big=m%50===0;ctx.beginPath();ctx.moveTo(0,sy);ctx.lineTo(big?14:7,sy);ctx.stroke();if(big&&m>0&&sy>90)ctx.fillText(m+' m',13,sy-4)}}
 function drawPlatform(p){const y=p.y-camera;if(y<-30||y>H+30)return;ctx.save();ctx.translate(p.x,y);const fr=p.type==='fragile';
  ctx.fillStyle='rgba(60,30,110,.13)';ctx.beginPath();ctx.roundRect(3,6,p.w-6,p.h,7);ctx.fill();
  ctx.fillStyle=platGrad(p.type);ctx.beginPath();ctx.roundRect(0,0,p.w,p.h,7);ctx.fill();
@@ -436,9 +467,11 @@ window.addEventListener('blur',()=>{keys.left=keys.right=false;if(state==='playi
 const touches=new Map();
 const side=e=>{const r=canvas.getBoundingClientRect();return e.clientX<r.left+r.width/2?-1:1};
 const syncTouch=()=>{touchDir=touches.size?[...touches.values()].pop():0};
-canvas.addEventListener('pointerdown',e=>{if(state==='ending'){skipEnd();return}if(state!=='playing')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);touches.delete(e.pointerId);touches.set(e.pointerId,side(e));syncTouch()});
-canvas.addEventListener('pointermove',e=>{if(touches.has(e.pointerId)){touches.set(e.pointerId,side(e));syncTouch()}});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,e=>{touches.delete(e.pointerId);syncTouch()}));
+// le bord de la bulle, autour de la colonne, compte aussi
+const zone=document.querySelector('.scene');
+zone.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.overlay'))return;if(state==='ending'){skipEnd();return}if(state!=='playing')return;e.preventDefault();zone.setPointerCapture(e.pointerId);touches.delete(e.pointerId);touches.set(e.pointerId,side(e));syncTouch()});
+zone.addEventListener('pointermove',e=>{if(touches.has(e.pointerId)){touches.set(e.pointerId,side(e));syncTouch()}});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>zone.addEventListener(ev,e=>{touches.delete(e.pointerId);syncTouch()}));
 document.getElementById('play').onclick=start;document.getElementById('again').onclick=start;document.getElementById('pause').onclick=pause;document.getElementById('resume').onclick=pause;
 if(best)document.getElementById('bestStart').textContent=`Record : ${best} m`;
 reset();draw();
