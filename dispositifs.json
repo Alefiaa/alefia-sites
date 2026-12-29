@@ -2213,7 +2213,7 @@
       "types": [
         "Intra-hospitalier de Crise / urgence"
       ],
-      "secteur": "Secteur",
+      "secteur": "Hors secteur",
       "liens": [],
       "prise_en_charge_rapide": true
     },
@@ -2380,7 +2380,7 @@
       "types": [
         "Intra-hospitalier de Crise / urgence"
       ],
-      "secteur": "Secteur",
+      "secteur": "Hors secteur",
       "liens": [],
       "prise_en_charge_rapide": true
     },
