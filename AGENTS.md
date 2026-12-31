@@ -73,7 +73,8 @@
 - Garder le mode PC lent (`lent`, `juge`, `espace-gaming.html`) : image fixe et ouverture sans zoom. Un écran bridé à 30 images/s ne doit pas le déclencher.
 
 ## Limites
-- **Autorisé sans demander** : lire, tester, et commiter quand le travail est terminé.
+- **Autorisé sans demander** : lire, modifier ce qui est demandé, tester.
+- **Commit** : seulement quand l'utilisateur le dit. Un accord vaut pour le travail en cours, pas pour les suivants.
 - **Demander avant** :
   - mettre à jour le JSON depuis Notion, ou Notion depuis les sites des dispositifs ;
   - tout changement visuel (montrer d'abord des maquettes) et tout ajout non demandé ;
@@ -92,7 +93,7 @@
 - Testé dans Chrome en tailles ordinateur et téléphone, sans erreur dans la console ; fonctions touchées réellement essayées.
 - « Dernière mise à jour » d'`index.html` à la date du commit ; celle de `mentions-legales.html` si cette page change.
 - Ce fichier à jour si une règle, un écart ou la liste « À faire » a changé.
-- Commit fait, puis dire à l'utilisateur ce qui reste à envoyer.
+- Dire à l'utilisateur ce qui est modifié mais pas commité, et attendre son accord pour commiter. Après un commit : dire ce qui reste à envoyer.
 
 ## À faire
 - **À rappeler à chaque séance et avant chaque commit** : `mentions-legales.html`, remplacer « XXX » (président de la CLIP, avec son accord) et ajouter le téléphone de la CLIP.
