@@ -558,4 +558,4 @@ function compact(on,how){var bar=document.getElementById("ctx"),ts=document.quer
  document.getElementById("ctx-mod").onclick=function(){compact(false)};})();
 
 /* Pied de page : l’adresse de signalement n’est écrite qu’au clic (pas en clair dans la page, contre les robots), choix du 25/12/2026. */
-(function(){var b=document.getElementById("report"),m=document.getElementById("report-m");if(!b||!m)return;b.onclick=function(){var a=["maximilien","cornudet.net"].join("@"),l=document.createElement("a");l.href="mailto:"+a+"?subject="+encodeURIComponent("Alèfia-CLIP : signaler une erreur");l.textContent=a;m.textContent="";m.appendChild(l);b.remove();l.focus()}})();
+(function(){var b=document.getElementById("report"),m=document.getElementById("report-m");if(!b||!m)return;b.onclick=function(){var a=["adresseeeeeemail","gmail.com"].join("@"),l=document.createElement("a");l.href="mailto:"+a+"?subject="+encodeURIComponent("Alèfia-CLIP : signaler une erreur");l.textContent=a;m.textContent="";m.appendChild(l);b.remove();l.focus()}})();
