@@ -24,6 +24,8 @@
 - Nom d'un bouton : le texte écrit avant le lien dans Notion, sinon « Page du service ».
 - Détails d'une fiche : 1 à 3 phrases courtes, sans numéro, mail, adresse ni âge (chacun a son champ).
 - Tout PDF d'une fiche : copié dans `pdf/` et ajouté à `PDF_COPY` et `PDF_DATE` (`app.js`). Téléchargement refusé : demander à l'utilisateur de l'enregistrer.
+- Champs Notion : « Âge (précision) » → `ages.precision`, « Phone » → `telephone`, « mail » → `mail`, « Adressage » → `adressage`. Plusieurs numéros ou mails : « Libellé : numéro / Libellé : numéro ».
+- PDF recopié : changer sa date (`PDF_DATE` ou `PDF_SRC` dans `app.js` ; `data-d` dans `index.html` pour la carte des secteurs).
 
 ## Écarts voulus avec Notion (à garder à chaque copie)
 - MDA : une seule fiche « MDA - Maison Des Adolescents », absente de la base générale ; ses 14 MDA viennent de « MDA JSON ».
@@ -35,19 +37,25 @@
 - 3018 : `https://` ajouté au lien. « Étudiant » avec accent.
 - `modalite` : champ du site, absent de Notion.
 - PDF : le JSON garde l'adresse d'origine, `PDF_COPY` affiche la copie.
+- AAME : aucun Type dans Notion, donc catégorie « Autres ».
 
 ## Points à savoir
 - Sectorisation adulte seulement ; la pédopsychiatrie peut différer.
 - Communes (`COM_SECT`, `app.js`) : annuaire des structures du Vinatier (listes Vinatier et Saint-Jean-de-Dieu) ; les autres communes du Rhône relèvent de Saint-Cyr, dont la liste s'arrête à « Ronno » et a été complétée par différence avec la liste officielle (geo.api.gouv.fr).
 - Brignais et Vindry-sur-Turdine : secteur incertain, ne pas trancher.
+- Colombier-Saugnieu et Caluire-et-Cuire : Vinatier. Vienne (38) : hors secteur. Déjà vérifié, ne pas changer.
+- « SJDD G27 » (CAPC, Centre PEP Vénissieux) : si une ville est saisie, affiché seulement pour les communes du pôle G27 (`G27`, `app.js`).
 - Territoire non publié pour les 24 CMP de Saint-Cyr et 14 de Saint-Jean-de-Dieu : garder « à confirmer par téléphone ».
 - 3114 et VigilanS : jamais dans la liste, seulement dans « Conduite à tenir » et les repères.
+- VigilanS : caché pour Enfant et Ado (patients majeurs seulement).
+- Choix voulus, pas des bugs : la recherche ignore les filtres ; PEP et Psychotique s'excluent ; Secteur vert ne sort pas pour TCA ; 3114 et VigilanS apparaissent à deux endroits.
 
 ## Conventions
 - Design : thème clair, violet `#6D28D9`, police Public Sans, pas de mascotte sur la page principale.
 - Couleurs d'établissement réservées aux trois secteurs ; forme de pastille réservée aux filtres.
 - Animations coupées si l'utilisateur les réduit dans son système.
 - Fichier JS, CSS ou JSON appelé avec `?v=` : changer le numéro à chaque modification.
+- Favicon modifié : refaire `apple-touch-icon.png` et l'icône « Carte des secteurs » (même dessin), et augmenter son `?v=`.
 
 ## Animations de l'Espace gaming : ce qui fait ramer (tous les PC)
 - Grandes animations (bulle, zoom, passage d'une page à l'autre) : n'animer que `transform` et `opacity`, jamais `clip-path`, filtre, ombre ou taille.
@@ -68,7 +76,8 @@
   - inventer ou déduire un dispositif, un âge, un secteur, un adressage ou un numéro ;
   - afficher les numéros des services d'urgences dans les fiches ;
   - citer Notion sur le site, ou mettre les liens Notion et maquettes dans le dépôt ;
-  - retirer l'avertissement, « Urgence vitale : 15 » ou les mentions légales ;
+  - écrire l'adresse e-mail de signalement en clair dans la page (elle est assemblée en JS) ;
+  - retirer l'avertissement, « Urgence vitale : 15 » ou les mentions légales, ou la licence `fonts/OFL.txt` ;
   - mettre dans le dépôt une donnée de patient, un mot de passe ou une clé.
 
 ## Définition de « terminé »
