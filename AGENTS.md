@@ -50,6 +50,7 @@
 - « SJDD G27 » (CAPC, Centre PEP Vénissieux) : si une ville est saisie, affiché seulement pour les communes du pôle G27 (`G27`, `app.js`).
 - Fiche sans âge dans Notion (Interface SDF, BREF) : affichée quel que soit l'âge choisi, « non renseigné » dans la fiche. Ne pas déduire l'âge.
 - Tag « Bipolarité » : mis sur toute fiche « Thymique/Anxieux » (choix du 31/12/2026), même la fiche MDA, sauf Mon soutien psy (exclut les troubles sévères). Bipol-AIR a « Bipolarité » et « TNF », sans « Thymique/Anxieux » : en tête des hôpitaux de jour avec le filtre « Bipolarité ».
+- Filtre « Travail » : PSYPRO en tête des hôpitaux de jour, même si d'autres situations sont cochées (`spec`, `app.js`).
 - Territoire non publié pour les 24 CMP de Saint-Cyr et 14 de Saint-Jean-de-Dieu : garder « à confirmer par téléphone ».
 - 3114 et VigilanS : jamais dans la liste, seulement dans « Conduite à tenir » et les repères.
 - VigilanS : caché pour Enfant et Ado (patients majeurs seulement).
