@@ -29,7 +29,7 @@ Site statique, sans framework ni bibliothèque externe.
 - `communes-france.json` : communes hors du Rhône (source : geo.api.gouv.fr).
 - `pdf/` : copies des plaquettes et formulaires, affichées dans la page.
 - `mentions-legales.html` : mentions légales et avertissement santé.
-- `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html` : jeux.
+- `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html`, `runner.html` : jeux.
 - `fonts/` : police Public Sans (licence OFL).
 - `favicon.svg`, `apple-touch-icon.png` : icônes du site.
 - `AGENTS.md` : notes de travail détaillées.

@@ -33,12 +33,6 @@ main{position:fixed;inset:0;overflow:hidden}
 .bulle.tenue .perso{transform:scale(1.12) rotate(4deg)}
 .bulle:hover .nom,.bulle:focus-visible .nom{background:#4C1D95}
 .bulle:focus-visible{box-shadow:0 0 0 3px #1E1145,0 0 0 6px #fff}
-/* Jeu pas encore publié : bulle grise pleine de fumée, façon boule de cristal (personnage déjà flouté dans l'image), un clic affiche « Coming soon… » à la place du nom. */
-.bientot{padding:0;border:0;background:none;font:inherit}
-.bientot .perso,.fumee{left:0;top:0;width:100%;height:100%}
-.fumee{will-change:transform}
-.bientot .nom{background:#5B5B66;cursor:pointer}
-.bientot:hover .nom,.bientot:focus-visible .nom{background:#454550}
 /* La bulle éclate, puis le jeu s'ouvre. */
 .gouttes{position:absolute;inset:-6%;background:var(--gouttes) center/100% 100%;opacity:.004}
 /* calques prêts avant le premier clic : pas d'à-coup quand la bulle éclate */
@@ -62,6 +56,7 @@ main.plonge{pointer-events:none}
 </style>
 <link rel="prefetch" href="./snake.html">
 <link rel="prefetch" href="./onlydown.html">
+<link rel="prefetch" href="./runner.html">
 </head>
 <body>
 <main id="scene">
@@ -70,8 +65,7 @@ main.plonge{pointer-events:none}
 <a class="retour" href="./index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Retour à l’orientation</a>
 <a class="bulle" id="snake" href="./snake.html" draggable="false" style="--d:200px"><span class="corps"><img class="perso" src="./espace/snake.webp" alt=""><img class="film" src="./espace/bulle.webp" alt=""><span class="gouttes"></span></span><span class="nom">Snake</span></a>
 <a class="bulle" id="onlydown" href="./onlydown.html" draggable="false" style="--d:200px"><span class="corps"><img class="perso" src="./espace/onlydown.webp" alt=""><img class="film" src="./espace/bulle.webp" alt=""><span class="gouttes"></span></span><span class="nom">Only Down</span></a>
-<button class="bulle bientot" id="runner" type="button" style="--d:200px"><span class="corps"><img class="perso" src="./espace/runner-gris.webp" alt=""><img class="fumee" src="./espace/fumee.webp" alt=""><img class="fumee" src="./espace/fumee.webp" alt=""><img class="film" src="./espace/bulle-grise.webp" alt=""></span><span class="nom">Craving rex</span></button>
-<p class="sr" id="annonce" role="status"></p>
+<a class="bulle" id="runner" href="./runner.html" draggable="false" style="--d:200px"><span class="corps"><img class="perso" src="./espace/runner.webp?v=3" alt=""><img class="film" src="./espace/bulle.webp" alt=""><span class="gouttes"></span></span><span class="nom">Craving rex</span></a>
 </main>
 <script src="./espace/fondu.js?v=3"></script>
 <noscript><style>.bulle{position:relative;display:inline-block;margin:60vh 1% 0;--d:min(26vw,220px)!important}#ciel{display:none}main{overflow:auto;background:#9486de url(./espace/secours-ordi.webp) center/cover}</style></noscript>
@@ -87,8 +81,6 @@ const SPEED=[14,34],      // vitesse de flottement des bulles, px/s (mini, maxi)
  FONDU=700,               // apparition du jeu, ms
  RETOUR=900,              // retour du jeu dans sa bulle, ms
  ARRIVEE=1.15,            // instant du zoom d'où part ce retour, s
- SOON=2200,               // durée du message « Coming soon… » d'un jeu pas encore publié, ms
- FUMEE=[.16,-.23],        // rotation des deux couches de fumée de la bulle grise, rad/s
  ECLAT=200,               // appareil lent : le jeu apparaît après ce délai, sans zoom, ms
  HOLD=450;                // appui plus long (ms) : la bulle est tenue, le jeu ne s'ouvre pas
 // Départ : centre x, y et diamètre, sur 1440 × 900 (ordinateur) et 390 × 844 (téléphone)
@@ -106,7 +98,7 @@ let W=innerWidth,H=innerHeight;
 
 // ---------- Bulles ----------
 const mk=(el,key)=>({el,key,film:el.querySelector('.corps'),x:0,y:0,vx:0,vy:0,r:50,a:rand(0,6.28),t:rand(0,99),f:[rand(.13,.29),rand(.31,.53),rand(.05,.11)],spd:rand(...SPEED),pad:0,sq:0,sa:0,held:false,slow:1});
-const games=['snake','onlydown','runner'].map(k=>mk($(k),k));games.forEach(b=>{if(b.soon=b.el.classList.contains('bientot'))b.fumees=[...b.el.querySelectorAll('.fumee')]});
+const games=['snake','onlydown','runner'].map(k=>mk($(k),k));
 let small=[],all=games;
 function place(first){
  const S=START[TEL.matches?'tel':'ordi'],k=Math.min(W/S.w,H/S.h),oldW=place.w||W,oldH=place.h||H,mode=TEL.matches;
@@ -122,7 +114,6 @@ function place(first){
  place.w=W;place.h=H;place.mode=mode;show()}
 function keep(b){b.x=clamp(b.x,b.half,Math.max(b.half,W-b.half));b.y=clamp(b.y,b.r,Math.max(b.r,H-b.r-b.pad))}
 function show(){for(const b of all){b.el.style.transform=`translate3d(${(b.x-b.r).toFixed(2)}px,${(b.y-b.r).toFixed(2)}px,0)`;
- if(b.fumees)b.fumees.forEach((f,i)=>f.style.transform=`rotate(${(b.t*FUMEE[i]).toFixed(4)}rad)`);
  if(b.film)b.film.style.transform=b.sq>.004?`rotate(${b.sa.toFixed(3)}rad) scale(${(1+b.sq).toFixed(3)},${(1-b.sq*.8).toFixed(3)}) rotate(${(-b.sa).toFixed(3)}rad)`:''}}
 function step(dt){
  for(const b of all){
@@ -158,17 +149,14 @@ const plain=e=>!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey);
 // Retour : le chemin inverse, le jeu rétrécit jusque dans sa bulle. L'adresse suit (histoire), F5 et liens directs marchent.
 let fige=false,jeu=null; // jeu : {b, f cadre, z zoom, an animation du décor, t0, vu, fin}
 const page=b=>b.el.getAttribute('href'),haut=()=>dedans?parent:window,NOM=document.title,titre=t=>{haut().document.title=t};
-// jeu pas encore publié : le nom laisse place au message, puis revient
-function bientot(b){const n=b.el.querySelector('.nom'),nom=n.dataset.nom||(n.dataset.nom=n.textContent),dire=t=>{n.textContent=t;b.half=Math.max(b.r,n.offsetWidth/2+4);keep(b);show()};
- clearTimeout(b.msg);dire('Coming soon…');$('annonce').textContent=nom+' : coming soon…';b.msg=setTimeout(()=>{dire(nom);$('annonce').textContent=''},SOON)}
 // cadre du jeu ; préparé d'avance quand la souris s'arrête sur la bulle (amorce), pour que le clic ne coûte rien
 function cadre(b){const f=document.createElement('iframe');f.className='jeu';f.title=b.el.querySelector('.nom').textContent;f.tabIndex=-1;f.src=page(b);
  f.charge=new Promise(r=>f.onload=r);document.body.appendChild(f);return f}
 let avance=null; // {b, f} : un seul jeu préparé à la fois
-function amorce(b){if(b.soon||jeu||RM.matches||attente||avance&&avance.b===b)return;if(avance)avance.f.remove();avance={b,f:cadre(b)}}
+function amorce(b){if(jeu||RM.matches||attente||avance&&avance.b===b)return;if(avance)avance.f.remove();avance={b,f:cadre(b)}}
 // souris partie ailleurs : le jeu préparé pour rien est retiré
 function oublie(b){clearTimeout(b.vise);b.vise=setTimeout(()=>{if(avance&&avance.b===b){avance.f.remove();avance=null}},5000)}
-function open(b,dejaAdresse){if(b.soon)return bientot(b);if(jeu)return;
+function open(b,dejaAdresse){if(jeu)return;
  if(RM.matches){va(b.el.href);return}
  fige=true;b.gone=true;b.held=false;b.el.classList.remove('tenue');b.el.classList.add('visee','eclate');scene.classList.add('plonge');
  let f;if(avance&&avance.b===b)f=avance.f;else{if(avance)avance.f.remove();f=cadre(b)}avance=null;
@@ -198,7 +186,7 @@ function ferme(){const j=jeu;if(!j||j.fin)return;j.fin=true;const{b,f}=j,ms=lent
 ferme.a=-1e4; // heure de la dernière fermeture
 let attendu=null,rendu=false; // rendu : la bulle reprend le focus après un jeu, sans s'arrêter ni recharger ce jeu
 // l'adresse a changé (Retour, Avancer) : key est le jeu à montrer, ou null
-function montreJeu(key){const b=games.find(g=>g.key===key&&!g.soon);if(jeu&&!(b&&jeu.b===b&&!jeu.fin)){attendu=b||null;ferme()}else if(!jeu&&b)open(b,true)}
+function montreJeu(key){const b=games.find(g=>g.key===key);if(jeu&&!(b&&jeu.b===b&&!jeu.fin)){attendu=b||null;ferme()}else if(!jeu&&b)open(b,true)}
 function reset(){if(jeu)return;fige=false;scene.style.visibility='';scene.classList.remove('plonge');games.forEach(b=>{b.gone=false;b.held=false;b.slow=1;b.el.classList.remove('eclate','visee')})}
 for(const b of games){const el=b.el;let sx,sy,ox,oy,t0,moved=false,id=null;
  el.addEventListener('dragstart',e=>e.preventDefault());

@@ -11,8 +11,7 @@
 - `communes-france.json` : communes hors du Rhône (geo.api.gouv.fr).
 - `pdf/` : copies des PDF des fiches.
 - `mentions-legales.html` : mentions légales et avertissement santé.
-- `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html` : jeux.
-- `runner.html`, `espace/runner.webp` : jeu « Craving rex », non publié.
+- `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html`, `runner.html` (« Craving rex ») : jeux.
 
 ## Commandes
 - Lancer : `python3 -m http.server 8000`, puis http://localhost:8000/ (ne marche pas en `file://`).
@@ -61,6 +60,7 @@
 - Grandes animations (bulle, zoom, passage d'une page à l'autre) : n'animer que `transform` et `opacity`, jamais `clip-path`, filtre, ombre ou taille.
 - Pas de contour CSS en pointillés sur les gouttelettes : utiliser l'image dessinée d'avance (`--gouttes`).
 - Cadre d'un jeu en attente : opacité .01, pas 0. Film irisé calculé par morceaux de 6 ms, pas d'un coup.
+- Craving rex : pas d'`overflow:hidden` arrondi autour du canevas (Firefox sans carte graphique : 21 au lieu de 48 images/s) ; les coins sont découpés dans le dessin (`COINS`).
 - Après un changement de taille du canevas du hub : redessiner aussitôt, sinon éclair noir.
 - Garder le mode PC lent (`lent`, `juge`, `espace-gaming.html`) : image fixe et ouverture sans zoom. Un écran bridé à 30 images/s ne doit pas le déclencher.
 
@@ -95,4 +95,4 @@
 - MDA à confirmer : âge d'Annonay ; adressage d'Annonay et de Mâcon ; adresse de Beaurepaire ; adresse, heures et adressage de Belleville ; âge, vendredi et accès sans rendez-vous de Villefranche.
 - Cléa : durée d'un cycle (5 ou 6 mois). AddiPsy : accueil des troubles de la personnalité sans addiction.
 - Faire valider les trois groupes de situations et les synonymes de recherche (`SPE_SYN`).
-- « Craving rex » : relecture par l'addictologie avant publication ; ajouter alors `alefia-runner-best` aux mentions légales.
+- « Craving rex » : commité le 31/12/2026 ; relecture par l'addictologie avant l'envoi sur GitHub, et essai sur un vrai téléphone.
