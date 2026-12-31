@@ -589,7 +589,10 @@ function room(y){var w=document.querySelector(".work"),need=y+window.innerHeight
 /* Entrée dans la recherche par nom : le champ de recherche arrive en haut de l’écran (sous la barre réduite si elle est là), types et résultats dessous. Le curseur reste dans le champ, sauf sur écran tactile (ferme le clavier). */
 function toSearch(){var q=document.getElementById("q"),c=document.querySelector(".ctx"),y=Math.max(0,q.closest(".search").getBoundingClientRect().top+window.scrollY-Math.max(0,CMP&&c?c.getBoundingClientRect().bottom:0)-10);
  if(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches)q.blur();room(y);window.scrollTo({top:y,behavior:CALM?"auto":"smooth"})}
-function toResults(){var t=document.querySelector(".ts-inline");room(t.getBoundingClientRect().top+window.scrollY-80);t.scrollIntoView({behavior:CALM?"auto":"smooth",block:"start"})}
+/* Place à laisser en haut pour la barre réduite : 80 px, ou plus si elle passe sur deux lignes. */
+function barH(){return Math.max(80,document.getElementById("ctx").offsetHeight+16)}
+/* Cette place seulement si la barre réduite est affichée ; sinon 10 px, pour ne pas laisser dépasser le bas du panneau « Votre patient ». */
+function toResults(){var t=document.querySelector(".ts-inline"),y=Math.max(0,t.getBoundingClientRect().top+window.scrollY-(CMP?barH():10));room(y);window.scrollTo({top:y,behavior:CALM?"auto":"smooth"})}
 function fold(on){var pn=document.getElementById("panel");pn.classList.toggle("folded",on);document.getElementById("fold").setAttribute("aria-expanded",String(!on));document.getElementById("unfold").setAttribute("aria-expanded",String(!on));if(on){toResults();document.getElementById("unfold").focus({preventScroll:true})}else{pn.scrollIntoView({behavior:CALM?"auto":"smooth",block:"start"});document.getElementById("fold").focus({preventScroll:true})}}
 document.getElementById("fold").onclick=function(){if(!ready()){toResults();document.getElementById("res-title").focus({preventScroll:true});return}compact(true,"go")};document.getElementById("unfold").onclick=function(){compact(false)};
 if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unfoldWide=function(){if(mqWide.matches)document.getElementById("panel").classList.remove("folded")};if(mqWide.addEventListener)mqWide.addEventListener("change",unfoldWide)}
@@ -609,7 +612,7 @@ function ctxFill(q,n){var w=document.getElementById("ctx-who");if(!w)return;var 
 var CMP=false,ctxT;
 function compact(on,how){var bar=document.getElementById("ctx"),ts=document.querySelector(".ts-inline");if(on===CMP&&how!=="go")return;document.getElementById("ctx-mod").setAttribute("aria-expanded",String(!on));
  if(on){var before=ts.getBoundingClientRect().top;CMP=true;document.body.classList.add("compact");document.getElementById("panel").classList.remove("folded");clearTimeout(ctxT);bar.hidden=false;bar.offsetWidth;bar.classList.add("on");
-  var y=how==="go"?ts.getBoundingClientRect().top+window.scrollY-80:Math.max(0,window.scrollY+ts.getBoundingClientRect().top-before);room(y);window.scrollTo(0,y);
+  var y=how==="go"?ts.getBoundingClientRect().top+window.scrollY-barH():Math.max(0,window.scrollY+ts.getBoundingClientRect().top-before);room(y);window.scrollTo(0,y);
   if(how==="go")document.getElementById("res-title").focus({preventScroll:true})}
  else{CMP=false;document.body.classList.remove("compact");bar.classList.remove("on");ctxT=setTimeout(function(){if(!CMP)bar.hidden=true},CALM?0:260);document.querySelector(".work").style.minHeight="";window.scrollTo(0,0);var f=document.querySelector("#etab .ch");if(f)f.focus({preventScroll:true})}}
 (function(){var bar=document.getElementById("ctx"),hd=document.querySelector("header");if(!bar||!hd)return;var svg=hd.querySelector(".wm svg");if(svg){var c=svg.cloneNode(true);c.removeAttribute("role");c.removeAttribute("aria-label");bar.querySelector(".mini").appendChild(c)}
