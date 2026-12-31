@@ -66,9 +66,10 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "x",
+        "codes": "xi",
         "libelles": [
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -247,10 +248,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "txd",
+        "codes": "txid",
         "libelles": [
           "TS/IS",
           "Thymique/Anxieux",
+          "Bipolarité",
           "Etudiant"
         ]
       },
@@ -388,12 +390,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -485,12 +488,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxe",
+        "codes": "tpyxie",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "ASE"
         ]
       },
@@ -535,12 +539,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxe",
+        "codes": "tpyxie",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "ASE"
         ]
       },
@@ -585,12 +590,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxe",
+        "codes": "tpyxie",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "ASE"
         ]
       },
@@ -635,11 +641,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tyx",
+        "codes": "tyxi",
         "libelles": [
           "TS/IS",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -762,10 +769,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "txbu",
+        "codes": "txibu",
         "libelles": [
           "TS/IS",
           "Thymique/Anxieux",
+          "Bipolarité",
           "border",
           "Trauma"
         ]
@@ -804,10 +812,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tx",
+        "codes": "txi",
         "libelles": [
           "TS/IS",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -854,11 +863,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tyx",
+        "codes": "tyxi",
         "libelles": [
           "TS/IS",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -896,11 +906,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tyx",
+        "codes": "tyxi",
         "libelles": [
           "TS/IS",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -939,11 +950,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tyx",
+        "codes": "tyxi",
         "libelles": [
           "TS/IS",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "J",
@@ -1023,12 +1035,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -1112,12 +1125,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -1160,12 +1174,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "S",
@@ -1202,12 +1217,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -1250,12 +1266,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "J",
@@ -1334,12 +1351,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -1380,12 +1398,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxr",
+        "codes": "tpyxir",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "Précarité"
         ]
       },
@@ -1424,12 +1443,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxe",
+        "codes": "tpyxie",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "ASE"
         ]
       },
@@ -1474,12 +1494,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxe",
+        "codes": "tpyxie",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "ASE"
         ]
       },
@@ -1523,12 +1544,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxe",
+        "codes": "tpyxie",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "ASE"
         ]
       },
@@ -1654,12 +1676,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -1697,12 +1720,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -1748,12 +1772,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -1790,12 +1815,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -1833,12 +1859,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyxr",
+        "codes": "tpyxir",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "Précarité"
         ]
       },
@@ -1916,12 +1943,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "S",
@@ -1960,10 +1988,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "txco",
+        "codes": "txico",
         "libelles": [
           "TS/IS",
           "Thymique/Anxieux",
+          "Bipolarité",
           "TCA",
           "TOC"
         ]
@@ -2010,11 +2039,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpxbn",
+        "codes": "tpxibn",
         "libelles": [
           "TS/IS",
           "PEP",
           "Thymique/Anxieux",
+          "Bipolarité",
           "border",
           "TND"
         ]
@@ -2065,12 +2095,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -2107,11 +2138,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tyx",
+        "codes": "tyxi",
         "libelles": [
           "TS/IS",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "J",
@@ -2150,11 +2182,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpxu",
+        "codes": "tpxiu",
         "libelles": [
           "TS/IS",
           "PEP",
           "Thymique/Anxieux",
+          "Bipolarité",
           "Trauma"
         ]
       },
@@ -2192,12 +2225,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -2235,12 +2269,13 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpyx",
+        "codes": "tpyxi",
         "libelles": [
           "TS/IS",
           "PEP",
           "Psychotique",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "V",
@@ -2278,11 +2313,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tpx",
+        "codes": "tpxi",
         "libelles": [
           "TS/IS",
           "PEP",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -2323,9 +2359,10 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "xrd",
+        "codes": "xird",
         "libelles": [
           "Thymique/Anxieux",
+          "Bipolarité",
           "Précarité",
           "Etudiant"
         ]
@@ -2373,11 +2410,12 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tyxuns",
+        "codes": "tyxiuns",
         "libelles": [
           "TS/IS",
           "Psychotique",
           "Thymique/Anxieux",
+          "Bipolarité",
           "Trauma",
           "TND",
           "Refus scolaire anxieux"
@@ -2420,10 +2458,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "txur",
+        "codes": "txiur",
         "libelles": [
           "TS/IS",
           "Thymique/Anxieux",
+          "Bipolarité",
           "Trauma",
           "Précarité"
         ]
@@ -2592,10 +2631,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "dx",
+        "codes": "dxi",
         "libelles": [
           "Etudiant",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -2643,9 +2683,10 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "xbanc",
+        "codes": "xibanc",
         "libelles": [
           "Thymique/Anxieux",
+          "Bipolarité",
           "border",
           "Addicto",
           "TND",
@@ -2831,9 +2872,10 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "xuw",
+        "codes": "xiuw",
         "libelles": [
           "Thymique/Anxieux",
+          "Bipolarité",
           "Trauma",
           "Travail"
         ]
@@ -2925,10 +2967,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "tx",
+        "codes": "txi",
         "libelles": [
           "TS/IS",
-          "Thymique/Anxieux"
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
@@ -3237,9 +3280,11 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "g",
+        "codes": "gxi",
         "libelles": [
-          "Aidant"
+          "Aidant",
+          "Thymique/Anxieux",
+          "Bipolarité"
         ]
       },
       "territoire": "",
