@@ -235,7 +235,7 @@ function isReflex(x){return is3114(x)||isVigilans(x)}
 function primaryCategory(x){if(isOrientationName(x))return"orientation";var t=typesOf(x);if(t.indexOf("Intra-hospitalier de Crise / urgence")>=0||t.indexOf("Ambulatoire de crise")>=0)return"crise";if(t.indexOf("Hôpital de jour")>=0)return"hdj";if(t.indexOf("Extra-hospitalier équipe mobile")>=0)return"mobile";if(t.indexOf("Plateforme / ligne d'écoute")>=0||t.indexOf("Évaluation / orientation")>=0||isHouse(x))return"orientation";if(t.indexOf("Intra-hospitalier")>=0)return"hospit";if(t.indexOf("Extra-hospitalier ambulatoire")>=0)return"suivi";return"autre"}
 /* Copies locales des PDF externes (dossier pdf/, téléchargées le 27/12/2026) pour les ouvrir dans la visionneuse de la page.
    dispositifs.json garde les URL d’origine (copie de Notion) ; la copie remplace l’URL seulement à l’affichage. À refaire si un PDF change.
-   Plaquette POP enregistrée à la main (le site du Vinatier refuse le téléchargement automatique). Absents : livret « Offre de soins » du Vinatier (même refus), brochure SSE Lyon 1 (téléchargement toujours coupé par le serveur). */
+   Enregistrés à la main : plaquette POP et livret « Offre de soins » (le site du Vinatier refuse le téléchargement automatique), formulaire PSYPRO. */
 var PDF_COPY={
  "https://www.chu-lyon.fr/sites/default/files/plaquette-crp.pdf":"pdf/crp-plaquette.pdf",
  "https://www.chu-lyon.fr/sites/default/files/plaquette-accompagnement-elsa-croix-rousse.pdf":"pdf/addicto-elsa-croix-rousse.pdf",
@@ -252,10 +252,17 @@ var PDF_COPY={
  "https://addipsy.com/wp-content/uploads/2026/12/Addipsy-Leaflet-TAHDA-30112026.pdf":"pdf/addipsy-tdah.pdf",
  "https://addipsy.com/wp-content/uploads/2026/07/Leaflet-EPSYLIA-4INE.pdf":"pdf/addipsy-epsylia.pdf",
  "https://centre-ressource-rehabilitation.org/IMG/pdf/pcrg_cedre.pdf":"pdf/cedre-plaquette.pdf",
- "https://www.chu-lyon.fr/sites/default/files/plaquette_care_heh_11-25_web.pdf":"pdf/care-plaquette.pdf"
+ "https://www.chu-lyon.fr/sites/default/files/plaquette_care_heh_11-25_web.pdf":"pdf/care-plaquette.pdf",
+ "https://sbd-clea.fr/wp-content/uploads/2025/09/Clea_FV1_formulairemedecinsadresseurs_250905.pdf":"pdf/clea-formulaire-medecin.pdf",
+ "https://sbd-clea.fr/wp-content/uploads/2025/11/Clea_FV2_formulaireparents_251112.pdf":"pdf/clea-formulaire-parents.pdf",
+ "https://sbd-clea.fr/wp-content/uploads/2025/04/Leaflet_Clea_3_volets_Clea_18_02_2025_BD5.pdf":"pdf/clea-depliant.pdf",
+ "https://addipsy.com/wp-content/uploads/2025/04/Formulaire-Preadmission-Addispy_03-2025.pdf":"pdf/addipsy-formulaire.pdf",
+ "https://addipsy.com/wp-content/uploads/2026/04/Addipsy_Formulaire_TDAH_251208.pdf":"pdf/addipsy-formulaire-tdah.pdf",
+ "https://ykoe.fr/app/uploads/sites/28/2026/07/fiche-demande-dadmission-psy-pro-lyon.pdf":"pdf/psypro-formulaire.pdf",
+ "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf":"pdf/vinatier-livret-offre-de-soins.pdf"
 };
 /* Date de la copie, si ce n’est pas le 27/12/2026 */
-var PDF_DATE={"pdf/crp-guide.pdf":"29/12/2026","pdf/addipsy-depliant.pdf":"29/12/2026","pdf/addipsy-tdah.pdf":"29/12/2026","pdf/addipsy-epsylia.pdf":"29/12/2026","pdf/cedre-plaquette.pdf":"29/12/2026","pdf/care-plaquette.pdf":"29/12/2026"};
+var PDF_DATE={"pdf/crp-guide.pdf":"29/12/2026","pdf/addipsy-depliant.pdf":"29/12/2026","pdf/addipsy-tdah.pdf":"29/12/2026","pdf/addipsy-epsylia.pdf":"29/12/2026","pdf/cedre-plaquette.pdf":"29/12/2026","pdf/care-plaquette.pdf":"29/12/2026","pdf/clea-formulaire-medecin.pdf":"31/12/2026","pdf/clea-formulaire-parents.pdf":"31/12/2026","pdf/clea-depliant.pdf":"31/12/2026","pdf/addipsy-formulaire.pdf":"31/12/2026","pdf/addipsy-formulaire-tdah.pdf":"31/12/2026","pdf/psypro-formulaire.pdf":"31/12/2026","pdf/vinatier-livret-offre-de-soins.pdf":"31/12/2026"};
 function pdfUrl(u){return PDF_COPY[u]||u}
 /* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026, sauf dates de PDF_DATE.
    Les PDF faits pour le site ne sont pas des copies : la note le dit (page extraite, flyer généré par IA). */
@@ -533,7 +540,7 @@ document.getElementById("res").innerHTML='<div class="empty">Chargement des disp
 var CMP_LOAD=fetch("./cmp.json?v=20261229-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
 /* mda.json : sans lui, la fiche « Maison des adolescents » garde l’affichage simple. */
 var MDA_LOAD=fetch("./mda.json?v=20261229-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MDAS=j.mda||[];MDA_POS=j.villes||{};MDA_SECT=j.secteurs||{}}).catch(function(){});
-fetch("./dispositifs.json?v=20261229-18").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261231-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */

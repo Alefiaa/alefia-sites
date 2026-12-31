@@ -1,7 +1,7 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
   "genere_le": "2026-12-29",
-  "nombre": 63,
+  "nombre": 66,
   "dispositifs": [
     {
       "dispositif": "3018 e-enfance",
@@ -2987,6 +2987,62 @@
         {
           "libelle": "Site des PEP 69",
           "url": "https://www.lespep69.org/"
+        }
+      ],
+      "prise_en_charge_rapide": false
+    },
+    {
+      "dispositif": "Cléa - Centre Lyonnais des Émotions et des Apprentissages",
+      "etablissement": {
+        "code": "H",
+        "libelle": "Hors secteur"
+      },
+      "ages": {
+        "codes": "EA",
+        "libelles": [
+          "Enfant",
+          "Ado"
+        ],
+        "precision": "5-18 ans, admission avant 16 ans"
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "ns",
+        "libelles": [
+          "TND",
+          "Refus scolaire anxieux"
+        ]
+      },
+      "territoire": "",
+      "details": "TDAH ou refus scolaire anxieux (demande d’un pédopsychiatre dans ce cas), en complément du suivi en cours. Pas de bilan diagnostique. Une ou plusieurs demi-journées, cycles d’environ 5 mois. Deux formulaires : médecin et parents.",
+      "telephone": "04 87 63 19 03",
+      "mail": "contact@sbd-clea.fr",
+      "adressage": "Adressage médical obligatoire",
+      "lien": "https://sbd-clea.fr/",
+      "verifie": 0,
+      "types": [
+        "Hôpital de jour",
+        "Clinique privée"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Formulaire médecin",
+          "url": "https://sbd-clea.fr/wp-content/uploads/2025/09/Clea_FV1_formulairemedecinsadresseurs_250905.pdf"
+        },
+        {
+          "libelle": "Formulaire parents",
+          "url": "https://sbd-clea.fr/wp-content/uploads/2025/11/Clea_FV2_formulaireparents_251112.pdf"
+        },
+        {
+          "libelle": "Dépliant",
+          "url": "https://sbd-clea.fr/wp-content/uploads/2025/04/Leaflet_Clea_3_volets_Clea_18_02_2025_BD5.pdf"
         }
       ],
       "prise_en_charge_rapide": false
