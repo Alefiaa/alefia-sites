@@ -9,7 +9,7 @@ C’est un outil de la [CLIP](https://www.asso-clip.fr/), Corporation Lyonnaise 
 ## Ce que fait le site
 
 - Filtre les dispositifs selon le secteur ou la ville du patient, son âge, le type de soins et sa situation.
-- Couvre le Vinatier, Saint-Cyr, Saint-Jean-de-Dieu et le hors secteur : 66 dispositifs, 74 CMP et 14 Maisons des adolescents (au 31/12/2026).
+- Couvre le Vinatier, Saint-Cyr, Saint-Jean-de-Dieu et le hors secteur : 72 dispositifs, 74 CMP et 14 Maisons des adolescents (au 31/12/2026).
 - Indique le CMP qui correspond à la ville du patient quand son territoire est connu, et la Maison des adolescents la plus proche.
 - Donne pour chaque dispositif, quand ils sont connus, le mode d’adressage, les contacts, les liens et les plaquettes en PDF.
 

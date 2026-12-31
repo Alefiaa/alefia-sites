@@ -103,4 +103,3 @@
 - Interface SDF : numéro direct, âge et adressage (seul le standard de Saint-Jean-de-Dieu est publié). BREF : âge, adressage et secteur. IRIS : tag « Aidant » à valider. Tag « Bipolarité » à relire sur Fil Santé Jeunes.
 - AddiPsy : accueil des troubles de la personnalité sans addiction.
 - Faire valider les trois groupes de situations et les synonymes de recherche (`SPE_SYN`).
-- « Craving rex » : commité le 31/12/2026 ; relecture par l'addictologie avant l'envoi sur GitHub (essayé sur un vrai téléphone).
