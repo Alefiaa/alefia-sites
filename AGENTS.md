@@ -42,7 +42,7 @@
 ## Points à savoir
 - Sectorisation adulte seulement ; la pédopsychiatrie peut différer.
 - Communes (`COM_SECT`, `app.js`) : annuaire des structures du Vinatier (listes Vinatier et Saint-Jean-de-Dieu) ; les autres communes du Rhône relèvent de Saint-Cyr, dont la liste s'arrête à « Ronno » et a été complétée par différence avec la liste officielle (geo.api.gouv.fr).
-- Brignais et Vindry-sur-Turdine : secteur incertain, ne pas trancher.
+- Secteurs vérifiés le 31/12/2026 avec la carte des secteurs adultes (anciens cantons) et celle de l'ANAP, ne pas changer : Marcy-l'Étoile, La Mulatière, Brullioles, Brussieu et Brignais à Saint-Jean-de-Dieu ; La Tour-de-Salvagny et Vindry-sur-Turdine à Saint-Cyr. L'ARS met Brullioles et Brussieu à Saint-Cyr : la carte prime.
 - Colombier-Saugnieu et Caluire-et-Cuire : Vinatier. Vienne (38) : hors secteur. Déjà vérifié, ne pas changer.
 - « SJDD G27 » (CAPC, Centre PEP Vénissieux) : si une ville est saisie, affiché seulement pour les communes du pôle G27 (`G27`, `app.js`).
 - Fiche sans âge dans Notion (Interface SDF, BREF) : affichée quel que soit l'âge choisi, « non renseigné » dans la fiche. Ne pas déduire l'âge.
@@ -97,7 +97,6 @@
 - SAS MOBILE ELIP'S : « Adressage médical obligatoire » alors que le livret du Vinatier dit « professionnels, proches ». CAPC : tag « Précarité » absent de sa plaquette. PEP'S ambulatoire : mails commençant par « _ », à vérifier.
 - mda-villefranche.fr ne répondait pas le 31/12/2026 : à revérifier.
 - CMP : communes de Saint-Cyr et de 14 CMP de Saint-Jean-de-Dieu ; public d'Anse, de Tarare (rue Etienne Dolet) et du CMP Sourds.
-- Secteur de Brignais et de Vindry-sur-Turdine à confirmer.
 - MDA à confirmer : âge d'Annonay ; adressage d'Annonay et de Mâcon ; adresse de Beaurepaire ; adresse, heures et adressage de Belleville ; âge, vendredi et accès sans rendez-vous de Villefranche.
 - Interface SDF : numéro direct, âge et adressage (seul le standard de Saint-Jean-de-Dieu est publié). BREF : âge, adressage et secteur. IRIS : tag « Aidant » à valider. Tag « Bipolarité » à relire sur Fil Santé Jeunes.
 - AddiPsy : accueil des troubles de la personnalité sans addiction.
