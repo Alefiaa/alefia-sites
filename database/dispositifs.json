@@ -457,12 +457,12 @@
           "url": "https://www.chu-lyon.fr/service-universitaire-daddictologie-de-lyon-sual"
         },
         {
-          "libelle": "Flyer",
-          "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-accompagnement-elsa-croix-rousse.pdf"
+          "libelle": "Annuaire HCL",
+          "url": "https://www.chu-lyon.fr/addictions"
         },
         {
-          "libelle": "Annuaire des CSAPA du Rhône",
-          "url": "https://www.sante.fr/categories/centre-de-soins-daccompagnement-et-de-prevention-en-addictologie-csapa/69-rhone"
+          "libelle": "Flyer",
+          "url": "https://www.chu-lyon.fr/sites/default/files/plaquette-accompagnement-elsa-croix-rousse.pdf"
         }
       ]
     },
@@ -745,7 +745,16 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": []
+      "liens": [
+        {
+          "libelle": "Annuaire Drogues Info Service",
+          "url": "https://www.drogues-info-service.fr/Adresses-utiles/(lng)/4.8280831/(lat)/45.7712918/(address)/69000/(country)/FR/(activite)/15"
+        },
+        {
+          "libelle": "Annuaire Addictions France",
+          "url": "https://addictions-france.org/etablissements/?pc=&institution_cat=consultation-jeunes-consommateurs"
+        }
+      ]
     },
     {
       "dispositif": "ALP - Accueil Liaison Psychothérapie",

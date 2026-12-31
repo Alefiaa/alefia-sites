@@ -7,7 +7,7 @@
 
 ## Fichiers
 - `index.html` : page principale et styles. `app.js` : filtres, recherche, affichage.
-- `database/` : données. `dispositifs.json`, `cmp.json`, `mda.json` : copies des bases Notion « Offre de soins en psychiatrie - Lyon », « CMP JSON » et « MDA JSON ».
+- `database/` : données. `dispositifs.json`, `cmp.json`, `mda.json`, `cjc.json` : copies des bases Notion « Offre de soins en psychiatrie - Lyon », « CMP JSON », « MDA JSON » et « CJC JSON ».
 - `database/communes-france.json` : communes hors du Rhône (geo.api.gouv.fr).
 - `pdf/` : copies des PDF des fiches.
 - `pics/` : logo et icônes (`favicon.svg`, `apple-touch-icon.png`). `logo-clip.svg` : logo de la CLIP redessiné (en-tête, et barre réduite sur ordinateur). Le « i » et le « p » forment un ψ : à garder.
@@ -32,6 +32,7 @@
 
 ## Écarts voulus avec Notion (à garder à chaque copie)
 - MDA : une seule fiche « MDA - Maison Des Adolescents », absente de la base générale ; ses 14 MDA viennent de « MDA JSON ».
+- CJC : une seule fiche, qui montre la CJC la plus proche ; ses 41 CJC viennent de « CJC JSON » (`isCjc`, `nearOf`, `app.js`). Dans `cjc.json`, `note` ne reprend que la partie utile au lecteur du champ « À vérifier ». L'adressage affiché est celui de chaque CJC. Secteur choisi sans ville : CJC proches calculées (`cjcSect`, `app.js`), rien pour « Hors secteur ». Boutons « Annuaire Drogues Info Service » et « Annuaire Addictions France » en bas de la fiche. Un seul lien par CJC, jamais une page généraliste : « Page du service » (site officiel qui cite cette CJC), sinon « Fiche Drogues Info Service », sinon « Fiche Addictions France ». Horaires de la CJC : ceux de la page officielle priment. CJC de l'hôpital Édouard Herriot : `recours` (champ du site, absent de Notion), 2e ligne, jamais proposée en premier. Adressage : « Appel du patient » et « Sur rendez-vous » réunis en « Appel du patient pour rendez-vous ».
 - MDA : horaires raccourcis quand ils répètent l'adressage.
 - MDA du Rhône : garder notre flyer, libellé « Flyer non officiel (généré par IA) ».
 - MDA L'Arbresle : flyer ajouté sur le site avant Notion ; vérifier qu'il est dans Notion.
@@ -51,6 +52,7 @@
 - « SJDD G27 » (CAPC, Centre PEP Vénissieux) : si une ville est saisie, affiché seulement pour les communes du pôle G27 (`G27`, `app.js`).
 - Fiche sans âge dans Notion (Interface SDF, BREF) : affichée quel que soit l'âge choisi, « non renseigné » dans la fiche. Ne pas déduire l'âge.
 - Tag « Bipolarité » : mis sur toute fiche « Thymique/Anxieux » (choix du 31/12/2026), même la fiche MDA, sauf Mon soutien psy (exclut les troubles sévères) et PSYPRO (retiré par l'utilisateur). Bipol-AIR a « Bipolarité » et « TNF », sans « Thymique/Anxieux » : en tête des hôpitaux de jour avec le filtre « Bipolarité ».
+- CJC : jusqu'à 70 km de Lyon, plus Oyonnax (même zone que les MDA). Écartées exprès : prison (Corbas, Meyzieu), hôpital de L'Arbresle et ses équipes de liaison, Feurs (activité CJC non confirmée), Lyon Ouest (Lyon 9e, retirée par l'utilisateur).
 - Filtre « Travail » : PSYPRO en tête des hôpitaux de jour, même si d'autres situations sont cochées, mais après Bipol-AIR si « Bipolarité » l'est aussi (`spec`, `app.js`).
 - Territoire non publié pour les 24 CMP de Saint-Cyr et 14 de Saint-Jean-de-Dieu : garder « à confirmer par téléphone ».
 - 3114 et VigilanS : jamais dans la liste, seulement dans « Conduite à tenir » et les repères.
@@ -104,6 +106,7 @@
 - mda-villefranche.fr ne répondait pas le 31/12/2026 : à revérifier.
 - CMP : communes de Saint-Cyr et de 14 CMP de Saint-Jean-de-Dieu ; public d'Anse, de Tarare (rue Etienne Dolet) et du CMP Sourds.
 - MDA à confirmer : âge d'Annonay ; adressage d'Annonay et de Mâcon ; adresse de Beaurepaire ; adresse, heures et adressage de Belleville ; âge, vendredi et accès sans rendez-vous de Villefranche.
+- CJC à confirmer par téléphone : adresse d'Oyonnax, de Chazelles, de La Ricamarie et du Chambon-Feugerolles ; horaires de Lyon 2e, Tarare, Montbrison et Pont-de-Beauvoisin ; créneaux CJC de l'hôpital Herriot, de Pont-de-Veyle, de Beaurepaire et des centres Sitoni ; CJC du Pélican à Belley.
 - Interface SDF : numéro direct, âge et adressage (seul le standard de Saint-Jean-de-Dieu est publié). BREF : âge, adressage et secteur. IRIS : tag « Aidant » à valider. Tag « Bipolarité » à relire sur Fil Santé Jeunes.
 - AddiPsy : accueil des troubles de la personnalité sans addiction.
 - Faire valider les trois groupes de situations et les synonymes de recherche (`SPE_SYN`).
