@@ -42,8 +42,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Fil Santé Jeunes",
@@ -83,8 +82,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Nightline Lyon",
@@ -123,8 +121,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "EMDR france",
@@ -172,8 +169,7 @@
           "libelle": "Annuaire thérapeutes",
           "url": "https://www.emdr-france.org/fr/annuaire-therapeutes-emdr"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "HALPPY care",
@@ -215,8 +211,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "102 - Centre de santé Université de Lyon",
@@ -257,8 +252,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "CRP - Centre Régional du Psychotraumatisme Auvergne-Rhône-Alpes",
@@ -318,8 +312,7 @@
           "libelle": "Guide après un évènement traumatique",
           "url": "https://www.chu-lyon.fr/sites/default/files/guide-personnes-vecu-evenement-traumatique-hcl.pdf"
         }
-      ],
-      "prise_en_charge_rapide": true
+      ]
     },
     {
       "dispositif": "Secteur bleu",
@@ -358,8 +351,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Secteur vert",
@@ -402,8 +394,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Consultations d'addictologie (SUAL - HCL)",
@@ -457,8 +448,7 @@
           "libelle": "Annuaire des CSAPA du Rhône",
           "url": "https://www.sante.fr/categories/centre-de-soins-daccompagnement-et-de-prevention-en-addictologie-csapa/69-rhone"
         }
-      ],
-      "prise_en_charge_rapide": true
+      ]
     },
     {
       "dispositif": "CMP enfants et adolescents",
@@ -507,8 +497,7 @@
           "libelle": "Annuaire de Saint-Cyr",
           "url": "https://www.ch-st-cyr69.fr/annuaires-2/"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "CMP adultes et personnes âgées",
@@ -558,8 +547,7 @@
           "libelle": "Annuaire de Saint-Cyr",
           "url": "https://www.ch-st-cyr69.fr/annuaires-2/"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "CMP adultes et personnes âgées",
@@ -609,8 +597,7 @@
           "libelle": "Annuaire de Saint-Jean-de-Dieu",
           "url": "https://sjd.fondationarhm.fr/publics/adultes-et-personnes-agees/"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "MDA - Maison Des Adolescents",
@@ -658,8 +645,7 @@
           "libelle": "Annuaire général (ANMDA)",
           "url": "https://anmda.fr/index.php/fr/annuaire-mda"
         }
-      ],
-      "prise_en_charge_rapide": true
+      ]
     },
     {
       "dispositif": "HC PEP'S - Premiers épisodes psychotiques",
@@ -699,8 +685,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "CJC - Consultations Jeunes Consommateurs",
@@ -740,8 +725,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "SMC - ALP (Accueil Liaison Psychothérapie)",
@@ -782,8 +766,7 @@
         "Hôpital de jour"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "SMC - PJA (Pôle Jeunes Adultes)",
@@ -833,8 +816,7 @@
           "libelle": "Plaquette PJA",
           "url": "https://www.smc.asso.fr/Telechargements/Plaquette-PJA.pdf"
         }
-      ],
-      "prise_en_charge_rapide": true
+      ]
     },
     {
       "dispositif": "SMC - MAP (Maison d'Accueil Psychothérapique)",
@@ -876,8 +858,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "SMC - Le Cerisier (communauté thérapeutique)",
@@ -919,8 +900,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "RéCrEA - Résolution de la Crise En Ambulatoire",
@@ -964,8 +944,7 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "VigilanS",
@@ -1006,8 +985,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Hospitalisation complète",
@@ -1050,8 +1028,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Équipe mobile médico-sociale interpôlaire",
@@ -1097,8 +1074,7 @@
           "libelle": "Livret Offre de soins",
           "url": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf"
         }
-      ],
-      "prise_en_charge_rapide": true
+      ]
     },
     {
       "dispositif": "Équipes mobiles",
@@ -1146,8 +1122,7 @@
           "libelle": "Livret Offre de soins",
           "url": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "Hospitalisation complète",
@@ -1190,8 +1165,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "PsyPA - équipes mobiles (SPID, EMPSYPA, centre de guidance)",
@@ -1238,8 +1212,7 @@
           "libelle": "Livret Offre de soins",
           "url": "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "Hospitalisation complète",
@@ -1282,8 +1255,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "3114 - numéro national de prévention du suicide",
@@ -1324,8 +1296,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "HDJ adultes",
@@ -1368,8 +1339,7 @@
         "Hôpital de jour"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "LIVE - Plateforme téléphonique en santé mentale",
@@ -1416,8 +1386,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "CMP enfants et adolescents",
@@ -1466,8 +1435,7 @@
           "libelle": "Annuaire du Vinatier",
           "url": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "CMP adultes et personnes âgées",
@@ -1517,8 +1485,7 @@
           "libelle": "Annuaire du Vinatier",
           "url": "https://www.ch-le-vinatier.fr/annuaires/structures-539.html"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "CMP enfants et adolescents",
@@ -1567,8 +1534,7 @@
           "libelle": "Annuaire de Saint-Jean-de-Dieu",
           "url": "https://sjd.fondationarhm.fr/publics/enfants-et-adolescents/"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "PEP'S Ambulatoire- Premiers épisodes psychotiques",
@@ -1608,8 +1574,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "PASS psychiatrique",
@@ -1651,8 +1616,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "SAS MOBILE ELIP'S - Équipe de Liaison et d'Intervention pour l'engagement dans les soins",
@@ -1695,8 +1659,7 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "CAdEO - Centre d'Accueil, d'Évaluation et d'Orientation (6 sites)",
@@ -1748,8 +1711,7 @@
           "libelle": "Flyer Lyon 3-6-8",
           "url": "https://centre-ressource-rehabilitation.org/IMG/pdf/pcrg_cadeo.pdf"
         }
-      ],
-      "prise_en_charge_rapide": true
+      ]
     },
     {
       "dispositif": "Ulysse",
@@ -1791,8 +1753,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Mouv'Ado",
@@ -1834,8 +1795,7 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "POP - Plateforme d'Orientation en Psychiatrie Enfants/Ados",
@@ -1879,8 +1839,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "RESILUDE",
@@ -1920,8 +1879,7 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "HDJ La Vague",
@@ -1963,8 +1921,7 @@
         "Hôpital de jour"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Cliniques psychiatriques",
@@ -2014,8 +1971,7 @@
           "libelle": "ViaTrajectoire",
           "url": "https://trajectoire.sante-ra.fr/Trajectoire/Pages/AccesLibre/Login.aspx?ReturnUrl=%2fTrajectoire%2fDefault.aspx&loginfailure=1"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "IEAJA - Institut de l’Enfant, de l’Adolescent et du Jeune Adulte",
@@ -2058,8 +2014,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "UHBA - Unité d'Hospitalisation Brève pour Adolescents",
@@ -2102,8 +2057,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "CEMADO - Centre de soins intensifs ambulatoires et Equipe Mobile pour ADOlescents",
@@ -2145,8 +2099,7 @@
         "Extra-hospitalier équipe mobile"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "UPC - Unité Psychiatrique de Crise",
@@ -2188,8 +2141,7 @@
         "Intra-hospitalier de Crise / urgence"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Unité Flavigny",
@@ -2231,8 +2183,7 @@
         "Intra-hospitalier"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "ASAP - Accueil et Soins pour Adolescents en Psychiatrie",
@@ -2275,8 +2226,7 @@
         "Hôpital de jour"
       ],
       "secteur": "Secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "UCO - Unité de Crise et d'Orientation",
@@ -2318,8 +2268,7 @@
         "Intra-hospitalier de Crise / urgence"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": true
+      "liens": []
     },
     {
       "dispositif": "Mon soutien psy",
@@ -2369,8 +2318,7 @@
           "libelle": "Annuaire",
           "url": "https://monsoutienpsy.ameli.fr/recherche-psychologue"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "Annuaire santé",
@@ -2418,8 +2366,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "CAPC - Centre d’Accueil Psychothérapique de Crise",
@@ -2469,8 +2416,7 @@
           "libelle": "Flyer",
           "url": "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/11/Plaquette-CAPC-octobre-2020.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "Centre PEP Vénissieux",
@@ -2516,8 +2462,7 @@
           "libelle": "Flyer",
           "url": "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2026/11/Depliant-3-volets-Centre-PEP-Venissieux_11_2026.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "Le refuge",
@@ -2557,8 +2502,7 @@
         "Plateforme / ligne d'écoute"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "Apsytude",
@@ -2597,8 +2541,7 @@
         "Extra-hospitalier ambulatoire"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "SSE (ex-SSU) - Service de Santé Étudiante",
@@ -2647,8 +2590,7 @@
           "libelle": "SSE Lyon 2",
           "url": "https://welcome.univ-lyon2.fr/campus-life/health/student-health-service-sse"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "AddiPsy",
@@ -2713,8 +2655,7 @@
           "libelle": "Dépliant EPSYLIA (borderline)",
           "url": "https://addipsy.com/wp-content/uploads/2026/07/Leaflet-EPSYLIA-4INE.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "PSYPRO",
@@ -2763,8 +2704,7 @@
           "libelle": "Formulaire de demande d’admission",
           "url": "https://ykoe.fr/app/uploads/sites/28/2026/07/fiche-demande-dadmission-psy-pro-lyon.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "CedRE - Centre dédié à la Régulation Émotionnelle",
@@ -2810,8 +2750,7 @@
           "libelle": "Plaquette",
           "url": "https://centre-ressource-rehabilitation.org/IMG/pdf/pcrg_cedre.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "THINK - Thérapeutiques interventionnelles et neuromodulation des états de crise",
@@ -2852,8 +2791,7 @@
         "Hôpital de jour"
       ],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "CARE - Centre d'Aide à la Régulation Émotionnelle",
@@ -2898,8 +2836,7 @@
           "libelle": "Plaquette",
           "url": "https://www.chu-lyon.fr/sites/default/files/plaquette_care_heh_11-25_web.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "AAME",
@@ -2938,8 +2875,7 @@
       "verifie": 0,
       "types": [],
       "secteur": "Hors secteur",
-      "liens": [],
-      "prise_en_charge_rapide": false
+      "liens": []
     },
     {
       "dispositif": "CMPP Bossuet (PEP 69)",
@@ -2988,8 +2924,7 @@
           "libelle": "Site des PEP 69",
           "url": "https://www.lespep69.org/"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     },
     {
       "dispositif": "Cléa - Centre Lyonnais des Émotions et des Apprentissages",
@@ -3044,8 +2979,7 @@
           "libelle": "Dépliant",
           "url": "https://sbd-clea.fr/wp-content/uploads/2025/04/Leaflet_Clea_3_volets_Clea_18_02_2025_BD5.pdf"
         }
-      ],
-      "prise_en_charge_rapide": false
+      ]
     }
   ]
 }
