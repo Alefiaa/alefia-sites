@@ -208,7 +208,7 @@ main{padding-block:22px 48px}
 @media screen and (min-width:761px) and (hover:hover) and (forced-colors:none){#fold:hover::before{background:var(--ac-d)}}
 .go-c{display:grid;place-items:center;min-width:28px;height:26px;padding:0 8px;border-radius:6px;background:#fff;color:var(--ac-d);font-weight:800;font-variant-numeric:tabular-nums}
 /* Téléphone : dans la barre collée, le bouton reste plein */
-@media (max-width:760px){.panel-go .ts-button{color:#fff}.panel-go .ts-button::before{background:var(--ac)}.panel-go .ts-button::after{content:"Voir";position:static;inset:auto;background:none;opacity:1;z-index:auto}}
+@media (max-width:760px){.panel-go .ts-button{color:#fff}.panel-go .ts-button::before,.panel-go .ts-button:not(:disabled,[aria-disabled="true"]):hover::before{background:var(--ac);box-shadow:none}.panel-go .ts-button::after{content:"Voir";position:static;inset:auto;background:none;opacity:1;z-index:auto}}
 .go-n{display:none;margin:0;font-size:.9rem;color:var(--mu)}.go-n b{color:var(--tx)}
 button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mu);font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}button.rs:hover{color:var(--ac-d)}
 /* Rien à effacer : caché, mais garde sa place (la page ne saute pas) */
@@ -266,6 +266,10 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mu)
 .grp .none{padding:10px 0;font-size:.82rem;color:#756C88}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:1000;width:max-content;max-width:250px;padding:6px 9px;border-radius:8px;background:var(--tx);color:#fff;font-size:.8rem;font-weight:400;line-height:1.3;pointer-events:none}
 .ch[data-tip]:hover,.ch[data-tip]:focus-visible{z-index:1000}
+/* Écran tactile : le « survol » reste après le toucher ; l’infobulle s’efface seule pour ne pas cacher les titres dessous. */
+@media (hover:none){[data-tip]:hover::after{animation:tipOut 1.8s ease forwards}}
+@keyframes tipOut{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media (hover:none) and (prefers-reduced-motion:reduce){[data-tip]:hover::after{display:none}}
 
 /* Résultats : structure « inline » (titre + outil, portée, liste) */
 .ts-inline{margin-top:16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "scope" "work"}
@@ -290,7 +294,7 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mu)
 #tabs button[aria-selected="true"] .n{color:var(--ac)}
 #tabs .n.bump{display:inline-block;animation:bump .38s ease}
 .tab-ind{position:absolute;top:0;left:0;z-index:0;pointer-events:none;transition:transform .34s cubic-bezier(.3,1.3,.5,1),width .34s cubic-bezier(.3,1.3,.5,1)}
-.tab-ind::after{content:"";position:absolute;left:-4px;right:-4px;bottom:9px;height:13px;border-radius:999px;background:#E4D9FB}
+.tab-ind::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:13px;border-radius:999px;background:#E4D9FB}
 .quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
 .quick-label{font-size:.88rem;color:var(--mu)}
 .quick a,.quick>span:not(.quick-label):not(.sep){font-size:.88rem;font-weight:600}
@@ -462,7 +466,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  /* Les cinq âges sur une seule ligne : « Jeune adulte » et « Personne âgée » sur deux lignes. */
  #age{flex-wrap:nowrap;border-radius:26px}#age .ch{padding:0 6px;line-height:1.15;white-space:normal}
 }
-@media (max-width:350px){#age{flex-wrap:wrap}}
+@media (max-width:350px){#age{flex-wrap:wrap}.det dd .nb{white-space:normal}}
 .panel,.ts-inline{scroll-margin-top:80px}
 body.compact .card,body.compact #panel{display:none}
 body.compact header{padding-top:80px}
@@ -648,6 +652,6 @@ dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConn
 }
 </script>
 <div id="coml" role="listbox" aria-label="Villes proposées" hidden></div>
-<script src="./app.js?v=20261231-11"></script>
+<script src="./app.js?v=20261231-12"></script>
 </body>
 </html>

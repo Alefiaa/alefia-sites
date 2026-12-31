@@ -50,6 +50,21 @@ canvas{display:block;width:100%;touch-action:none;cursor:pointer}
  .legend .ic{zoom:.8}
  .legend li{padding:8px 2px 6px;font-size:12px}
 }
+/* pendant la partie, le lien du pied de page ne réagit pas : toucher l'écran pour sauter ne fait pas quitter le jeu */
+.joue .pied a{pointer-events:none}
+/* téléphone tenu couché : plateau à toute la hauteur, compteurs de chaque côté */
+@media(max-height:500px) and (orientation:landscape){
+ :root{--r:20px;--l:calc(100vw - 232px)}
+ main.scene{padding:14px 22px 12px;gap:10px;justify-content:flex-start}
+ .tete h1{font-size:22px}
+ .hud{position:absolute!important;inset:0;width:auto;pointer-events:none}
+ .hud .sat{--d:78px!important;position:absolute;top:calc(50vh - 20px);left:24px;margin:0}
+ .hud .sat:nth-child(2){left:auto;right:24px}
+ .overlay{padding:6px}
+ .dialog{padding:10px 16px}#startO h2{display:none}.dialog h2{font-size:18px;margin-bottom:4px}
+ .dialog p{font-size:13px;line-height:1.4;margin-bottom:8px}
+ .legend{margin-bottom:8px}.legend li{padding:5px 4px 4px;gap:2px;font-size:12px}.legend .ic{zoom:.7}
+}
 </style>
 <script src="./espace/fondu.js?v=3"></script>
 </head>
@@ -116,7 +131,7 @@ const TAMPON=.12;               // un saut demandé jusqu'à 0,12 s trop tôt (e
 const ARRET=.13,ENVOL=1.45,FONDU=.9,ENTREE=.55; // fin « 3B » : arrêt au choc, envol, retour au calme ; retombée du ciel au départ (secondes)
 const NAMES={cig:['Cigarettes','Saute par-dessus'],puff:['Puffs','Saute par-dessus'],joint:['Joints','Saute par-dessus'],coke:['Cocaïne','Saute par-dessus'],syringe:['Seringue','Baisse-toi pour passer dessous'],high:['Seringue en hauteur','Ne saute pas dedans'],dive:['Seringue qui plonge','Elle descend : baisse-toi'],long:['Saut long','Maintiens le saut']};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PHONE=matchMedia('(max-width: 760px)');
+const PHONE=matchMedia('(max-width: 760px)'),COUCHE=matchMedia('(max-height: 500px) and (orientation: landscape)');
 
 // ---------- Sprites : dessin « C » (31/12/2026) ----------
 // Une grille = { w, h, d : couleurs }, dessinée en code puis contourée d'un ton plus foncé ; U = taille d'un pixel à l'écran.
@@ -240,10 +255,11 @@ let last=0,acc=0,raf=0;
 let COINS=null;                // ce qui dépasse des coins arrondis, en pixels de l'écran
 let W=900,H=300,GROUND=240,X=66,k=1,dpr=1,sf=1;
 function fit(){const cw=wrap.clientWidth;if(!cw)return;let ch;
- if(PHONE.matches){k=cw/480;ch=Math.round(Math.min(Math.max(cw*.95,340),420))}
+ if(COUCHE.matches){ch=Math.round(Math.max(200,Math.min(340,innerHeight-94)));k=ch/300}
+ else if(PHONE.matches){k=cw/480;ch=Math.round(Math.min(Math.max(cw*.95,340),420))}
  else{ch=Math.round(Math.max(320,Math.min(360,cw/2.75)));k=ch/300}
  dpr=Math.min(devicePixelRatio||1,2);cv.style.height=ch+'px';cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
- W=cw/k;H=ch/k;GROUND=H-60;sf=Math.max(.7,Math.min(1,W/900));X=PHONE.matches?26:66;
+ W=cw/k;H=ch/k;GROUND=H-60;sf=Math.max(.7,Math.min(1,W/900));X=PHONE.matches||COUCHE.matches?26:66;
  const a=cv.width,b=cv.height,q=(parseFloat(getComputedStyle(wrap).borderTopLeftRadius)||0)*dpr;COINS=new Path2D();
  for(const[x,y,i,j]of[[0,0,1,1],[a,0,-1,1],[a,b,-1,-1],[0,b,1,-1]]){COINS.moveTo(x-i,y-j);COINS.lineTo(x+i*q,y-j);COINS.lineTo(x+i*q,y);COINS.bezierCurveTo(x+i*q*.448,y,x,y+j*q*.448,x,y+j*q);COINS.lineTo(x-i,y+j*q);COINS.closePath()}
  draw()}
@@ -405,15 +421,16 @@ function loop(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt
 function run(){if(!raf){last=performance.now();acc=0;raf=requestAnimationFrame(loop)}}
 
 // ---------- Déroulé de la partie ----------
-function start(){reset();state='playing';startO.hidden=endO.hidden=pauseO.hidden=true;libere();cadre();run()}
+const joue=on=>document.documentElement.classList.toggle('joue',on);
+function start(){reset();state='playing';joue(true);startO.hidden=endO.hidden=pauseO.hidden=true;libere();cadre();run()}
 // le bouton caché ne garde pas le focus (sinon il capte Espace) ; le plateau est entièrement à l'écran
 function libere(){const a=document.activeElement;if(a&&a!==document.body)a.blur()}
-function cadre(){if(PHONE.matches)window.scrollTo(0,0);const b=wrap.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)wrap.scrollIntoView({block:b.height>innerHeight?'end':'center'})}
-function pause(){if(state==='playing'){state='paused';jumpHeld=duckHeld=false;voulu=0;doigts.clear();pauseO.hidden=false;$('resumeBtn').focus({preventScroll:true})}
- else if(state==='paused'){state='playing';pauseO.hidden=true;libere();cadre();run()}}
+function cadre(){if(PHONE.matches||COUCHE.matches)window.scrollTo(0,0);const b=wrap.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)wrap.scrollIntoView({block:b.height>innerHeight?'end':'center'})}
+function pause(){if(state==='playing'){state='paused';joue(false);jumpHeld=duckHeld=false;voulu=0;doigts.clear();pauseO.hidden=false;$('resumeBtn').focus({preventScroll:true})}
+ else if(state==='paused'){state='playing';joue(true);pauseO.hidden=true;libere();cadre();run()}}
 function relapse(){state='ending';toast=null;toasts=[];hud(true);jumpHeld=duckHeld=false;shake=RM?0:.25;buzz(60);burst(X+70,GROUND-50-P.y,['#2E1A5C','#6D28D9','#C4B5FD'],12);endT=0;if(RM)showEnd()}
 let finA=0,pose=0;
-function showEnd(){if(state==='over')return;state='over';finA=performance.now();endT=Math.max(endT,ARRET+ENVOL);const rec=day>best;if(rec){best=day;try{localStorage.setItem('alefia-runner-best',String(best))}catch(e){}bestEl.textContent=best}
+function showEnd(){if(state==='over')return;state='over';joue(false);finA=performance.now();endT=Math.max(endT,ARRET+ENVOL);const rec=day>best;if(rec){best=day;try{localStorage.setItem('alefia-runner-best',String(best))}catch(e){}bestEl.textContent=best}
  $('endTxt').innerHTML=`Ça fait partie du parcours. Tu as tenu <strong>${day} jour${day>1?'s':''}</strong>.<br>`+(rec?'<strong>Nouveau record !</strong>':`Record : ${best} jour${best>1?'s':''}.`);
  endO.hidden=false;$('againBtn').focus({preventScroll:true});draw()}
 // toucher ou appuyer pendant l'envol : passe directement à l'écran de fin
@@ -442,7 +459,7 @@ const leve=e=>{touche=performance.now();for(const d of e.changedTouches)doigts.d
 document.addEventListener('touchend',leve);document.addEventListener('touchcancel',leve);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
 window.addEventListener('blur',()=>{if(state==='playing')pause()});
-new ResizeObserver(()=>fit()).observe(wrap);PHONE.addEventListener('change',fit);
+new ResizeObserver(()=>fit()).observe(wrap);PHONE.addEventListener('change',fit);COUCHE.addEventListener('change',fit);addEventListener('resize',()=>{if(COUCHE.matches)fit()});
 fit();reset();document.fonts&&document.fonts.ready.then(()=>draw());
 })();
 </script>

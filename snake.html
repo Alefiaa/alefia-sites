@@ -53,6 +53,23 @@ canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:
  .infos{width:auto;flex-direction:column;gap:2px;margin:0;text-align:center}
  .swipe{display:block;margin:0;font-size:13px;color:#3B2A63}
 }
+/* pendant la partie, le lien du pied de page ne réagit pas : un doigt posé dessus ne fait pas quitter le jeu */
+.joue .pied a{pointer-events:none}
+/* téléphone tenu couché : plateau horizontal à toute la hauteur, compteurs de chaque côté */
+@media(max-height:500px) and (orientation:landscape){
+ :root{--r:18px;--l:min((100vh - 92px)*15/13,100vw - 330px)}
+ @supports(height:1dvh){:root{--l:min((100dvh - 92px)*15/13,100vw - 330px)}}
+ main.scene{padding:14px 22px 12px;gap:10px;justify-content:flex-start}
+ .tete{width:min(100vw - 120px,560px);max-width:none}.tete h1{font-size:22px}
+ .jeu{grid-template-columns:auto var(--l) auto;gap:0 18px}
+ .board-wrap{grid-row:auto;grid-column:auto}
+ .sats,.sats.d{flex-direction:column;width:auto;gap:14px;justify-content:center}
+ .sats .sat,.sats.d .sat{--d:88px!important;margin:0!important}
+ .overlay{padding:8px}
+ .dialog{padding:12px 14px}.dialog h2{font-size:18px;margin-bottom:4px}.dialog p{font-size:13px;line-height:1.4;margin-bottom:10px}
+}
+@media(max-height:500px) and (orientation:landscape) and (pointer:coarse){.touches{display:none}.swipe{display:block;margin:0;font-size:13px;color:#3B2A63}}
+@media(max-width:340px) and (min-height:501px){.dialog{padding:16px 14px}}
 </style>
 <script src="./espace/fondu.js?v=3"></script>
 </head>
@@ -101,7 +118,7 @@ canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:
  const S=32,M=36,CRASH=1100;
  const wrap=document.getElementById('wrap');
  let W=15,H=13,scale=1,rad=18,floor=null;
- const NARROW=matchMedia('(max-width:760px)');
+ const NARROW=matchMedia('(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:501px)');
  const RM=matchMedia('(prefers-reduced-motion: reduce)');
  const el=id=>document.getElementById(id);
  const TAU=Math.PI*2;
@@ -113,8 +130,8 @@ canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:
  const I_AGAIN='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
  let snake=[],prev=[],queue=[],bodyItems=[],dir,food=null,foodType='student',foodPerson=null;
  let students=0,plants=0,score=0,best=0,running=false,over=false,externalIndex=0;
- const PHONE=matchMedia('(max-width:760px)');
- let crashing=false,crash=null,effects=[],raf=0,lastTick=0,alpha=1,facing=1,steps=0;
+ const PHONE=matchMedia('(max-width:760px),(max-height:500px) and (orientation:landscape)');
+ let finA=0,crashing=false,crash=null,effects=[],raf=0,lastTick=0,alpha=1,facing=1,steps=0;
  try{best=Number(localStorage.getItem('alefia-snake-best'))||0}catch(e){}
 
  /* Libellés des boutons. */
@@ -395,7 +412,7 @@ canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:
   crashing=false;crash=null;effects=[];el('wrap').classList.remove('hit');
   setGrid();
   snake=[{x:Math.floor(W/2)-3,y:Math.floor(H/2)}];prev=[];queue=[];alpha=1;facing=1;steps=0;bodyItems=[];
-  dir={x:1,y:0};students=0;plants=0;score=0;running=false;over=false;externalIndex=0;food=null;
+  dir={x:1,y:0};students=0;plants=0;score=0;running=false;over=false;joue(false);externalIndex=0;food=null;
   spawn('student');update();draw();
   el('overlayTitle').textContent='La visite commence bientôt';
   el('overlayText').textContent='Le Pr Alèfia vous attend. Récupérez les externes pour la visite professorale : une plante verte apparaît tous les 10 externes.';
@@ -407,10 +424,11 @@ canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:
  function start(){
   if(running||crashing)return;if(over)reset();
   if(PHONE.matches&&scrollY)scrollTo(0,0);
-  running=true;el('overlay').style.display='none';pauseLabel(false);el('status').textContent='Visite en cours';
+  running=true;joue(true);el('overlay').style.display='none';pauseLabel(false);el('status').textContent='Visite en cours';
   lastTick=performance.now()-alpha*delay();loop();
  }
  /* Choc contre un bord ou le cortège : animation, puis message de fin. */
+ const joue=on=>document.documentElement.classList.toggle('joue',on);
  function hit(wall){
   running=false;crashing=true;queue=[];prev=[];alpha=1;
   const h=snake[0];
@@ -422,7 +440,7 @@ canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:
  }
  function end(){
   const wall=crash&&crash.wall;
-  crashing=false;over=true;best=Math.max(best,score);saveBest();update();draw();
+  crashing=false;over=true;finA=performance.now();joue(false);best=Math.max(best,score);saveBest();update();draw();
   el('wrap').classList.remove('hit');
   el('overlayTitle').textContent='Fin de la visite';
   el('overlayText').textContent=(wall?'Le Pr Alèfia s’est cogné contre le mur. ':'Le Pr Alèfia a trébuché sur son propre cortège. ')+`${students} externe${students>1?'s':''} et ${plants} plante${plants>1?'s':''} verte${plants>1?'s':''} : ${score} points.`;
@@ -468,17 +486,24 @@ canvas#game{position:relative;display:block;width:100%;height:auto;touch-action:
  }
  function togglePause(){
   if(over||crashing)return;
-  if(running){running=false;pauseLabel(true);el('status').textContent='Visite en pause'}
+  if(running){
+   running=false;joue(false);pauseLabel(true);el('status').textContent='Visite en pause';
+   el('overlayTitle').textContent='Pause';el('overlayText').textContent='Les externes attendent le Pr Alèfia.';
+   el('start').textContent='Reprendre';el('overlay').style.display='flex';el('start').focus({preventScroll:true});
+  }
   else start();
  }
  const keys={ArrowUp:'up',z:'up',Z:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',q:'left',Q:'left',ArrowRight:'right',d:'right',D:'right'};
  document.addEventListener('keydown',e=>{
   if(keys[e.key]){e.preventDefault();if(!e.repeat)change(keys[e.key])}
-  if(e.code==='Space'){e.preventDefault();togglePause()}
+  if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(over){if(performance.now()-finA>350)start()}else togglePause()} // 350 ms : pas de relance par un appui déjà parti
  });
  el('start').addEventListener('click',start);
  document.querySelectorAll('.js-pause').forEach(b=>b.addEventListener('click',togglePause));
  document.querySelectorAll('.js-restart').forEach(b=>b.addEventListener('click',reset));
+ /* Onglet ou fenêtre quittés : pause, comme dans les autres jeux. */
+ const quitte=()=>{if(running)togglePause()};
+ addEventListener('blur',quitte);document.addEventListener('visibilitychange',()=>{if(document.hidden)quitte()});
  let touch=null;
  canvas.addEventListener('touchstart',e=>{touch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
  canvas.addEventListener('touchmove',e=>{
