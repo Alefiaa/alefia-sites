@@ -2871,10 +2871,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "xiuw",
+        "codes": "xuw",
         "libelles": [
           "Thymique/Anxieux",
-          "Bipolarité",
           "Trauma",
           "Travail"
         ]
