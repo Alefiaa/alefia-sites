@@ -35,7 +35,7 @@
 - POP : sans « professionnels via SISRA » dans le détail.
 - 3018 : `https://` ajouté au lien. « Étudiant » avec accent.
 - `modalite` : champ du site, absent de Notion. Types « Intra-hospitalier » + « Hôpital de jour » (IEAJA) : rangé dans Hôpital de jour si « Ambulatoire » est coché, sinon dans Hospitalisation (`isMixed`, `app.js`).
-- `ligne: 2` sur un lien (AddiPsy) : champ du site, commence une deuxième ligne de boutons.
+- `ligne: 2` sur un lien (AddiPsy, Bipol-AIR) : champ du site, commence une deuxième ligne de boutons.
 - PDF : le JSON garde l'adresse d'origine, `PDF_COPY` affiche la copie.
 - AAME : aucun Type dans Notion, donc catégorie « Autres ».
 
@@ -45,6 +45,8 @@
 - Brignais et Vindry-sur-Turdine : secteur incertain, ne pas trancher.
 - Colombier-Saugnieu et Caluire-et-Cuire : Vinatier. Vienne (38) : hors secteur. Déjà vérifié, ne pas changer.
 - « SJDD G27 » (CAPC, Centre PEP Vénissieux) : si une ville est saisie, affiché seulement pour les communes du pôle G27 (`G27`, `app.js`).
+- Fiche sans âge dans Notion (Interface SDF, BREF) : affichée quel que soit l'âge choisi, « non renseigné » dans la fiche. Ne pas déduire l'âge.
+- Tag « Bipolarité » : Bipol-AIR seulement. La recherche « bipolaire » montre aussi les fiches Thymique/Anxieux (`SPE_SYN`).
 - Territoire non publié pour les 24 CMP de Saint-Cyr et 14 de Saint-Jean-de-Dieu : garder « à confirmer par téléphone ».
 - 3114 et VigilanS : jamais dans la liste, seulement dans « Conduite à tenir » et les repères.
 - VigilanS : caché pour Enfant et Ado (patients majeurs seulement).
@@ -97,6 +99,7 @@
 - CMP : communes de Saint-Cyr et de 14 CMP de Saint-Jean-de-Dieu ; public d'Anse, de Tarare (rue Etienne Dolet) et du CMP Sourds.
 - Secteur de Brignais et de Vindry-sur-Turdine à confirmer.
 - MDA à confirmer : âge d'Annonay ; adressage d'Annonay et de Mâcon ; adresse de Beaurepaire ; adresse, heures et adressage de Belleville ; âge, vendredi et accès sans rendez-vous de Villefranche.
+- Interface SDF : numéro direct, âge et adressage (seul le standard de Saint-Jean-de-Dieu est publié). BREF : âge, adressage et secteur. IRIS : tag « Aidant » à valider.
 - AddiPsy : accueil des troubles de la personnalité sans addiction.
 - Faire valider les trois groupes de situations et les synonymes de recherche (`SPE_SYN`).
 - « Craving rex » : commité le 31/12/2026 ; relecture par l'addictologie avant l'envoi sur GitHub (essayé sur un vrai téléphone).

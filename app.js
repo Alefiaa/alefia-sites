@@ -1,6 +1,6 @@
 var ZV="L1 L2 L3 L4 L5 L6 L8 VI BR DM VX RC",ZVE=ZV+" EL",ZC="L3 L6 L8",ZS="L9 MA NO",ZJ="L7 OU SE",ZEO="L1 L2 L4 L5 VI BR DM VX RC";
 var EN={V:["Vinatier","04 37 91 55 55"],S:["Saint-Cyr","04 72 42 19 19"],J:["Saint-Jean-de-Dieu","04 37 90 10 10"]};
-var ETAB_LABEL={V:"Vinatier",S:"Saint-Cyr",J:"Saint-Jean-de-Dieu",H:"Hors secteur",M:"Santé Mentale et Communauté",R:"Hôpital Édouard Herriot",A:"Association d'utilité publique",L:"Association loi 1901",T:"40 avenue Victor Hugo 69160 Tassin La Demi-Lune",U:"102 Rue de Marseille 69007 Lyon",F:"Hôpital Femme Mère Enfant",Q:"Assurance Maladie"};
+var ETAB_LABEL={V:"Vinatier",S:"Saint-Cyr",J:"Saint-Jean-de-Dieu",H:"Hors secteur",M:"Santé Mentale et Communauté",R:"Hôpital Édouard Herriot",A:"Association d'utilité publique",L:"Association loi 1901",T:"40 avenue Victor Hugo 69160 Tassin La Demi-Lune",U:"102 Rue de Marseille 69007 Lyon",F:"Hôpital Femme Mère Enfant",Q:"Assurance Maladie",B:"Groupe Santé Basque Développement",K:"Groupe Ykoé",W:"Hôpital Pierre Wertheimer"};
 var ZE={L1:"V",L2:"V",L3:"V",L4:"V",L5:"V",L6:"V",L8:"V",VI:"V",BR:"V",DM:"V",VX:"V",RC:"V",EL:"V",L9:"S",MA:"S",NO:"S",VF:"S",ARBRESLE:"S",CALUIRE:"S",ECULLY:"S",LIMONEST:"S",L7:"J",OU:"J",SE:"J",VIENNE:"H",ROANNE:"H",FR:"H",V:"V",S:"S",J:"J"};
 var ZL={};ZL[ZV]=ZL[ZVE]="Territoire du Vinatier";ZL[ZC]="Lyon 3e, 6e, 8e";ZL[ZS]="Territoire de Saint-Cyr";ZL[ZJ]="Territoire de Saint-Jean-de-Dieu";ZL[ZEO]="Pôles Est et Ouest du Vinatier";ZL.MA="Monts d’Or / L’Arbresle";
 var ZONE_NAMES={L1:"Lyon 1er",L2:"Lyon 2e",L3:"Lyon 3e",L4:"Lyon 4e",L5:"Lyon 5e",L6:"Lyon 6e",L7:"Lyon 7e",L8:"Lyon 8e",L9:"Lyon 9e",VI:"Villeurbanne",BR:"Bron",DM:"Décines / Meyzieu",VX:"Vaulx-en-Velin",RC:"Rillieux / Caluire / Neuville",EL:"Est lyonnais",MA:"Monts d’Or / L’Arbresle",NO:"Rhône Nord-Ouest",OU:"Ouest lyonnais",SE:"Sud-Est lyonnais",RHONE:"Territoire du Rhône",VF:"Villefranche",VIENNE:"Vienne",ROANNE:"Roanne",ARBRESLE:"L’Arbresle",CALUIRE:"Caluire-et-Cuire",ECULLY:"Écully",LIMONEST:"Limonest",V:"Territoire du Vinatier",S:"Territoire de Saint-Cyr",J:"Territoire de Saint-Jean-de-Dieu"};
@@ -13,16 +13,16 @@ var COM_SECT={"V": "Cailloux-sur-Fontaines|Colombier-Saugnieu|Fleurieu-sur-Saôn
 Object.keys(COM_SECT).forEach(function(z){COM_SECT[z].split("|").forEach(function(c){if(!COM.some(function(x){return comKey(x[0])===comKey(c)}))COM.push([c,z])})});
 var AGES=[["E","Enfant","0-11 ans"],["A","Ado","12-17 ans"],["J","Jeune adulte","18-25 ans"],["D","Adulte","26-64 ans"],["S","Personne âgée","65 ans et plus"]];
 var MODES=[["a","Ambulatoire","Ambulatoire, hôpital de jour, équipes mobiles"],["h","Hospitalisation","Hospitalisation temps plein"]];
-var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["b","Border","Trouble de la personnalité borderline"],["w","Travail",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Étudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true],["l","LGBT+",null,true],["v","VIF","Violences intrafamiliales",true]];
+var SPE=[["t","TS/IS","Tentative de suicide / idées suicidaires"],["p","PEP","Premier épisode psychotique"],["y","Psychotique",null],["x","Thymique/Anxieux",null],["i","Bipolarité",null],["b","Border","Trouble de la personnalité borderline"],["w","Travail",null],["r","Précarité",null],["a","Addicto",null],["e","ASE","Aide sociale à l’enfance / foyer"],["u","Trauma",null,true],["d","Étudiant",null,true],["n","TND","Trouble du neurodéveloppement",true],["f","TNF","Trouble Neurologique Fonctionnel"],["s","Refus scolaire anxieux",null,true],["h","Harcèlement",null,true],["c","TCA",null,true],["o","TOC",null,true],["l","LGBT+",null,true],["v","VIF","Violences intrafamiliales",true],["g","Aidant",null]];
 /* Données Notion : [nom, établissement, âges, modalité, objectif inutilisé, caractéristiques, territoire PDF ou proximité MDA, détail, téléphone, lien, vérifié ignoré, type, secteur Notion, liens multiples facultatifs, urgence]. */
 /* Données : chargées depuis dispositifs.json (copie statique de la base Notion). Indices internes : 0 nom, 1 établissement, 2 âges, 3 modalité, 4 objectif inutilisé, 5 caractéristiques, 6 territoire, 7 détails, 8 téléphone, 9 lien, 10 vérifié ignoré, 11 types, 12 secteur, 13 liens multiples, 14 adressage, 15 précision de l’âge (« 13-18 ans »), 16 mail. */
 var D=[];
 function fromJson(d){return[d.dispositif,(d.etablissement&&d.etablissement.code)||"",(d.ages&&d.ages.codes)||"",(d.modalite&&d.modalite.codes)||"",d.objectif||"",(d.caracteristiques&&d.caracteristiques.codes)||"",d.territoire||"",d.details||"",d.telephone||"",d.lien||"",d.verifie||0,d.types||[],d.secteur||"",d.liens&&d.liens.length?d.liens.map(function(l){return[l.libelle,l.url,l.ligne]}):null,d.adressage||"",(d.ages&&d.ages.precision)||"",d.mail||""]}
 var S={age:null,etab:null,zone:null,mode:[],spe:[]};
 /* Regroupement d’affichage des caractéristiques (interface seulement, pas une donnée Notion). */
-var SPE_GROUP={t:"r",p:"c",y:"c",x:"c",b:"c",w:"x",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x",l:"x",v:"x"};
+var SPE_GROUP={t:"r",p:"c",y:"c",x:"c",b:"c",w:"x",a:"c",u:"c",n:"c",c:"c",o:"c",r:"x",e:"x",d:"x",s:"x",h:"x",l:"x",v:"x",i:"c",f:"c",g:"x"};
 /* Recherche par nom : mots qui mènent aussi aux fiches d’une situation (31/12/2026). Libellé et infobulle de la situation sont ajoutés d’office. Interface seulement, pas une donnée Notion. */
-var SPE_SYN={t:"suicide suicidaire suicidaires ts",p:"psychose",y:"psychose schizophrénie délire hallucinations",x:"dépression dépressif anxiété angoisse bipolaire bipolarité",b:"limite",w:"burnout burn-out épuisement professionnel",r:"précaire sdf sans-abri",a:"addiction addictions addictologie alcool cannabis tabac cocaïne héroïne opiacés drogue drogues toxicomanie",e:"",u:"traumatisme psychotraumatisme tspt ptsd",d:"étudiante université",n:"tdah autisme tsa",s:"phobie scolaire",h:"cyberharcèlement",c:"troubles des conduites alimentaires anorexie boulimie hyperphagie",o:"trouble obsessionnel compulsif obsessions",l:"lgbt homophobie transphobie",v:"violences conjugales"};
+var SPE_SYN={t:"suicide suicidaire suicidaires ts",p:"psychose",y:"psychose schizophrénie délire hallucinations",x:"dépression dépressif anxiété angoisse bipolaire bipolarité",b:"limite",w:"burnout burn-out épuisement professionnel",r:"précaire sdf sans-abri",a:"addiction addictions addictologie alcool cannabis tabac cocaïne héroïne opiacés drogue drogues toxicomanie",e:"",u:"traumatisme psychotraumatisme tspt ptsd",d:"étudiante université",n:"tdah autisme tsa",s:"phobie scolaire",h:"cyberharcèlement",c:"troubles des conduites alimentaires anorexie boulimie hyperphagie",o:"trouble obsessionnel compulsif obsessions",l:"lgbt homophobie transphobie",v:"violences conjugales",i:"bipolaire maniaque",f:"conversion dissociative",g:"aidants proches famille entourage"};
 function words(s){return nz(s).split(/[^a-z0-9]+/).filter(Boolean)}
 /* Situations désignées par la recherche : chaque mot tapé est le début d’un mot de la situation (3 lettres au moins, sauf « TS » ; les petits mots comme « de » sont ignorés). */
 function speFind(q){var w=words(q).filter(function(t){return["de","du","des","la","le","les","l","d","et"].indexOf(t)<0});if(!w.length||!w.some(function(t){return t.length>2||t==="ts"}))return[];
@@ -30,7 +30,7 @@ function speFind(q){var w=words(q).filter(function(t){return["de","du","des","la
 /* Recherche mot par mot (31/12/2026) : chaque mot tapé doit être le début d’un mot de la fiche (nom, établissement, détails, type, âge, boutons, situations), dans n’importe quel ordre. 1 ou 2 caractères : mot exact, sauf le dernier mot, en cours de frappe. Le « s » du pluriel est facultatif. Apostrophes ignorées (« peps » = « PEP'S »). */
 var STOP=["de","du","des","la","le","les","l","d","et","a","au","aux","en","un","une","pour"];
 var WORD_ALIAS={st:"saint",sjd:"sjdd",em:"mobile",ados:"ado",urgences:"urgence"};
-var ETAB_ALIAS={J:"sjdd arhm",F:"hfme hcl",R:"heh hcl",M:"smc"};
+var ETAB_ALIAS={J:"sjdd arhm",F:"hfme hcl",R:"heh hcl",M:"smc",B:"sbd",W:"hcl neurologique"};
 var AGE_ALIAS={E:"pédopsychiatrie pédopsy mineur",A:"adolescent pédopsychiatrie pédopsy mineur",J:"",D:"",S:"gériatrie géronto sujet âgé"};
 function qWords(q){var w=nz(q).replace(/\b(l|d|s|qu)'/g," ").replace(/'/g,"").split(/[^a-z0-9]+/).filter(Boolean),k=w.filter(function(t){return STOP.indexOf(t)<0});return(k.length?k:w).map(function(t){return WORD_ALIAS[t]||t})}
 function hayWords(s){return words(s).concat(words(nz(s).replace(/'/g,"")))}
@@ -281,6 +281,9 @@ var PDF_COPY={
  "https://bipol-air.fr/wp-content/uploads/2026/04/BIPOLAIR-FORMULAIRE-PREADMISSIONS_enseignement-administratrif-V.26.04.17.pdf":"pdf/bipol-air-formulaire.pdf",
  "https://bipol-air.fr/wp-content/uploads/2024/04/Leaflet-bipol-AIR-TB_22-04-2_MD.pdf":"pdf/bipol-air-depliant-bipolaire.pdf",
  "https://bipol-air.fr/wp-content/uploads/2024/04/Leaflet-bipol-AIR-TNF-04-2024_MD.pdf":"pdf/bipol-air-depliant-tnf.pdf",
+ "https://bipol-air.fr/wp-content/uploads/2026/06/Calyopsy_Formulaire_260615.pdf":"pdf/calyopsy-formulaire.pdf",
+ "https://bipol-air.fr/wp-content/uploads/2026/07/Leaflet-CALYOPSY-4INE.pdf":"pdf/calyopsy-depliant.pdf",
+ "https://sjd.fondationarhm.fr/wp-content/uploads/sites/2/2025/10/Plaquette_IRIS-partenaires_juin-2024-3.pdf":"pdf/iris-plaquette.pdf",
  "https://ykoe.fr/app/uploads/sites/28/2026/07/fiche-demande-dadmission-psy-pro-lyon.pdf":"pdf/psypro-formulaire.pdf",
  "https://www.ch-le-vinatier.fr/documents/Documents/Livret_Offre_de_soins.pdf":"pdf/vinatier-livret-offre-de-soins.pdf",
  "https://ykoe.fr/app/uploads/sites/3/2026/08/b19-pec-enr-002-i-formulaire-admission-ieaja-1-1-1.pdf":"pdf/ieaja-formulaire.pdf",
@@ -288,7 +291,7 @@ var PDF_COPY={
  "https://www.maison-halppy-care.fr/wp-content/uploads/2020/01/Flyer-Accueil-sp%C3%A9cifique-D%C3%A9ficit-de-l%E2%80%99Attention-avec-ou-sans-Hyperactivit%C3%A9-TDAH.pdf":"pdf/halppy-tdah.pdf"
 };
 /* Date de la copie, si ce n’est pas le 27/12/2026 */
-var PDF_DATE={"pdf/bipol-air-formulaire.pdf":"31/12/2026","pdf/bipol-air-depliant-bipolaire.pdf":"31/12/2026","pdf/bipol-air-depliant-tnf.pdf":"31/12/2026","pdf/ieaja-formulaire.pdf":"31/12/2026","pdf/halppy-refus-scolaire.pdf":"31/12/2026","pdf/halppy-tdah.pdf":"31/12/2026","pdf/crp-guide.pdf":"29/12/2026","pdf/addipsy-depliant.pdf":"29/12/2026","pdf/addipsy-tdah.pdf":"29/12/2026","pdf/addipsy-epsylia.pdf":"29/12/2026","pdf/cedre-plaquette.pdf":"29/12/2026","pdf/care-plaquette.pdf":"29/12/2026","pdf/clea-formulaire-medecin.pdf":"31/12/2026","pdf/clea-formulaire-parents.pdf":"31/12/2026","pdf/clea-depliant.pdf":"31/12/2026","pdf/addipsy-formulaire.pdf":"31/12/2026","pdf/addipsy-formulaire-tdah.pdf":"31/12/2026","pdf/psypro-formulaire.pdf":"31/12/2026","pdf/vinatier-livret-offre-de-soins.pdf":"31/12/2026"};
+var PDF_DATE={"pdf/calyopsy-formulaire.pdf":"31/12/2026","pdf/calyopsy-depliant.pdf":"31/12/2026","pdf/iris-plaquette.pdf":"31/12/2026","pdf/bipol-air-formulaire.pdf":"31/12/2026","pdf/bipol-air-depliant-bipolaire.pdf":"31/12/2026","pdf/bipol-air-depliant-tnf.pdf":"31/12/2026","pdf/ieaja-formulaire.pdf":"31/12/2026","pdf/halppy-refus-scolaire.pdf":"31/12/2026","pdf/halppy-tdah.pdf":"31/12/2026","pdf/crp-guide.pdf":"29/12/2026","pdf/addipsy-depliant.pdf":"29/12/2026","pdf/addipsy-tdah.pdf":"29/12/2026","pdf/addipsy-epsylia.pdf":"29/12/2026","pdf/cedre-plaquette.pdf":"29/12/2026","pdf/care-plaquette.pdf":"29/12/2026","pdf/clea-formulaire-medecin.pdf":"31/12/2026","pdf/clea-formulaire-parents.pdf":"31/12/2026","pdf/clea-depliant.pdf":"31/12/2026","pdf/addipsy-formulaire.pdf":"31/12/2026","pdf/addipsy-formulaire-tdah.pdf":"31/12/2026","pdf/psypro-formulaire.pdf":"31/12/2026","pdf/vinatier-livret-offre-de-soins.pdf":"31/12/2026"};
 function pdfUrl(u){return PDF_COPY[u]||u}
 /* Source affichée dans la visionneuse (sous le titre) : [original, date de la copie, note]. Copies de PDF_COPY : téléchargées le 27/12/2026, sauf dates de PDF_DATE.
    Les PDF faits pour le site ne sont pas des copies : la note le dit (page extraite, flyer généré par IA). */
@@ -337,7 +340,7 @@ function item(x){
  var sec=isG27(x)?"Secteur Saint-Jean-de-Dieu (G27)":x[12]==="Secteur"?(x[1]==="V"||x[1]==="S"||x[1]==="J"?"Secteur "+ETAB_LABEL[x[1]]:"Sectorisé"):"";
  var ages=x[2]?ageLab(x[2]).replace(/ · /g,", "):"";
  var actions="";
- deviceLinks(x).forEach(function(l){var pdf=isLocalPdf(l.url);/* « ligne : 2 » dans le JSON : ce lien commence une deuxième ligne (AddiPsy : liens généraux, puis filières). */if(l.br)actions+='<span class="lkb" aria-hidden="true"></span>';actions+='<a class="lk'+(pdf?' pdf"'+pdfAttrs(l.url,x[0]+" · "+l.label):'"')+' href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+(pdf?'<span class="sr"> (PDF)</span>'+ICO_DOC:ICO_OUT)+'</a>'});
+ deviceLinks(x).forEach(function(l){var pdf=isLocalPdf(l.url);/* « ligne : 2 » dans le JSON : ce lien commence une deuxième ligne (Bipol-AIR : dépliants ; AddiPsy : liens généraux, puis filières). */if(l.br)actions+='<span class="lkb" aria-hidden="true"></span>';actions+='<a class="lk'+(pdf?' pdf"'+pdfAttrs(l.url,x[0]+" · "+l.label):'"')+' href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+(pdf?'<span class="sr"> (PDF)</span>'+ICO_DOC:ICO_OUT)+'</a>'});
  /* Fiche « K8e » : téléphone en bas à droite, après les liens ; adressage en tête de la fiche ouverte. Affichés seulement si Notion les renseigne (champs telephone, adressage). */
  if(actions)actions='<div class="lks">'+actions+'</div>';
  if(x[8]||x[16])actions+='<div class="ctc">'+ctcList(x[8],x[16])+'</div>';
@@ -506,7 +509,7 @@ document.getElementById("tabs").addEventListener("scroll",function(){this.classL
 /* Une fiche correspond-elle aux filtres ? « skip » : critère à ignorer (sect, age, mode, spe), pour proposer lequel retirer quand rien ne correspond. */
 function passes(x,skip){
  if(isReflex(x))return false;
- if(skip!=="age"&&S.age&&x[2].indexOf(S.age)<0)return false;
+ /* Âge non renseigné (Interface SDF, BREF) : fiche affichée pour tous les âges. */if(skip!=="age"&&S.age&&x[2]&&x[2].indexOf(S.age)<0)return false;
  if(skip!=="sect"&&!matchesGeography(x))return false;
  if(skip!=="mode"&&S.mode.length&&!S.mode.some(function(m){return x[3].indexOf(m)>=0}))return false;
  return skip==="spe"||!S.spe.length||speHas(x,S.spe);
@@ -596,7 +599,7 @@ document.getElementById("res").innerHTML='<div class="empty">Chargement des disp
 var CMP_LOAD=fetch("./cmp.json?v=20261229-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
 /* mda.json : sans lui, la fiche « Maison des adolescents » garde l’affichage simple. */
 var MDA_LOAD=fetch("./mda.json?v=20261229-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MDAS=j.mda||[];MDA_POS=j.villes||{};MDA_SECT=j.secteurs||{}}).catch(function(){});
-fetch("./dispositifs.json?v=20261231-9").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261231-10").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */
