@@ -10,6 +10,7 @@
 - `dispositifs.json`, `cmp.json`, `mda.json` : copies des bases Notion « Offre de soins en psychiatrie - Lyon », « CMP JSON » et « MDA JSON ».
 - `communes-france.json` : communes hors du Rhône (geo.api.gouv.fr).
 - `pdf/` : copies des PDF des fiches.
+- `logo-clip.svg` : logo de la CLIP redessiné (en-tête, et barre réduite sur ordinateur). Le « i » et le « p » forment un ψ : à garder.
 - `mentions-legales.html` : mentions légales et avertissement santé.
 - `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html`, `runner.html` (« Craving rex ») : jeux.
 
