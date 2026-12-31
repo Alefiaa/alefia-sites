@@ -29,22 +29,14 @@ Site statique, sans framework ni bibliothèque externe.
 - `communes-france.json` : communes hors du Rhône (source : geo.api.gouv.fr).
 - `pdf/` : copies des plaquettes et formulaires, affichées dans la page.
 - `mentions-legales.html` : mentions légales et avertissement santé.
-- `espace-gaming.html`, `espace/` : page des jeux, ses images et ses scripts.
-- `snake.html`, `onlydown.html` : jeux Snake et Only Down.
+- `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html` : jeux.
 - `fonts/` : police Public Sans (licence OFL).
 - `favicon.svg`, `apple-touch-icon.png` : icônes du site.
 - `AGENTS.md` : notes de travail détaillées.
 
 ## Jeux
 
-Le joystick de l’en-tête ouvre l’Espace gaming, qui mène aux jeux. Dans Snake, le Pr Alèfia mène la visite avec ses externes et trouve une plante verte tous les 10 externes.
-
-### Only Down
-
-- Commandes : ← → ou Q / D au clavier, Espace pour la pause ; sur téléphone, garder le doigt sur la moitié gauche ou droite de l’écran.
-- Chaque obstacle touché fait monter la tension ; au troisième, c’est la contention et la partie s’arrête. Les bulles d’écoute font baisser la tension.
-- La difficulté monte progressivement : les obstacles arrivent un par un, annoncés à l’approche (Angoisse vers 100 m, Hallucinations 300 m, Loxapac 550 m, Bris de verre 800 m, « Les blanches » 1 100 m). Les réglages sont regroupés en haut du script (`UNLOCK`, `DENSITY`, `FRAGILE`, `NARROW`, `CALM`).
-- Le record est gardé dans le navigateur (`localStorage`).
+Le joystick de l’en-tête ouvre l’Espace gaming, qui mène aux jeux.
 
 ## Lancer le site localement
 
