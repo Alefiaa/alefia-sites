@@ -1,16 +1,43 @@
-# Alèfia — sites web
+# Alèfia-CLIP — orientation en psychiatrie lyonnaise
 
-Projet statique, sans framework :
+Site gratuit qui aide les internes et les psychiatres à orienter un patient, notamment depuis les urgences : https://alefiaa.github.io/alefia-sites/index.html
 
-- `index.html` : orientation en psychiatrie lyonnaise, avec les filtres et la recherche.
-- `app.js` : logique du site (filtres, recherche, affichage).
-- `dispositifs.json` : données importées de la base Notion « Offre de soins en psychiatrie - Lyon ».
+C’est un outil de la [CLIP](https://www.asso-clip.fr/), Corporation Lyonnaise des Internes en Psychiatrie.
+
+> **Outil pour les professionnels.** Aide indicative : ne remplace pas le jugement clinique. Les informations peuvent être incomplètes ou dépassées : vérifiez les modalités d’accès auprès du service. **Urgence vitale : 15.**
+
+## Ce que fait le site
+
+- Filtre les dispositifs selon le secteur ou la ville du patient, son âge, le type de soins et sa situation.
+- Couvre le Vinatier, Saint-Cyr, Saint-Jean-de-Dieu et le hors secteur : 66 dispositifs, 74 CMP et 14 Maisons des adolescents (au 31/12/2026).
+- Indique le CMP qui correspond à la ville du patient quand son territoire est connu, et la Maison des adolescents la plus proche.
+- Donne pour chaque dispositif, quand ils sont connus, le mode d’adressage, les contacts, les liens et les plaquettes en PDF.
+
+Les filtres fonctionnent dans le navigateur : aucun critère saisi n’est envoyé à l’éditeur. Le site n’utilise ni cookie publicitaire ni mesure d’audience.
+
+## Signaler une erreur
+
+Utiliser « Signaler une erreur » en bas du site. Ne jamais envoyer de données de patient.
+
+## Fichiers
+
+Site statique, sans framework ni bibliothèque externe.
+
+- `index.html` : page principale, avec les filtres et la recherche.
+- `app.js` : logique du site (filtres, sectorisation, recherche, affichage).
+- `dispositifs.json`, `cmp.json`, `mda.json` : dispositifs, CMP et Maisons des adolescents, copiés à la main depuis les bases Notion du projet (base principale : « Offre de soins en psychiatrie - Lyon »). Pas de synchronisation automatique.
+- `communes-france.json` : communes hors du Rhône (source : geo.api.gouv.fr).
+- `pdf/` : copies des plaquettes et formulaires, affichées dans la page.
 - `mentions-legales.html` : mentions légales et avertissement santé.
-- `favicon.svg`, `fonts/` : favicon et police Public Sans (licence OFL).
-- `snake.html` : jeu Snake avec des externes variés et une plante verte tous les 10 externes.
-- `onlydown.html` : jeu Only Down. Le Pr Alèfia prend en soin un patient très décompensé et descend de plateforme en plateforme en pratiquant la désescalade pour éviter la contention.
+- `espace-gaming.html`, `espace/` : page des jeux, ses images et ses scripts.
+- `snake.html`, `onlydown.html` : jeux Snake et Only Down.
+- `fonts/` : police Public Sans (licence OFL).
+- `favicon.svg`, `apple-touch-icon.png` : icônes du site.
+- `AGENTS.md` : notes de travail détaillées.
 
-Le bouton « Jeux » de l’en-tête de `index.html` ouvre Snake et Only Down. Snake possède un lien retour vers le site principal.
+## Jeux
+
+Le joystick de l’en-tête ouvre l’Espace gaming, qui mène aux jeux. Dans Snake, le Pr Alèfia mène la visite avec ses externes et trouve une plante verte tous les 10 externes.
 
 ### Only Down
 
@@ -40,7 +67,5 @@ Pour un nom de domaine personnel, ajouter le domaine dans les réglages GitHub P
 
 ## Notes
 
-- Aucun framework ou bibliothèque externe n’est nécessaire ; `app.js` est inclus dans le projet.
-- Le site charge `dispositifs.json` : il faut l’ouvrir depuis un serveur (GitHub Pages ou `python3 -m http.server`), pas directement en `file://`.
-- Le PDF fourni avec la maquette n’est pas inclus dans ce projet.
-- Les informations de santé restent à vérifier avant diffusion publique, comme l’indique l’avertissement du site.
+- Le site charge ses données depuis des fichiers JSON : il faut l’ouvrir depuis un serveur (GitHub Pages ou `python3 -m http.server`), pas directement en `file://`.
+- Les documents des établissements restent la propriété de leurs titulaires. Droits et demandes de retrait : voir les [mentions légales](https://alefiaa.github.io/alefia-sites/mentions-legales.html).
