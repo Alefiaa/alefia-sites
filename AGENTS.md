@@ -47,6 +47,7 @@
 - Territoire non publié pour les 24 CMP de Saint-Cyr et 14 de Saint-Jean-de-Dieu : garder « à confirmer par téléphone ».
 - 3114 et VigilanS : jamais dans la liste, seulement dans « Conduite à tenir » et les repères.
 - VigilanS : caché pour Enfant et Ado (patients majeurs seulement).
+- Recherche : mot par mot, dans n'importe quel ordre (`qWords`, `hayFull`, `app.js`) ; sigles et synonymes dans `ETAB_ALIAS`, `AGE_ALIAS`, `SPE_SYN`.
 - Choix voulus, pas des bugs : la recherche ignore les filtres ; PEP et Psychotique s'excluent ; Secteur vert ne sort pas pour TCA ; 3114 et VigilanS apparaissent à deux endroits.
 
 ## Conventions
@@ -90,9 +91,11 @@
 - **À rappeler à chaque séance et avant chaque commit** : `mentions-legales.html`, remplacer « XXX » (président de la CLIP, avec son accord) et ajouter le téléphone de la CLIP.
 - Notion : compléter les adressages « Non renseigné », les numéros manquants et les fiches non « Vérifié » ; retirer « professionnels via SISRA » de POP.
 - Âge exact à trouver : UHBA, ASAP, MAP, RéCrEA, RESILUDE. Sources anciennes à confirmer : PEP'S (2021), RéCrEA (2023), lits d'Ulysse (2019).
+- SAS MOBILE ELIP'S : « Adressage médical obligatoire » alors que le livret du Vinatier dit « professionnels, proches ». CAPC : tag « Précarité » absent de sa plaquette. PEP'S ambulatoire : mails commençant par « _ », à vérifier.
+- mda-villefranche.fr ne répondait pas le 31/12/2026 : à revérifier.
 - CMP : communes de Saint-Cyr et de 14 CMP de Saint-Jean-de-Dieu ; public d'Anse, de Tarare (rue Etienne Dolet) et du CMP Sourds.
 - Secteur de Brignais et de Vindry-sur-Turdine à confirmer.
 - MDA à confirmer : âge d'Annonay ; adressage d'Annonay et de Mâcon ; adresse de Beaurepaire ; adresse, heures et adressage de Belleville ; âge, vendredi et accès sans rendez-vous de Villefranche.
-- Cléa : durée d'un cycle (5 ou 6 mois). AddiPsy : accueil des troubles de la personnalité sans addiction.
+- AddiPsy : accueil des troubles de la personnalité sans addiction.
 - Faire valider les trois groupes de situations et les synonymes de recherche (`SPE_SYN`).
 - « Craving rex » : commité le 31/12/2026 ; relecture par l'addictologie avant l'envoi sur GitHub (essayé sur un vrai téléphone).
