@@ -95,4 +95,4 @@
 - MDA à confirmer : âge d'Annonay ; adressage d'Annonay et de Mâcon ; adresse de Beaurepaire ; adresse, heures et adressage de Belleville ; âge, vendredi et accès sans rendez-vous de Villefranche.
 - Cléa : durée d'un cycle (5 ou 6 mois). AddiPsy : accueil des troubles de la personnalité sans addiction.
 - Faire valider les trois groupes de situations et les synonymes de recherche (`SPE_SYN`).
-- « Craving rex » : commité le 31/12/2026 ; relecture par l'addictologie avant l'envoi sur GitHub, et essai sur un vrai téléphone.
+- « Craving rex » : commité le 31/12/2026 ; relecture par l'addictologie avant l'envoi sur GitHub (essayé sur un vrai téléphone).
