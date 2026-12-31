@@ -1,7 +1,7 @@
 {
   "source": "Copie statique de la base Notion « Offre de soins en psychiatrie - Lyon » (tableau D de app.js)",
   "genere_le": "2026-12-29",
-  "nombre": 66,
+  "nombre": 67,
   "dispositifs": [
     {
       "dispositif": "3018 e-enfance",
@@ -2689,6 +2689,65 @@
         {
           "libelle": "Dépliant EPSYLIA (borderline)",
           "url": "https://addipsy.com/wp-content/uploads/2026/07/Leaflet-EPSYLIA-4INE.pdf"
+        }
+      ]
+    },
+    {
+      "dispositif": "Bipol-AIR",
+      "etablissement": {
+        "code": "H",
+        "libelle": "Hors secteur"
+      },
+      "ages": {
+        "codes": "JDS",
+        "libelles": [
+          "Jeune adulte",
+          "Adulte",
+          "Personne âgée"
+        ],
+        "precision": ""
+      },
+      "modalite": {
+        "codes": "a",
+        "libelles": [
+          "Ambulatoire"
+        ]
+      },
+      "objectif": "",
+      "caracteristiques": {
+        "codes": "x",
+        "libelles": [
+          "Thymique/Anxieux"
+        ]
+      },
+      "territoire": "",
+      "details": "Troubles bipolaires ou troubles neurologiques fonctionnels (TNF), en complément du suivi en cours. Une à plusieurs demi-journées par semaine, ou format court d’une semaine (psychoéducation). Formulaire et courrier du médecin ; TNF hors Rhône : format court ou convention seulement.",
+      "telephone": "04 87 63 19 22",
+      "mail": "accueil@bipol-air.fr / Préadmission : preadmission@bipol-air.fr",
+      "adressage": "Adressage médical obligatoire",
+      "lien": "https://bipol-air.fr/",
+      "verifie": 0,
+      "types": [
+        "Hôpital de jour",
+        "Clinique privée"
+      ],
+      "secteur": "Hors secteur",
+      "liens": [
+        {
+          "libelle": "Page du service",
+          "url": "https://bipol-air.fr/"
+        },
+        {
+          "libelle": "Formulaire de pré-admission",
+          "url": "https://bipol-air.fr/wp-content/uploads/2026/04/BIPOLAIR-FORMULAIRE-PREADMISSIONS_enseignement-administratrif-V.26.04.17.pdf"
+        },
+        {
+          "libelle": "Dépliant trouble bipolaire",
+          "url": "https://bipol-air.fr/wp-content/uploads/2024/04/Leaflet-bipol-AIR-TB_22-04-2_MD.pdf"
+        },
+        {
+          "libelle": "Dépliant TNF",
+          "url": "https://bipol-air.fr/wp-content/uploads/2024/04/Leaflet-bipol-AIR-TNF-04-2024_MD.pdf"
         }
       ]
     },
