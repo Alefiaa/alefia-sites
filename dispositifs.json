@@ -775,12 +775,11 @@
         "libelle": "Santé Mentale et Communauté"
       },
       "ages": {
-        "codes": "AJ",
+        "codes": "J",
         "libelles": [
-          "Ado",
           "Jeune adulte"
         ],
-        "precision": "16-25 ans"
+        "precision": "18-25 ans"
       },
       "modalite": {
         "codes": "a",
