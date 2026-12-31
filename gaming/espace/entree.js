@@ -15,8 +15,12 @@ const OUVRE=460,FERME=220,ENTRE=1050,FONDU=600, // durées, ms
  D=[184,164],    // diamètre de la bulle, px : ordinateur, téléphone
  TITRE=.77,      // largeur du petit titre, en part du diamètre
  L1=637,L2=652,  // largeur des mots « espace » et « gaming » à l'échelle 1
- HUB='./espace-gaming.html',
+ // adresses complètes, fixées au chargement : l'adresse de la page change quand le hub s'ouvre (pushState)
+ IMG=new URL('./gaming/espace/',document.baseURI).href,
+ HUB=new URL('./gaming/espace-gaming.html',document.baseURI).href,
  RM=matchMedia('(prefers-reduced-motion:reduce)'),TEL=matchMedia('(max-aspect-ratio:3/4)');
+// même raison : l'icône de l'onglet garde son adresse complète
+document.querySelectorAll('link[rel="icon"]').forEach(l=>{l.href=l.href});
 const lerp=(a,b,p)=>a+(b-a)*p,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,p)=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((x,i)=>lerp(x,b[k][i],p)):lerp(a[k],b[k],p);return o};
 
@@ -27,12 +31,12 @@ const st=document.createElement('style');st.textContent=`
 #entree .ca{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform,opacity}
 #entree .om{border-radius:50%;box-shadow:0 14px 34px rgba(46,26,92,.42)}
 #entree .ce{border-radius:50%;overflow:hidden}
-#entree .fo{background:#9486de url(./espace/ordi-fond.webp) center/cover}
+#entree .fo{background:#9486de url(${IMG}ordi-fond.webp) center/cover}
 #entree .nu{width:100%;height:100%;background:radial-gradient(closest-side,rgba(52,24,122,.86) 0,rgba(52,24,122,.74) 58%,rgba(52,24,122,.12) 100%)}
 #entree .hi{position:absolute;border-radius:50%;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #entree .hi:focus-visible{outline:3px solid #fff;outline-offset:-8px;box-shadow:none}
 #entree .hi[hidden]{display:none}
-@media (max-aspect-ratio:3/4){#entree .fo{background-image:url(./espace/tel-fond.webp)}}`;
+@media (max-aspect-ratio:3/4){#entree .fo{background-image:url(${IMG}tel-fond.webp)}}`;
 document.head.appendChild(st);
 const el=document.createElement('div');el.id='entree';el.hidden=true;
 el.innerHTML=`<div class="ca om"></div><div class="ca ce"><div class="ca fo"></div><div class="ca nu"></div>
@@ -43,7 +47,7 @@ let W=1,H=1,d=D[0],G=1,kf=1,kp=1,cur=null,pret=null,
  SF=1; // échelle finale du fond : celle du décor animé du hub (1/.905), ou 1 s'il montre l'image fixe
 // échelle du fond t ms après le clic ; le titre est à cette échelle divisée par SF, donc exactement en place à la fin
 const zoom=t=>SF-(SF-1)*Math.exp(-Math.max(0,t-ENTRE)/FREIN);
-function charge(){if(pret)return pret;const f=(i,n)=>{i.src='./espace/'+n;return i.decode().catch(()=>{})},g=new Image();
+function charge(){if(pret)return pret;const f=(i,n)=>{i.src=IMG+n;return i.decode().catch(()=>{})},g=new Image();
  return pret=Promise.all([f(nua[0],'mot-espace.webp'),f(nua[1],'mot-gaming.webp'),f(ple[0],'plein-espace.svg'),f(ple[1],'plein-gaming.svg'),f(fi,'bulle.webp'),f(new Image(),TEL.matches?'tel-texte.webp':'ordi-texte.webp'),f(g,TEL.matches?'tel-fond.webp':'ordi-fond.webp')])}
 
 /* Fluidité : pendant l'animation, seuls `transform` et `opacity` changent, sur des calques dessinés une fois pour toutes

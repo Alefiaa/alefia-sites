@@ -128,7 +128,7 @@ document.getElementById("speq").addEventListener("keydown",function(e){
 var FR=null,FR_LOAD=null,FR_KO=false;
 function frLoad(){
  if(FR_LOAD)return;
- FR_LOAD=fetch("./communes-france.json?v=20261229-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+ FR_LOAD=fetch("./database/communes-france.json?v=20261229-2").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
   var m=Object.create(null);j.communes.split("|").forEach(function(n){m[comKey(n)]=n});FR=m;FR_KO=false;frGeo(j);
   var c=document.getElementById("com"),i=document.getElementById("cmp-com");
   if(c.value&&!S.cl)setCom();
@@ -599,10 +599,10 @@ if(window.matchMedia){var mqWide=window.matchMedia("(min-width: 761px)");var unf
 document.getElementById("rs").onclick=function(){S={age:null,etab:null,zone:null,mode:[],spe:[]};OPEN=null;TAB="all";document.getElementById("q").value="";document.getElementById("qx").hidden=true;document.getElementById("com").value="";document.getElementById("speq").value="";filterSpe();Array.prototype.forEach.call(document.querySelectorAll(".ch"),function(c){c.setAttribute("aria-pressed","false")});render();var v=document.querySelector("#etab .ch");if(v)v.focus({preventScroll:true})};
 document.getElementById("res").innerHTML='<div class="empty">Chargement des dispositifs…</div>';
 /* cmp.json : sans lui, les fiches CMP gardent leur affichage simple. */
-var CMP_LOAD=fetch("./cmp.json?v=20261229-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
+var CMP_LOAD=fetch("./database/cmp.json?v=20261229-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
 /* mda.json : sans lui, la fiche « Maison des adolescents » garde l’affichage simple. */
-var MDA_LOAD=fetch("./mda.json?v=20261229-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MDAS=j.mda||[];MDA_POS=j.villes||{};MDA_SECT=j.secteurs||{}}).catch(function(){});
-fetch("./dispositifs.json?v=20261231-13").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+var MDA_LOAD=fetch("./database/mda.json?v=20261229-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MDAS=j.mda||[];MDA_POS=j.villes||{};MDA_SECT=j.secteurs||{}}).catch(function(){});
+fetch("./database/dispositifs.json?v=20261231-13").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */

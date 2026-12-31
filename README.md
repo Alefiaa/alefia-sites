@@ -25,13 +25,13 @@ Site statique, sans framework ni bibliothèque externe.
 
 - `index.html` : page principale, avec les filtres et la recherche.
 - `app.js` : logique du site (filtres, sectorisation, recherche, affichage).
-- `dispositifs.json`, `cmp.json`, `mda.json` : dispositifs, CMP et Maisons des adolescents, copiés à la main depuis les bases Notion du projet (base principale : « Offre de soins en psychiatrie - Lyon »). Pas de synchronisation automatique.
-- `communes-france.json` : communes hors du Rhône (source : geo.api.gouv.fr).
+- `database/dispositifs.json`, `database/cmp.json`, `database/mda.json` : dispositifs, CMP et Maisons des adolescents, copiés à la main depuis les bases Notion du projet (base principale : « Offre de soins en psychiatrie - Lyon »). Pas de synchronisation automatique.
+- `database/communes-france.json` : communes hors du Rhône (source : geo.api.gouv.fr).
 - `pdf/` : copies des plaquettes et formulaires, affichées dans la page.
 - `mentions-legales.html` : mentions légales et avertissement santé.
-- `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html`, `runner.html` : jeux.
+- `gaming/` : Espace gaming (`espace-gaming.html`, `espace/`) et jeux (`snake.html`, `onlydown.html`, `runner.html`).
 - `fonts/` : police Public Sans (licence OFL).
-- `favicon.svg`, `apple-touch-icon.png` : icônes du site.
+- `pics/` : logo de la CLIP et icônes du site.
 - `AGENTS.md` : notes de travail détaillées.
 
 ## Jeux

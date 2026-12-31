@@ -7,13 +7,14 @@
 
 ## Fichiers
 - `index.html` : page principale et styles. `app.js` : filtres, recherche, affichage.
-- `dispositifs.json`, `cmp.json`, `mda.json` : copies des bases Notion « Offre de soins en psychiatrie - Lyon », « CMP JSON » et « MDA JSON ».
-- `communes-france.json` : communes hors du Rhône (geo.api.gouv.fr).
+- `database/` : données. `dispositifs.json`, `cmp.json`, `mda.json` : copies des bases Notion « Offre de soins en psychiatrie - Lyon », « CMP JSON » et « MDA JSON ».
+- `database/communes-france.json` : communes hors du Rhône (geo.api.gouv.fr).
 - `pdf/` : copies des PDF des fiches.
-- `logo-clip.svg` : logo de la CLIP redessiné (en-tête, et barre réduite sur ordinateur). Le « i » et le « p » forment un ψ : à garder.
+- `pics/` : logo et icônes (`favicon.svg`, `apple-touch-icon.png`). `logo-clip.svg` : logo de la CLIP redessiné (en-tête, et barre réduite sur ordinateur). Le « i » et le « p » forment un ψ : à garder.
 - `mentions-legales.html` : mentions légales et avertissement santé.
 - `googleba0436da09792f66.html` : validation Google Search Console. Ne pas supprimer ni modifier.
-- `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html`, `runner.html` (« Craving rex ») : jeux.
+- `gaming/` : `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html`, `runner.html` (« Craving rex ») : jeux. L'accueil prend l'adresse du hub quand il s'ouvre : dans `entree.js`, garder les adresses complètes (`IMG`, `HUB`, icône de l'onglet).
+- Garder à la racine : `index.html`, `mentions-legales.html`, le fichier Google et `.nojekyll`.
 
 ## Commandes
 - Lancer : `python3 -m http.server 8000`, puis http://localhost:8000/ (ne marche pas en `file://`).
@@ -75,7 +76,7 @@
 - **Demander avant** :
   - mettre à jour le JSON depuis Notion, ou Notion depuis les sites des dispositifs ;
   - tout changement visuel (montrer d'abord des maquettes) et tout ajout non demandé ;
-  - commiter `runner.html` ou `espace/runner.webp` : accord explicite pour ce jeu.
+  - commiter `gaming/runner.html` ou `gaming/espace/runner.webp` : accord explicite pour ce jeu.
 - **Interdit** :
   - envoyer sur GitHub (`git push`) : l'utilisateur le fait toujours lui-même ;
   - `git add -A` ou `git add .` ;
