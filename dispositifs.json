@@ -392,7 +392,7 @@
         ]
       },
       "territoire": "",
-      "details": "Hospitalisation programmée en semaine : dépression, anxiété, TCA, troubles du comportement. Consultation de préadmission. Pas de suivi ambulatoire.",
+      "details": "Hospitalisation programmée en semaine : dépression, anxiété, troubles du comportement. Consultation de préadmission. Pas de suivi ambulatoire.",
       "telephone": "04 72 12 95 62 / 04 72 35 75 94",
       "mail": "",
       "adressage": "Non renseigné",
@@ -1372,7 +1372,7 @@
       "prise_en_charge_rapide": false
     },
     {
-      "dispositif": "LIVE - plateforme téléphonique en santé mentale",
+      "dispositif": "LIVE - Plateforme téléphonique en santé mentale",
       "etablissement": {
         "code": "V",
         "libelle": "Vinatier"

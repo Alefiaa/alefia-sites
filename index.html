@@ -320,7 +320,7 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mu)
 .rx-d .d{color:#A69CBB}
 .rx-att{gap:5px!important;color:#9A3412;font-weight:600}
 .rx-att svg{flex:none}
-@media (max-width:560px){.reflex li{grid-template-columns:minmax(0,1fr)}.rx-att{flex-basis:100%}.rx-att .d{display:none}}
+@media (max-width:560px){.reflex li{grid-template-columns:minmax(0,1fr)}.rx-d .i{flex-basis:100%}.rx-d .d{display:none}}
 @media (prefers-reduced-motion:reduce){.reflex{animation:none}}
 .tabtip{position:fixed;z-index:1000;width:max-content;max-width:250px;padding:6px 9px;border-radius:8px;background:var(--tx);color:#fff;font-size:.8rem;line-height:1.3;pointer-events:none}
 /* Liste : un dispositif = une carte (choix « F5b » du 25/12/2026, page « Fiche dispositif » du canevas « Alèfia-CLIP — propositions de topbar »).
@@ -392,6 +392,9 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mu)
 /* Tablette : à partir de 4 liens, numéros et mails sous les liens */
 @media (max-width:980px){.det .act:has(.lk:nth-child(4)){grid-template-columns:minmax(0,1fr)}.det .act:has(.lk:nth-child(4)) .ctc{grid-column:1;justify-content:start}}
 .empty{padding:28px 18px;text-align:center;color:var(--mu);animation:fadeUp .3s ease both}
+.empty p{margin:0}.empty .tel{color:var(--ac);font-weight:700;white-space:nowrap}
+.empty .drops{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}.empty .ch{padding:6px 14px}.empty .ch .n{margin-left:4px;padding:1px 8px;border-radius:999px;background:var(--soft);font-weight:700}
+@media (pointer:coarse){.empty .tel{display:inline-block;padding:12px 4px}}
 /* Animations des changements */
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes chipIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
@@ -436,10 +439,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  /* Téléphone : panneau repliable (« Voir les dispositifs » / « Modifier ») */
  .panel-go{position:sticky;bottom:0;z-index:5;flex-wrap:nowrap;justify-content:space-between;margin:4px calc(-1*clamp(12px,2vw,20px)) calc(-1*clamp(12px,1.6vw,16px));padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--bd);border-radius:0 0 var(--r-m) var(--r-m);box-shadow:0 -6px 20px rgba(76,29,149,.08)}
  .go-n{display:block}
- .line,.sit,.grp{grid-template-columns:minmax(0,1fr);gap:8px}.sit>.lab,.grp>p{padding-top:0}.sit>.lab,.sit-q,#spe{grid-column:1;grid-row:auto}#etab .com-field{width:100%;flex:1 1 100%}.sit-q .qbox input{min-height:44px;font-size:.95rem}
+ .line,.sit,.grp{grid-template-columns:minmax(0,1fr);gap:8px}.sit>.lab,.grp>p{padding-top:0}.sit>.lab,.sit-q,#spe{grid-column:1;grid-row:auto}#etab .com-field{flex:1 1 150px}.sit-q .qbox input{min-height:44px;font-size:.95rem}
  .line>.seg{justify-self:stretch}
  /* Les trois secteurs sur une seule ligne (dès 360 px de large) */
- #etab{gap:10px 6px}#etab .ch{padding:0 8px;white-space:nowrap}.trio{width:100%;gap:2px}.trio .ch{flex:1 1 auto}#etab .etab-filter-H{width:100%}
+ #etab{gap:10px 6px}#etab .ch{padding:0 8px;white-space:nowrap}.trio{width:100%;gap:2px}.trio .ch{flex:1 1 auto}#etab .etab-filter-H{flex:none;padding:0 12px}
  #go-l,.go-c{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .panel-go button::after{content:"Voir"}
  .panel.folded .line,.panel.folded .sit,.panel.folded .panel-go,.panel.folded #rs{display:none}
@@ -456,7 +459,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20p
  #tabs.end{-webkit-mask-image:none;mask-image:none}
  /* Âge et Soins : plus de défilement sur le côté ; les boutons passent à la ligne dans un cadre arrondi. */
  .seg{flex:1 1 auto;flex-wrap:wrap;max-width:100%;border-radius:20px}.seg .ch{flex:1 1 auto}
+ /* Les cinq âges sur une seule ligne : « Jeune adulte » et « Personne âgée » sur deux lignes. */
+ #age{flex-wrap:nowrap;border-radius:26px}#age .ch{padding:0 6px;line-height:1.15;white-space:normal}
 }
+@media (max-width:350px){#age{flex-wrap:wrap}}
 .panel,.ts-inline{scroll-margin-top:80px}
 body.compact .card,body.compact #panel{display:none}
 body.compact header{padding-top:80px}
@@ -483,7 +489,7 @@ body.compact header{padding-top:80px}
  .ctx .mini,.ctx .vr,.ctx .mapi,.ctx .who>span:first-child,.ctx .long{display:none}
  .ctx .who{flex-direction:column;align-items:flex-start;gap:0;font-size:.82rem;line-height:1.3}
  .ctx .who .c{padding:0;background:none;color:#fff}
- .ctx .who .c+.c::before{content:"· "}
+ .ctx .who .c:not(:last-child)::after{content:" ·"}
  .ctx .who .cs{display:flex;flex-wrap:wrap;gap:0 4px;font-weight:700}
  .ctx .short{display:inline}
  .ctx .mod{padding:0 14px}
@@ -572,7 +578,7 @@ body.compact header{padding-top:80px}
 <section class="panel" id="panel" aria-labelledby="f-title">
 <div class="panel-top"><h2 id="f-title" class="ts-title">Votre patient :</h2><button type="button" class="rs" id="rs" hidden>Réinitialiser</button><button type="button" class="unfold" id="unfold" aria-controls="panel" aria-expanded="true">Modifier</button><p class="fsum" id="fsum" aria-live="polite"></p></div>
 <div class="line" data-k="sect"><span class="lab"><i class="ck" aria-hidden="true"></i>Secteur<span class="sr st"> : à choisir</span></span>
-<div id="etab"><div class="trio"></div><label class="com-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="com" placeholder="Ville du patient (Lyon 3e, Bron…)" autocomplete="off" aria-label="Ville, arrondissement ou code postal du patient"></label></div>
+<div id="etab"><div class="trio"></div><label class="com-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" id="com" placeholder="Ville du patient (Lyon 3e, Bron…)" data-short="Ville (Lyon 3e…)" autocomplete="off" aria-label="Ville, arrondissement ou code postal du patient"></label></div>
 </div>
 <div class="line" data-k="age"><span class="lab"><i class="ck" aria-hidden="true"></i>Âge<span class="sr st"> : à choisir</span></span><div class="seg" id="age" role="group" aria-label="Âge du patient"></div></div>
 <div class="line" data-k="mode"><span class="lab"><i class="ck" aria-hidden="true"></i>Soins<span class="sr st"> : à choisir</span></span><div class="seg" id="mode" role="group" aria-label="Modalité de soins"></div></div>
@@ -589,7 +595,7 @@ body.compact header{padding-top:80px}
 
 <section class="ts-inline" aria-labelledby="res-title">
 <h2 class="sr" id="res-title" tabindex="-1">Dispositifs</h2>
-<div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom (ignore les filtres)</span><input type="search" id="q" placeholder="Chercher un dispositif par nom (ignore les filtres) : RéCrEA, CAdEO, Mouv’Ado…" data-short="Chercher par nom (ignore les filtres)" autocomplete="off"><button type="button" id="qx" class="qx" aria-label="Effacer la recherche" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></label></div>
+<div class="tools"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Chercher un dispositif par nom ou situation (ignore les filtres)</span><input type="search" id="q" placeholder="Chercher un dispositif par nom ou situation (ignore les filtres) : RéCrEA, CAdEO, anorexie…" data-short="Nom ou situation (ignore les filtres)" autocomplete="off"><button type="button" id="qx" class="qx" aria-label="Effacer la recherche" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></label></div>
 <div class="scope">
 <p class="sum" id="sum" aria-live="polite"></p>
 <section id="reflex" class="reflex" aria-label="Conduite à tenir" hidden></section>
@@ -642,6 +648,6 @@ dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConn
 }
 </script>
 <div id="coml" role="listbox" aria-label="Villes proposées" hidden></div>
-<script src="./app.js?v=20261231-4"></script>
+<script src="./app.js?v=20261231-6"></script>
 </body>
 </html>
