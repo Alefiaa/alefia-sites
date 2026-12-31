@@ -12,6 +12,7 @@
 - `pdf/` : copies des PDF des fiches.
 - `logo-clip.svg` : logo de la CLIP redessiné (en-tête, et barre réduite sur ordinateur). Le « i » et le « p » forment un ψ : à garder.
 - `mentions-legales.html` : mentions légales et avertissement santé.
+- `googleba0436da09792f66.html` : validation Google Search Console. Ne pas supprimer ni modifier.
 - `espace-gaming.html`, `espace/`, `snake.html`, `onlydown.html`, `runner.html` (« Craving rex ») : jeux.
 
 ## Commandes
