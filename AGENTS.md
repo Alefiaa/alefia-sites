@@ -18,6 +18,7 @@
 
 ## Commandes
 - Lancer : `python3 -m http.server 8000`, puis http://localhost:8000/ (ne marche pas en `file://`).
+- Tester : Chrome est en Flatpak (pas de commande `google-chrome`). `flatpak run com.google.Chrome --headless=new --remote-debugging-port=9333 --user-data-dir=/tmp/clip-test-prof about:blank`, puis le piloter avec un script Node (`WebSocket` intégré, protocole DevTools), sans rien installer. Script et captures hors du dépôt.
 
 ## Données
 - Sens unique : sites des dispositifs → Notion → JSON. Jamais du JSON vers Notion.
