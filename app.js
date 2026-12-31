@@ -249,7 +249,10 @@ function isOrientationName(x){return nz(x[0]).indexOf("pop")===0}
 function is3114(x){return nz(x[0]).indexOf("3114")===0}
 function isVigilans(x){return nz(x[0]).indexOf("vigilans")>=0}
 function isReflex(x){return is3114(x)||isVigilans(x)}
-function primaryCategory(x){if(isOrientationName(x))return"orientation";var t=typesOf(x);if(t.indexOf("Intra-hospitalier de Crise / urgence")>=0||t.indexOf("Ambulatoire de crise")>=0)return"crise";if(t.indexOf("Hôpital de jour")>=0)return"hdj";if(t.indexOf("Extra-hospitalier équipe mobile")>=0)return"mobile";if(t.indexOf("Plateforme / ligne d'écoute")>=0||t.indexOf("Évaluation / orientation")>=0||isHouse(x))return"orientation";if(t.indexOf("Intra-hospitalier")>=0)return"hospit";if(t.indexOf("Extra-hospitalier ambulatoire")>=0)return"suivi";return"autre"}
+/* Hospitalisation ET hôpital de jour (IEAJA) : rangé dans Hôpital de jour si « Ambulatoire » est seul coché ou si la recherche parle d’hôpital de jour, sinon dans Hospitalisation (choix du 31/12/2026). */
+function isMixed(x){var t=typesOf(x);return t.indexOf("Hôpital de jour")>=0&&t.indexOf("Intra-hospitalier")>=0}
+function mixedCat(){var w=words(document.getElementById("q").value);return(w.length?w.indexOf("hdj")>=0||w.indexOf("jour")>=0:S.mode.length===1&&S.mode[0]==="a")?"hdj":"hospit"}
+function primaryCategory(x){if(isOrientationName(x))return"orientation";if(isMixed(x))return mixedCat();var t=typesOf(x);if(t.indexOf("Intra-hospitalier de Crise / urgence")>=0||t.indexOf("Ambulatoire de crise")>=0)return"crise";if(t.indexOf("Hôpital de jour")>=0)return"hdj";if(t.indexOf("Extra-hospitalier équipe mobile")>=0)return"mobile";if(t.indexOf("Plateforme / ligne d'écoute")>=0||t.indexOf("Évaluation / orientation")>=0||isHouse(x))return"orientation";if(t.indexOf("Intra-hospitalier")>=0)return"hospit";if(t.indexOf("Extra-hospitalier ambulatoire")>=0)return"suivi";return"autre"}
 /* Copies locales des PDF externes (dossier pdf/, téléchargées le 27/12/2026) pour les ouvrir dans la visionneuse de la page.
    dispositifs.json garde les URL d’origine (copie de Notion) ; la copie remplace l’URL seulement à l’affichage. À refaire si un PDF change.
    Enregistrés à la main : plaquette POP et livret « Offre de soins » (le site du Vinatier refuse le téléchargement automatique), formulaire PSYPRO. */
@@ -316,9 +319,11 @@ function nameHtml(n){var m=/^(.+?)\s*[-–]\s+(.+)$/.exec(n),a=m&&m[1];if(!m||(a
 var ICO_MAIL='<svg width="16" height="16" viewBox="0 0 24 24"'+SV+'><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>';
 function contacts(t,k){return t?t.split(" / ").map(function(p){return contact(p,k)}).join(""):""}
 function contact(p,k){var i=p.lastIndexOf(" : "),l=i<0?"":p.slice(0,i),v=i<0?p:p.slice(i+3);return'<div class="ct">'+(k==="mail"?ICO_MAIL:ICO_TEL)+'<span class="tl">'+(l?esc(l)+'<span class="sr"> : </span>':'')+'</span><span class="cv">'+v.split(" ou ").map(function(n){return'<a class="'+(k==="mail"?"ml":"nu")+'" href="'+(k==="mail"?'mailto:'+esc(n):'tel:'+esc(n.replace(/[^\d+]/g,"")))+'">'+esc(n)+'</a>'}).join(' <span class="or">ou</span> ')+'</span></div>'}
-/* Numéros puis mails ; un mail de même libellé qu’un numéro (« Lyon 1 ») se place juste sous ce numéro. */
-function ctcList(t,m){var lab=function(p){var i=p.lastIndexOf(" : ");return i<0?"":p.slice(0,i)},sp=function(s){return s?s.split(" / "):[]},T=sp(t),M=sp(m),h="";
- T.forEach(function(p){h+=contact(p,"tel");var l=lab(p);if(l)M=M.filter(function(e){if(lab(e)!==l)return true;h+=contact(e,"mail");return false})});
+/* Numéros puis mails ; numéro et mail de même libellé (« Lyon 1 ») : libellé écrit une seule fois, relié aux deux par une accolade. */
+function ctcList(t,m){var lab=function(p){var i=p.lastIndexOf(" : ");return i<0?"":p.slice(0,i)},val=function(p){var l=lab(p);return l?p.slice(l.length+3):p},sp=function(s){return s?s.split(" / "):[]},T=sp(t),M=sp(m),h="";
+ T.forEach(function(p){var l=lab(p),g=l?M.filter(function(e){return lab(e)===l}):[];if(!g.length){h+=contact(p,"tel");return}
+  M=M.filter(function(e){return g.indexOf(e)<0});
+  h+='<div class="ctg"><span class="gl">'+esc(l)+'<span class="sr"> : </span></span><span class="gb" aria-hidden="true"></span><div class="gv">'+contact(val(p),"tel")+g.map(function(e){return contact(val(e),"mail")}).join("")+'</div></div>'});
  return h+M.map(function(e){return contact(e,"mail")}).join("")}
 function item(x){
  var id=D.indexOf(x),cat=primaryCategory(x),open=OPEN===id;
@@ -335,7 +340,7 @@ function item(x){
  if(x[8]||x[16])actions+='<div class="ctc">'+ctcList(x[8],x[16])+'</div>';
  var adr=x[14]?'<p class="adr">'+ICO_ADR+'<span><span class="l">Adressage : </span><span class="v'+(x[14]==="Non renseigné"?' unk':'')+'">'+esc(x[14])+'</span></span></p>':'';
  var cmp=cmpList(x).length||(isHouse(x)&&MDAS.length);
- var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+(cmp?'<div class="cmp" data-id="'+id+'"></div>':'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'')+'</div><dl><dt>Catégorie</dt><dd>'+esc(CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+(x[15]?' <span class="nb">('+esc(x[15])+')</span>':'')+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>')+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
+ var det='<div class="det" id="det-'+id+'"'+(open?'':' hidden')+'>'+adr+(cmp?'<div class="cmp" data-id="'+id+'"></div>':'<div class="dtx">'+(x[7]?'<p>'+esc(x[7])+'</p>':'')+'</div><dl><dt>Catégorie</dt><dd>'+esc(isMixed(x)?CATS.hospit.label+", "+CATS.hdj.label:CATS[cat].label)+'</dd><dt>Âges</dt><dd>'+esc(ages||"non renseigné")+(x[15]?' <span class="nb">('+esc(x[15])+')</span>':'')+'</dd>'+(x[12]==="Hors secteur"?'':'<dt>Secteur</dt><dd>'+esc(sec?sec.replace(/^Secteur /,""):"non renseigné")+'</dd>')+'</dl>')+(actions?'<div class="act">'+actions+'</div>':'')+'</div>';
  return'<div class="item'+(open?' open':'')+'"><button type="button" class="row" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="det-'+id+'"><span class="nm"><span class="nt">'+nameHtml(x[0])+'</span></span><span class="meta">'+b+'</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button>'+det+'</div>';
 }
 
@@ -504,9 +509,14 @@ function passes(x,skip){
  return skip==="spe"||!S.spe.length||speHas(x,S.spe);
 }
 /* Aucun résultat : un bouton par critère dont le retrait donne au moins un dispositif. */
-/* Nom de ville tapé en entier dans la recherche par nom : proposer d’en faire la ville du patient (31/12/2026). */
-function cityOf(q){var r=lookup(q);return r&&r.l&&r.z&&(/^L\d$/.test(r.z)||comKey(r.l)===comKey(q))?r.l:""}
-function cityHtml(l){return'<div class="city"><p>'+esc(l)+' est une ville : cherchez plutôt par secteur.</p><button type="button" class="ch" data-city="'+esc(l)+'">Voir les dispositifs pour '+esc(l)+'</button></div>'}
+/* Ville tapée dans la recherche par nom : proposer d’en faire la ville du patient (31/12/2026). Toutes les villes du champ « Ville du patient » ; « Lyon » : choix de l’arrondissement ; si rien n’est trouvé, aussi un début de nom ou une faute de frappe. */
+function cityOf(q,none,mda){var k=comKey(q);if(k==="lyon")return LY.map(function(e){return"Lyon "+e});var r=lookup(q);
+ /* Ville hors du Rhône dont le nom est aussi un mot des fiches (« vert », « Flavigny ») : pas proposée. */if(r&&r.z==="FR"&&!mda)return[];
+ if(r&&r.l&&r.z&&(/^L\d$/.test(r.z)||comKey(r.l)===k))return[r.l];
+ if(!none||k.length<4)return[];var f=comFind(q);return f.l.length<=4?f.l.map(function(c){return c.n}):[]}
+function cityHtml(c){var ly=c.length===9;return'<div class="city"><p>'+(ly?"Quel arrondissement de Lyon ?":c.length>1?"Est-ce la ville du patient ?":esc(c[0])+" : est-ce la ville du patient ?")+'</p><div class="city-b">'+c.map(function(l){return'<button type="button" class="ch" data-city="'+esc(l)+'">'+(ly?esc(l.slice(5))+'<span class="sr"> arrondissement</span>':'Voir les dispositifs pour '+esc(l))+'</button>'}).join("")+'</div></div>'}
+document.getElementById("q").addEventListener("focus",frLoad);
+document.addEventListener("com-fr",function(){if(document.getElementById("q").value.trim())render()});
 document.getElementById("res").addEventListener("click",function(e){var b=e.target.closest("button[data-city]");if(!b)return;clearQ();OPEN=null;TAB="all";document.getElementById("com").value=b.getAttribute("data-city");setCom();document.getElementById("res-title").focus({preventScroll:true})});
 function emptyHtml(){
  var lab=function(items,codes){return items.filter(function(i){return codes.indexOf(i[0])>=0}).map(function(i){return i[1]}).join(", ")};
@@ -535,9 +545,9 @@ document.getElementById("res-title").textContent=r.length+" dispositif"+(r.lengt
 var th='<button type="button" role="tab" data-tab="all" aria-selected="'+(TAB==="all")+'">Tout<span class="n">'+r.length+'</span></button>';
 CAT_ORDER.forEach(function(c){if(counts[c])th+='<button type="button" role="tab" data-tab="'+c+'" aria-selected="'+(TAB===c)+'"'+(CATS[c].tab?' data-tip="'+esc(CATS[c].label)+'"':'')+'>'+esc(CATS[c].tab||CATS[c].label)+(CATS[c].tab?'<span class="sr"> ('+esc(CATS[c].label)+')</span>':'')+'<span class="n">'+counts[c]+'</span></button>'});
 document.getElementById("tabs").innerHTML=r.length?th:"";tabPlace(prev);var nowN={};Array.prototype.forEach.call(document.querySelectorAll("#tabs button[data-tab]"),function(b){var k=b.getAttribute("data-tab"),n=b.querySelector(".n");nowN[k]=n.textContent;if(!CALM&&PREV_N&&PREV_N[k]!==n.textContent)n.classList.add("bump")});PREV_N=nowN;
-var city=q?cityOf(document.getElementById("q").value):"";
-if(!r.length){/* Recherche : 3114 ou VigilanS trouvés sont dans l’encadré, pas de message contraire ; les filtres n’y sont pour rien. */o.innerHTML=q&&!document.getElementById("reflex").hidden?'':!q?emptyHtml():(city?cityHtml(city):'<div class="empty">Aucun dispositif ne correspond à cette recherche.</div>');SEEN={};W=null;return}
-var html=city?cityHtml(city):'',current=null;
+var city=q?cityOf(document.getElementById("q").value,!r.length,r.every(function(t){return isHouse(t[2])})):[];
+if(!r.length){/* Recherche : 3114 ou VigilanS trouvés sont dans l’encadré, pas de message contraire ; les filtres n’y sont pour rien. */o.innerHTML=q&&!document.getElementById("reflex").hidden?'':!q?emptyHtml():(city.length?cityHtml(city):'<div class="empty">Aucun dispositif ne correspond à cette recherche.</div>');SEEN={};W=null;return}
+var html=city.length?cityHtml(city):'',current=null;
 r.forEach(function(t){var x=t[2],cat=primaryCategory(x);if(TAB!=="all"&&cat!==TAB)return;if(TAB==="all"&&cat!==current){html+='<h3 class="cat-head" data-cat="'+cat+'">'+esc(CATS[cat].label)+' <span class="n">'+counts[cat]+'</span></h3>';current=cat}html+=item(x)});
 var old=o.querySelector(".item.open .cmp"),act=old&&old.contains(document.activeElement)?document.activeElement:null;W_BUSY=true;o.innerHTML=html;animateRows();cmpMount(old,act);W_BUSY=false}
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;var y=window.scrollY;TAB=b.getAttribute("data-tab");render();room(y);window.scrollTo(0,y);var nb=document.querySelector('#tabs button[data-tab="'+TAB+'"]');if(nb){nb.focus({preventScroll:true});var tb=document.getElementById("tabs");tb.scrollTo({left:Math.max(0,nb.offsetLeft-tb.clientWidth/2+nb.offsetWidth/2),behavior:CALM?"auto":"smooth"})}});
@@ -583,7 +593,7 @@ document.getElementById("res").innerHTML='<div class="empty">Chargement des disp
 var CMP_LOAD=fetch("./cmp.json?v=20261229-1").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){CMPS=j.cmp||[];CMP_NOTES=j.notes||[]}).catch(function(){});
 /* mda.json : sans lui, la fiche « Maison des adolescents » garde l’affichage simple. */
 var MDA_LOAD=fetch("./mda.json?v=20261229-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MDAS=j.mda||[];MDA_POS=j.villes||{};MDA_SECT=j.secteurs||{}}).catch(function(){});
-fetch("./dispositifs.json?v=20261231-7").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
+fetch("./dispositifs.json?v=20261231-8").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return Promise.all([CMP_LOAD,MDA_LOAD]).then(function(){return j})}).then(function(j){D=(j.dispositifs||[]).map(fromJson);renderQuick();render()}).catch(function(){document.getElementById("res").innerHTML='<div class="empty">Impossible de charger la liste des dispositifs. Ouvrez le site depuis un serveur (par exemple python3 -m http.server) ou rechargez la page.</div>'});
 
 /* Barre de contexte : quand l’en-tête sort de l’écran, une barre collée en haut rappelle les filtres et le nombre de dispositifs. */
 /* Barre réduite : filtres choisis ou recherche, sans le nombre de dispositifs (choix du 25/12/2026). */

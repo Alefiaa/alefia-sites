@@ -2002,8 +2002,9 @@
         "precision": "12-25 ans"
       },
       "modalite": {
-        "codes": "h",
+        "codes": "ah",
         "libelles": [
+          "Ambulatoire",
           "Hospitalisation"
         ]
       },
@@ -2027,7 +2028,8 @@
       "verifie": 1,
       "types": [
         "Clinique privée",
-        "Intra-hospitalier"
+        "Intra-hospitalier",
+        "Hôpital de jour"
       ],
       "secteur": "Hors secteur",
       "liens": [

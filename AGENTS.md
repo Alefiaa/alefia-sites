@@ -34,7 +34,7 @@
 - CAdEO : lien principal = `pdf/cadeo-numeros.pdf` (Notion : livret entier).
 - POP : sans « professionnels via SISRA » dans le détail.
 - 3018 : `https://` ajouté au lien. « Étudiant » avec accent.
-- `modalite` : champ du site, absent de Notion. IEAJA : « Hospitalisation » seulement.
+- `modalite` : champ du site, absent de Notion. Types « Intra-hospitalier » + « Hôpital de jour » (IEAJA) : rangé dans Hôpital de jour si « Ambulatoire » est coché, sinon dans Hospitalisation (`isMixed`, `app.js`).
 - `ligne: 2` sur un lien (AddiPsy) : champ du site, commence une deuxième ligne de boutons.
 - PDF : le JSON garde l'adresse d'origine, `PDF_COPY` affiche la copie.
 - AAME : aucun Type dans Notion, donc catégorie « Autres ».
