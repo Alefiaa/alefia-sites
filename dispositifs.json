@@ -223,10 +223,6 @@
         {
           "libelle": "Flyer TDAH",
           "url": "https://www.maison-halppy-care.fr/wp-content/uploads/2020/01/Flyer-Accueil-sp%C3%A9cifique-D%C3%A9ficit-de-l%E2%80%99Attention-avec-ou-sans-Hyperactivit%C3%A9-TDAH.pdf"
-        },
-        {
-          "libelle": "Tarifs 2027",
-          "url": "https://www.maison-halppy-care.fr/wp-content/uploads/2026/12/infos-tarifs-MHC-affiche-MAJ-1-janvier-2027-1.pdf"
         }
       ]
     },
@@ -352,9 +348,8 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "xc",
+        "codes": "c",
         "libelles": [
-          "Thymique/Anxieux",
           "TCA"
         ]
       },
@@ -746,7 +741,7 @@
       "liens": []
     },
     {
-      "dispositif": "SMC - ALP (Accueil Liaison Psychothérapie)",
+      "dispositif": "ALP - Accueil Liaison Psychothérapie",
       "etablissement": {
         "code": "M",
         "libelle": "Santé Mentale et Communauté"
@@ -776,7 +771,7 @@
         ]
       },
       "territoire": "",
-      "details": "Crise suicidaire, dépressive ou anxieuse. Rdv sous 24-48 h, suivi intensif jusqu’à 2 mois. Contre-indications : délire, mélancolie, agitation.",
+      "details": "Crise suicidaire (dont suites d’hospitalisation après un geste), dépressive ou anxieuse ; stress après un deuil, une séparation, une perte d’emploi ou un échec ; crise traumatique chez un patient suivi pour un trouble de la personnalité. Rdv sous 24-48 h, suivi intensif de quelques semaines à 2 mois. Contre-indications : délire, mélancolie, agitation, intoxication, conduites antisociales.",
       "telephone": "04 72 65 75 00",
       "mail": "",
       "adressage": "Appel obligatoire de l’adresseur",
@@ -789,7 +784,7 @@
       "liens": []
     },
     {
-      "dispositif": "SMC - PJA (Pôle Jeunes Adultes)",
+      "dispositif": "PJA - Pôle Jeunes Adultes",
       "etablissement": {
         "code": "M",
         "libelle": "Santé Mentale et Communauté"
@@ -838,7 +833,7 @@
       ]
     },
     {
-      "dispositif": "SMC - MAP (Maison d'Accueil Psychothérapique)",
+      "dispositif": "MAP - Maison d'Accueil Psychothérapique",
       "etablissement": {
         "code": "M",
         "libelle": "Santé Mentale et Communauté"
@@ -880,7 +875,7 @@
       "liens": []
     },
     {
-      "dispositif": "SMC - Le Cerisier (communauté thérapeutique)",
+      "dispositif": "Le Cerisier (communauté thérapeutique)",
       "etablissement": {
         "code": "M",
         "libelle": "Santé Mentale et Communauté"
@@ -2007,9 +2002,8 @@
         "precision": "12-25 ans"
       },
       "modalite": {
-        "codes": "ah",
+        "codes": "h",
         "libelles": [
-          "Ambulatoire",
           "Hospitalisation"
         ]
       },
@@ -2670,16 +2664,21 @@
       "secteur": "Hors secteur",
       "liens": [
         {
+          "libelle": "Page du service",
+          "url": "https://addipsy.com/"
+        },
+        {
           "libelle": "Formulaire de pré-admission",
           "url": "https://addipsy.com/wp-content/uploads/2025/04/Formulaire-Preadmission-Addispy_03-2025.pdf"
         },
         {
-          "libelle": "Formulaire TDAH",
-          "url": "https://addipsy.com/wp-content/uploads/2026/04/Addipsy_Formulaire_TDAH_251208.pdf"
-        },
-        {
           "libelle": "Dépliant",
           "url": "https://addipsy.com/wp-content/uploads/2026/02/ADDIPSY_Leaflet_15-26_260210.pdf"
+        },
+        {
+          "libelle": "Formulaire TDAH",
+          "url": "https://addipsy.com/wp-content/uploads/2026/04/Addipsy_Formulaire_TDAH_251208.pdf",
+          "ligne": 2
         },
         {
           "libelle": "Dépliant TDAH",

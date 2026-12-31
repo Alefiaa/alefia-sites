@@ -34,7 +34,8 @@
 - CAdEO : lien principal = `pdf/cadeo-numeros.pdf` (Notion : livret entier).
 - POP : sans « professionnels via SISRA » dans le détail.
 - 3018 : `https://` ajouté au lien. « Étudiant » avec accent.
-- `modalite` : champ du site, absent de Notion.
+- `modalite` : champ du site, absent de Notion. IEAJA : « Hospitalisation » seulement.
+- `ligne: 2` sur un lien (AddiPsy) : champ du site, commence une deuxième ligne de boutons.
 - PDF : le JSON garde l'adresse d'origine, `PDF_COPY` affiche la copie.
 - AAME : aucun Type dans Notion, donc catégorie « Autres ».
 
@@ -48,7 +49,7 @@
 - 3114 et VigilanS : jamais dans la liste, seulement dans « Conduite à tenir » et les repères.
 - VigilanS : caché pour Enfant et Ado (patients majeurs seulement).
 - Recherche : mot par mot, dans n'importe quel ordre (`qWords`, `hayFull`, `app.js`) ; sigles et synonymes dans `ETAB_ALIAS`, `AGE_ALIAS`, `SPE_SYN`.
-- Choix voulus, pas des bugs : la recherche ignore les filtres ; PEP et Psychotique s'excluent ; Secteur vert ne sort pas pour TCA ; 3114 et VigilanS apparaissent à deux endroits.
+- Choix voulus, pas des bugs : la recherche ignore les filtres ; PEP et Psychotique s'excluent ; Secteur vert ne sort pas pour TCA ; Secteur bleu ne sort que pour TCA ; 3114 et VigilanS apparaissent à deux endroits.
 
 ## Conventions
 - Design : thème clair, violet `#6D28D9`, police Public Sans, pas de mascotte sur la page principale.
