@@ -2359,10 +2359,9 @@
       },
       "objectif": "",
       "caracteristiques": {
-        "codes": "xird",
+        "codes": "xrd",
         "libelles": [
           "Thymique/Anxieux",
-          "Bipolarité",
           "Précarité",
           "Etudiant"
         ]
