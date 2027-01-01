@@ -52,8 +52,8 @@
    "age_precise": "11 à 25 ans",
    "telephone": "04 74 60 59 00",
    "adressage": "Présentation spontanée",
-   "horaires": "Lundi, mardi et jeudi 14h-18h, mercredi 14h-19h, vendredi dès 14h",
-   "note": "Âge maximum et horaires du vendredi à confirmer par téléphone",
+   "horaires": "Lundi, mardi et jeudi 14h-18h, mercredi 14h-19h",
+   "note": "Âge maximum à confirmer par téléphone",
    "liens": [
     {
      "libelle": "Page du service",
@@ -69,8 +69,8 @@
    "age_precise": "",
    "telephone": "04 74 60 59 00",
    "adressage": "Sur rendez-vous",
-   "horaires": "Mardi et jeudi 13h-18h",
-   "note": "Adresse et heures à confirmer par téléphone",
+   "horaires": "",
+   "note": "",
    "liens": [
     {
      "libelle": "Mission locale Beaujolais",
@@ -121,7 +121,7 @@
    "telephone": "04 74 53 89 21",
    "adressage": "Sur rendez-vous",
    "horaires": "",
-   "note": "Horaires à confirmer par téléphone",
+   "note": "",
    "liens": [
     {
      "libelle": "Page du service",
@@ -189,7 +189,7 @@
    "telephone": "04 37 62 15 60",
    "adressage": "Présentation spontanée / Sur rendez-vous",
    "horaires": "",
-   "note": "Horaires à confirmer par téléphone",
+   "note": "",
    "liens": [
     {
      "libelle": "Page du service",
@@ -206,7 +206,7 @@
    "telephone": "04 37 62 15 60",
    "adressage": "Présentation spontanée / Sur rendez-vous",
    "horaires": "",
-   "note": "Horaires à confirmer par téléphone",
+   "note": "",
    "liens": [
     {
      "libelle": "Page du service",

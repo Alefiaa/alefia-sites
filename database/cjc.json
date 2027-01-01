@@ -9,9 +9,9 @@
    "adresse": "22 rue Seguin, 69002 Lyon",
    "age_precise": "",
    "telephone": "04 72 65 06 00",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Lundi au jeudi 9h-12h et 14h-18h (19h certains jours), vendredi 13h30-16h30",
-   "note": "Horaires à confirmer par téléphone",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -26,7 +26,7 @@
    "adresse": "31 rue de l’Abondance, 69003 Lyon",
    "age_precise": "",
    "telephone": "04 72 84 62 00",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi 13h30-17h30, mardi 16h-19h, mercredi 13h30-19h, jeudi 14h-16h, vendredi 9h-13h",
    "note": "",
    "liens": [
@@ -43,9 +43,9 @@
    "adresse": "SUAL, pavillon K, 5 place d’Arsonval, 69003 Lyon",
    "age_precise": "16 à 25 ans",
    "telephone": "04 72 11 78 52",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Lundi, mercredi et jeudi 9h-12h30 et 13h30-16h30, mardi et vendredi 9h-12h30",
-   "note": "Surtout après un passage aux urgences de l’hôpital, sinon en 2e ligne. Horaires du service : ceux de la CJC à confirmer par téléphone",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
+   "note": "Surtout après un passage aux urgences de l’hôpital, sinon en 2e ligne",
    "liens": [
     {
      "libelle": "Page du service",
@@ -61,7 +61,7 @@
    "adresse": "16 rue Dedieu, 69100 Villeurbanne",
    "age_precise": "12 à 25 ans",
    "telephone": "04 72 10 13 13",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mardi et mercredi 14h-18h, autres créneaux possibles",
    "note": "",
    "liens": [
@@ -78,7 +78,7 @@
    "adresse": "7 chemin du Grand Bois, 69120 Vaulx-en-Velin",
    "age_precise": "12 à 25 ans",
    "telephone": "04 78 80 81 59",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi 14h-18h",
    "note": "",
    "liens": [
@@ -95,7 +95,7 @@
    "adresse": "Maison de la famille et de la parentalité, 40 rue du Général Brosset, 69140 Rillieux-la-Pape",
    "age_precise": "12 à 25 ans",
    "telephone": "06 59 40 53 50",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Vendredi 13h-17h",
    "note": "",
    "liens": [
@@ -112,7 +112,7 @@
    "adresse": "19 rue Victor Hugo, 69200 Vénissieux",
    "age_precise": "12 à 25 ans",
    "telephone": "06 23 97 83 04",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi 15h30-18h, mercredi 10h-18h30",
    "note": "",
    "liens": [
@@ -129,7 +129,7 @@
    "adresse": "MSPU, quartier Bel Air 1, 21 rue Bel Air, 69800 Saint-Priest",
    "age_precise": "12 à 25 ans",
    "telephone": "04 37 25 07 19",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Un mercredi sur deux 9h30-18h",
    "note": "",
    "liens": [
@@ -146,7 +146,7 @@
    "adresse": "Place du Coteau, montée de Cras, 69700 Givors",
    "age_precise": "",
    "telephone": "04 72 49 23 77",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mercredi 9h-12h et 14h-16h30, autres créneaux possibles",
    "note": "",
    "liens": [
@@ -163,7 +163,7 @@
    "adresse": "22 rue Dessaigne, 69400 Villefranche-sur-Saône",
    "age_precise": "12 à 25 ans",
    "telephone": "04 74 60 59 00",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mardi 14h30-16h30, mercredi 14h-19h, jeudi 9h-13h et 15h30-18h, vendredi 9h-13h et 14h-16h",
    "note": "",
    "liens": [
@@ -180,9 +180,9 @@
    "adresse": "3 rue Traversière, 69170 Tarare",
    "age_precise": "",
    "telephone": "04 74 10 78 30",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Lundi 9h-13h et 14h-16h30, mardi 9h-12h et 13h-18h, mercredi 10h-13h et 14h-18h45, jeudi 9h-12h et 13h-16h45, vendredi 9h-13h et 13h30-15h30",
-   "note": "Horaires à confirmer par téléphone",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -197,7 +197,7 @@
    "adresse": "189 allée des Lilas, 01120 Montluel",
    "age_precise": "",
    "telephone": "04 74 23 36 61",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi et mardi",
    "note": "",
    "liens": [
@@ -214,7 +214,7 @@
    "adresse": "126 avenue Paul Painlevé, 01500 Ambérieu-en-Bugey",
    "age_precise": "",
    "telephone": "04 74 23 36 61",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi au vendredi",
    "note": "",
    "liens": [
@@ -231,7 +231,7 @@
    "adresse": "45 place de la Vieille Porte, 1er étage, 01300 Belley",
    "age_precise": "",
    "telephone": "04 74 23 36 61",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi au vendredi",
    "note": "",
    "liens": [
@@ -248,8 +248,8 @@
    "adresse": "Centre hospitalier, 700 avenue de Narvik, 01300 Belley",
    "age_precise": "12 à 21 ans",
    "telephone": "04 79 62 56 24",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Lundi 10h-12h et 13h30-17h",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
    "note": "CJC de Belley à confirmer par téléphone",
    "liens": [
     {
@@ -265,7 +265,7 @@
    "adresse": "114 bis boulevard de Brou, 01000 Bourg-en-Bresse",
    "age_precise": "",
    "telephone": "04 74 23 36 61",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi 8h-12h et 12h30-18h, mardi 8h-12h30 et 13h-17h30, mercredi et jeudi 8h-12h et 13h-17h, vendredi 8h-12h et 13h30-16h",
    "note": "",
    "liens": [
@@ -282,7 +282,7 @@
    "adresse": "15 boulevard de Brou, 01000 Bourg-en-Bresse",
    "age_precise": "",
    "telephone": "04 74 52 28 66",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi, mercredi et jeudi 9h-12h et 13h30-17h, mardi et vendredi 13h30-17h",
    "note": "",
    "liens": [
@@ -299,9 +299,9 @@
    "adresse": "63 Grande Rue, 01290 Pont-de-Veyle",
    "age_precise": "",
    "telephone": "04 74 52 29 96",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Lundi au vendredi 9h-12h30 et 13h30-18h",
-   "note": "Horaires du centre : ceux de la CJC à confirmer par téléphone",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -316,9 +316,9 @@
    "adresse": "MIFE, 20 rue Castellion, 01100 Oyonnax",
    "age_precise": "",
    "telephone": "04 74 23 36 61",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Lundi et mardi 9h-12h et 13h-17h",
-   "note": "Adresse et horaires à confirmer par téléphone",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Addictions France",
@@ -333,8 +333,8 @@
    "adresse": "66 rue de la République, 38230 Pont-de-Chéruy",
    "age_precise": "",
    "telephone": "04 74 93 15 64",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Mercredi 9h30-16h30",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
    "note": "",
    "liens": [
     {
@@ -350,8 +350,8 @@
    "adresse": "12 à 21 ans : Maison des adolescents, 4 rue Émile Romanet. 21 à 25 ans : CSAPA, 47 avenue du Général Leclerc, 2e étage, 38200 Vienne",
    "age_precise": "12 à 25 ans",
    "telephone": "04 74 78 07 80",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Maison des adolescents : mercredi 14h-18h. CSAPA : lundi et mardi",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "12 à 21 ans (Maison des adolescents) : mercredi 14h-18h. 21 à 25 ans (CSAPA) : lundi et mardi",
    "note": "",
    "liens": [
     {
@@ -367,8 +367,8 @@
    "adresse": "24 rue du Docteur André Chaix, 38300 Bourgoin-Jallieu",
    "age_precise": "",
    "telephone": "04 74 93 15 64",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Lundi 9h-19h, mardi 9h-13h, mercredi 9h-16h, jeudi 10h-19h30, vendredi 8h30-14h30",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
    "note": "",
    "liens": [
     {
@@ -384,8 +384,8 @@
    "adresse": "2 place de l’Église Saint-Louis, 38390 Montalieu-Vercieu",
    "age_precise": "",
    "telephone": "04 74 93 15 64",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Jeudi 9h-12h30",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
    "note": "",
    "liens": [
     {
@@ -401,8 +401,8 @@
    "adresse": "10 rue du Relais de la Poste, 38510 Morestel",
    "age_precise": "",
    "telephone": "04 74 93 15 64",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Jeudi 13h30-17h",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
    "note": "",
    "liens": [
     {
@@ -418,9 +418,9 @@
    "adresse": "214 avenue Charles de Gaulle, 38270 Beaurepaire",
    "age_precise": "12 à 25 ans",
    "telephone": "04 74 53 89 21",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Mardi et mercredi 9h-17h",
-   "note": "Horaires de la MDA : ceux de la CJC à confirmer par téléphone",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -435,7 +435,7 @@
    "adresse": "9 rue des Cordiers, 38260 La Côte-Saint-André",
    "age_precise": "",
    "telephone": "04 76 12 90 80",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Un lundi sur deux et un mercredi sur deux",
    "note": "",
    "liens": [
@@ -452,9 +452,9 @@
    "adresse": "Semaines paires : Pôle Jeunesse, 257 rue du Pré Saint-Martin, 38480. Semaines impaires : rue des Tissandiers, 73330 Le Pont-de-Beauvoisin",
    "age_precise": "12 à 25 ans",
    "telephone": "06 49 86 17 14",
-   "adressage": "Présentation spontanée / Appel du patient pour rendez-vous",
-   "horaires": "Mardi 12h-14h",
-   "note": "Lieu et horaires à confirmer par téléphone",
+   "adressage": "Présentation spontanée / Appel du patient pour prendre rendez-vous",
+   "horaires": "",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -469,7 +469,7 @@
    "adresse": "110 rue Jean Jaurès, 42800 Rive-de-Gier",
    "age_precise": "",
    "telephone": "04 77 74 90 89",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mercredi 13h30-17h",
    "note": "",
    "liens": [
@@ -486,9 +486,9 @@
    "adresse": "42140 Chazelles-sur-Lyon",
    "age_precise": "",
    "telephone": "06 80 15 20 55",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Un mercredi sur deux 14h-17h",
-   "note": "Adresse exacte à demander par téléphone",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -503,7 +503,7 @@
    "adresse": "2 boulevard des États-Unis, 42000 Saint-Étienne",
    "age_precise": "",
    "telephone": "04 77 21 31 13",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi au vendredi",
    "note": "",
    "liens": [
@@ -520,7 +520,7 @@
    "adresse": "20 rue Michel Rondet, 42000 Saint-Étienne",
    "age_precise": "",
    "telephone": "06 80 15 20 55",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Vendredi 13h-18h",
    "note": "",
    "liens": [
@@ -537,9 +537,9 @@
    "adresse": "42150 La Ricamarie",
    "age_precise": "",
    "telephone": "04 77 21 31 13",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mercredi 14h-17h",
-   "note": "Adresse exacte à demander par téléphone",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -554,7 +554,7 @@
    "adresse": "Pôle de services, 12 rue du Professeur Calmette, 42230 Roche-la-Molière",
    "age_precise": "",
    "telephone": "04 77 21 31 13",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mercredi 14h-17h",
    "note": "",
    "liens": [
@@ -571,9 +571,9 @@
    "adresse": "42500 Le Chambon-Feugerolles",
    "age_precise": "",
    "telephone": "04 77 21 31 13",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Un mercredi sur deux 14h-17h",
-   "note": "Adresse exacte à demander par téléphone",
+   "note": "",
    "liens": [
     {
      "libelle": "Fiche Drogues Info Service",
@@ -588,7 +588,7 @@
    "adresse": "Mission locale, 44 bis rue de la Tour-de-Varan, 42700 Firminy",
    "age_precise": "",
    "telephone": "06 80 15 20 55",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Un mercredi par mois 14h-17h",
    "note": "",
    "liens": [
@@ -605,7 +605,7 @@
    "adresse": "Pôle de services, 2 rue Étienne Visseyriat, 42240 Unieux",
    "age_precise": "",
    "telephone": "04 77 21 31 13",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Horaires variables",
    "note": "",
    "liens": [
@@ -622,9 +622,9 @@
    "adresse": "Maison des permanences, 12 rue de la Préfecture, 42600 Montbrison",
    "age_precise": "",
    "telephone": "06 80 15 20 55",
-   "adressage": "Appel du patient pour rendez-vous",
-   "horaires": "Mardi après-midi à la Maison des permanences, vendredi après-midi au CSAPA (boulevard des Monts du Soir)",
-   "note": "Horaires exacts à confirmer par téléphone",
+   "adressage": "Appel du patient pour prendre rendez-vous",
+   "horaires": "Mardi après-midi et vendredi après-midi",
+   "note": "",
    "liens": [
     {
      "libelle": "Page du service",
@@ -639,7 +639,7 @@
    "adresse": "APIJ, 25 rue Alsace-Lorraine, 42130 Boën-sur-Lignon",
    "age_precise": "",
    "telephone": "04 77 21 31 13",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Jeudi 10h-13h",
    "note": "",
    "liens": [
@@ -656,7 +656,7 @@
    "adresse": "28 avenue du Grand Marais, 42300 Roanne",
    "age_precise": "",
    "telephone": "04 77 70 11 25",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Lundi au vendredi",
    "note": "",
    "liens": [
@@ -673,7 +673,7 @@
    "adresse": "63 avenue de l’Europe, 07100 Annonay",
    "age_precise": "",
    "telephone": "04 75 32 44 25",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mercredi 9h-12h et 13h-17h, autres jours possibles",
    "note": "",
    "liens": [
@@ -690,7 +690,7 @@
    "adresse": "71 rue Jean Macé, 71000 Mâcon",
    "age_precise": "",
    "telephone": "03 85 39 20 56",
-   "adressage": "Appel du patient pour rendez-vous",
+   "adressage": "Appel du patient pour prendre rendez-vous",
    "horaires": "Mercredi 9h30-12h30 et 13h30-16h30, autres créneaux possibles",
    "note": "",
    "liens": [

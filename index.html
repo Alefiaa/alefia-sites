@@ -366,7 +366,7 @@ button.rs{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mu)
 .det .dtx{display:flex;flex-direction:column;gap:16px;min-width:0}
 .det p{margin:0;font-size:1rem;line-height:1.6}
 .det dl{align-self:start;margin:0;padding:14px 16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem}
-.det dt{color:var(--mu)}.det dd{margin:0}
+.det dl>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid}.det dt{color:var(--mu)}.det dd{margin:0}
 /* Liens en bas de la fiche, sur toute la largeur, après la lecture du détail et des repères. */
 .det .act{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 -20px -20px;padding:14px 20px;border-top:1px solid var(--line)}
 .det .lk{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border:1.5px solid var(--ac);border-radius:10px;background:#fff;color:var(--ac);font-size:.94rem;line-height:1.3;text-align:center;font-weight:700;text-decoration:none}
@@ -531,38 +531,38 @@ body.compact header{padding-top:80px}
 .cmp-x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mu);cursor:pointer}.cmp-x:hover{color:var(--ac)}
 .cmp-out{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.cmp-out:empty{display:none}
 .det .cmp-t{font-weight:700;color:var(--mu)}
+.det .cmp-t{line-height:1.4}.det .cmp-t span{font-size:.88rem;font-weight:400}
+/* Lieu proposé (carte) et liste : même dessin pour CMP, MDA et CJC. Nom, distance, contact, puis horaires. Icônes à droite du texte, comme les liens du site : numéros et liens restent alignés à gauche. */
 .cmp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;width:100%}
-.cmp-v{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px 20px 12px;border:1.5px solid var(--chip);border-radius:14px;background:var(--soft)}
-.cmp-g.one .cmp-v{flex-direction:row;flex-wrap:wrap;align-items:center;padding-bottom:18px}
-.cmp-b{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cmp-v{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n k" "c c" "i i";grid-template-rows:auto auto 1fr;align-items:start;gap:0 14px;padding:16px 20px;border:1.5px solid var(--chip);border-radius:14px;background:var(--soft)}
+.pl-n{grid-area:n;min-width:0}.pl-c{grid-area:c;display:flex;flex-direction:column;align-items:flex-start;min-width:0}.pl-i{grid-area:i;min-width:0}
+.km{grid-area:k;color:var(--mu);font-size:.95rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.cmp-v .km{line-height:1.62rem}
 .cmp-v h4{margin:0;font-size:1.3rem;line-height:1.25;font-weight:800;letter-spacing:-.015em;color:var(--ac-d)}
-.det .cmp-v p{font-size:.95rem;line-height:1.45}.det .cmp-v .cmp-w{font-weight:700}.det .cmp-v .cmp-h{font-size:.88rem;color:var(--mu)}.det .cmp-v .cmp-n{color:#8A4B08;font-weight:600}
-.cmp-p{display:flex;flex-wrap:wrap;gap:0 18px}.det .cmp .tel{margin-left:0}
-.cmp-g.one .tel{font-size:1.25rem}
-.det .cmp-m{font-size:.95rem}
-.km{color:var(--ac);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.cmp-v .km{margin-left:8px}
-.det .mda-d{font-size:.88rem;color:var(--mu)}
-.det .cmp-v .adr{margin:4px 0;font-size:1.09rem}.cmp .adr span{font-size:inherit}
-.mda-l{display:flex;flex-wrap:wrap;gap:8px 10px}
-.cmp-g.one:has(.mda-l) .cmp-v{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"b p" "b l";grid-template-rows:auto 1fr;align-items:start;gap:0 24px}.cmp-g.one:has(.mda-l) .cmp-b{grid-area:b}.cmp-g.one:has(.mda-l) .cmp-p{grid-area:p;margin-top:calc((26px - var(--rh))/2)}.cmp-v .mda-l{grid-area:l}.cmp-g.one:has(.mda-l) .cmp-p,.mda-r .cmp-p{flex-direction:column;align-items:flex-start}
-.cmp-r.mda-r li{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 16.4rem;grid-template-areas:"n i p" "n i l";grid-template-rows:auto 1fr;align-items:start;gap:0 24px;padding:14px 0}
-.cmp-r.mda-r.dist li{grid-template-columns:minmax(0,1fr) 4.6rem minmax(0,1.9fr) 16.4rem;grid-template-areas:"n k i p" "n k i l"}
-.mda-l .lk svg{flex:none}.mda-n{grid-area:n}.mda-r .km{grid-area:k;text-align:right;font-size:.98rem;line-height:1.35;color:var(--ac)}.mda-i{grid-area:i}.mda-r .mda-l{grid-area:l}.mda-r .cmp-p{grid-area:p;margin-top:calc((21px - var(--rh))/2)}
-/* Numéro (sans icône), page du service, flyer : textes alignés à gauche, icône des liens à droite comme sur tout le site, même pas entre les lignes. */
-.mda-r,.cmp-g.one{--rh:32px}.mda-r .mda-l,.cmp-v .mda-l{flex-direction:column;align-items:flex-start;gap:0}
-.det .mda-l .lk,.det .cmp:has(.mda-l) .cmp-p .tel{display:inline-flex;flex:none;justify-content:flex-start;gap:7px;min-height:var(--rh);padding:0;border:0;background:none;text-align:left}
-.det .mda-l .lk{font-size:.92rem;text-decoration:underline;text-underline-offset:4px}.cmp:has(.mda-l) .tel svg{display:none}.nb{white-space:nowrap}.cmp-m a{padding:12px 0}
-@media (pointer:coarse){.mda-r,.cmp-g.one{--rh:44px}}
-.det .mda-r .adr{margin:0 0 4px;font-size:.95rem}.det .mda-r .adr svg{width:18px;height:18px;margin-top:1px}.det .mda-r .cmp-n{color:#8A4B08;font-weight:600}
+.det .cmp-v p{font-size:.95rem;line-height:1.45}.det .cmp-v .pl-w{font-weight:600}.det .cmp .cmp-n{color:#8A4B08;font-weight:600}
+.cmp-v .pl-i{display:grid;gap:4px;margin-top:6px}.det .cmp-v .adr{font-size:1.09rem}.cmp .adr span{font-size:inherit}
+.cmp{--rh:32px}@media (pointer:coarse){.cmp{--rh:44px}}
+.det .pl-c .lk,.det .pl-c .tel{display:inline-flex;flex:none;justify-content:flex-start;gap:7px;min-height:var(--rh);margin:0;padding:0;border:0;background:none;text-align:left}
+.det .pl-c .lk{font-size:.92rem;text-decoration:underline;text-underline-offset:4px}.pl-c svg{flex:none}.det .cmp-v .tel{font-size:1.25rem}
+/* Numéro en bas d’une fiche CMP (hotline) : icône à droite aussi. */
+.det .cmp~.act .ct .cv{grid-column:1}.det .cmp~.act .ct svg{grid-column:2;grid-row:1;margin:0 0 0 7px}
+@media (max-width:760px){.det .cmp~.act .ct{padding-left:0}.det .cmp~.act .ct svg{position:static;order:1;margin:0 0 14px 7px}}
+.nb{white-space:nowrap}.cmp-m a{padding:12px 0}
+@media (min-width:761px){.cmp-g.one .cmp-v{padding-right:0;grid-template-columns:auto minmax(0,1fr) calc(16.4rem - 1.5px);grid-template-areas:"n k c" "i i c";grid-template-rows:auto 1fr}.cmp-g.one .pl-c{margin-top:calc((1.62rem - var(--rh))/2)}}
 .cmp-go{cursor:pointer;font-family:inherit}
 .cmp-all{min-height:44px;padding:0;border:0;background:none;color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.cmp-all:hover{color:var(--ac-d)}
+.cmp-i{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%}.cmp-i .cmp-go{margin:6px 0}
+.hrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:4px 0 0;padding:0;list-style:none;font-size:.95rem;line-height:1.45}.hrs li{display:grid;grid-column:1/-1;grid-template-columns:subgrid}.hrs b{font-weight:600;color:var(--mu)}.hrs .ht{grid-column:1/-1}
+.cmp-end{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;width:100%;margin-top:-14px;padding-top:4px;border-top:1px solid var(--line)}.cmp-full{min-height:44px;padding:0;border:0;background:none;color:var(--ac);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.cmp-full:hover{color:var(--ac-d)}.cmp-all.end{color:var(--mu)}
 .cmp-r{width:100%;margin:0;padding:0;list-style:none}
-.cmp-r li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;align-items:center;gap:4px 24px;padding:8px 0;border-top:1px solid var(--line)}
-.cmp-r b{display:block;font-size:.98rem;line-height:1.35;color:#3B2A63}.cmp-r span{font-size:.88rem;color:var(--mu)}.mda-r .mda-n span{display:block;line-height:1.45}.mda-r .lk span{font-size:inherit;color:inherit}.det .cmp-r p{font-size:.88rem;line-height:1.45;color:var(--mu)}
+.cmp-r li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) 16.4rem;grid-template-areas:"n i c";align-items:start;gap:0 24px;padding:12px 0;border-top:1px solid var(--line)}
+.cmp-r.dist li{grid-template-columns:minmax(0,1.25fr) 3.6rem minmax(0,1.6fr) 16.4rem;grid-template-areas:"n k i c"}
+.cmp-r b{display:block;font-size:.98rem;line-height:1.4;color:#3B2A63}.cmp-r .km{font-size:.92rem;line-height:1.5;text-align:right}.cmp-r .pl-c{margin-top:calc((1.4rem - var(--rh))/2)}
+.det .cmp-r p{font-size:.88rem;line-height:1.5;color:var(--mu)}.det .cmp-r .pl-a{font-size:.92rem;font-weight:600;color:var(--tx)}.det .cmp-r .pl-a.unk{font-weight:400;font-style:italic;color:var(--mu)}.det .cmp-r .pl-h{color:var(--tx)}
 .item.open.still .det{animation:none}
-@media (min-width:761px) and (max-width:1000px){.mda-r .lk.pdf>span{max-width:7.6rem}.cmp-r.mda-r li{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 10.4rem;gap:0 18px}.cmp-r.mda-r.dist li{grid-template-columns:minmax(0,1fr) 4.2rem minmax(0,1.7fr) 10.4rem}}
-@media (max-width:760px){.cmp-f,.cmp .com-field{width:100%}.cmp .seg{align-self:stretch}.cmp-r li{grid-template-columns:minmax(0,1fr);padding:12px 0 4px}.cmp-g.one .cmp-v{align-items:flex-start;flex-direction:column;padding-bottom:12px}.cmp-g.one:has(.mda-l) .cmp-v{display:flex}.cmp-g.one:has(.mda-l) .cmp-b{width:100%}.cmp-g.one:has(.mda-l) .cmp-p{margin-top:8px}.cmp-v h4:has(.km){display:flex;align-items:baseline;font-size:1.15rem}.cmp-v h4 .km{margin-left:auto;padding-left:10px}.cmp-g.one .mda-l{width:100%;padding-bottom:6px}
-.cmp-r.mda-r li,.cmp-r.mda-r.dist li{display:flex;flex-wrap:wrap;gap:0 18px;padding:14px 0 4px}.mda-n{flex:1 1 0;min-width:0}.mda-i{flex:1 0 100%;margin-top:8px}.mda-r .cmp-p,.mda-r .mda-l{display:contents}}
+@media (min-width:761px) and (max-width:1000px){.cmp-r li,.cmp-r.dist li{gap:0 18px}.cmp-r li{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 13.6rem}.cmp-r.dist li{grid-template-columns:minmax(0,1fr) 3.4rem minmax(0,1.2fr) 13.6rem}.cmp-r .lk.pdf>span{max-width:8.2rem}}
+@media (max-width:760px){.cmp-f,.cmp .com-field{width:100%}.cmp .seg{align-self:stretch}
+.cmp-v h4{font-size:1.2rem}.cmp-v .km{line-height:1.5rem}
+.cmp-r li,.cmp-r.dist li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n k" "i i" "c c";gap:0 14px;padding:14px 0 6px}.cmp-r .pl-c{flex-flow:row wrap;gap:0 18px;margin:0}.cmp-r .pl-i:not(:empty){margin-top:4px}}
 </style>
 </head>
 <body>
@@ -667,6 +667,6 @@ dlg.addEventListener('close',()=>{fr.removeAttribute('src');if(from&&from.isConn
 }
 </script>
 <div id="coml" role="listbox" aria-label="Villes proposées" hidden></div>
-<script src="./app.js?v=20270101-3"></script>
+<script src="./app.js?v=20270101-10"></script>
 </body>
 </html>
